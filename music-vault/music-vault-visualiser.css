@@ -1,14 +1,12 @@
-/* The Music Vault: the Game Vault's old purple ground, its visualisers' colours on the cards, and each card in its own song's two ring colours, as --a and --b.
-   It sits after portfolio.css and music-vault.css, and changes colour only. The ground is the median of the darker half of the page's thumbnails.
-   The last block holds one rule per card, by video id; a card with no rule takes the renderer's default pair, set on .track. */
-:root.vault-music.vault-music{color-scheme:dark;
+/* The Music Vault uses the Game Vault's old purple ground in the dark theme.
+   The dark ground is the median of the darker half of the page's thumbnails. Card colours come from each song's visualiser rings in both themes.
+   This stylesheet follows portfolio.css and music-vault.css. The last block sets --a and --b by video id. Other cards use the default pair on .track. */
+:root.vault-music.vault-music:not([data-theme="light"]){color-scheme:dark;
   --bg:#110e1c;--surface:#1a1628;--raised:#1a1628;--tag:#1a1628;--text:#ece8f6;--muted:#b4abca;--line:#2e2844;--heading:#efe9fc;--accent:#b794f4;
   --field-rgb:183,148,244;--field-alpha:.085;--field-major-alpha:.16;--field-lens-rgb:196,165,250;--field-lens-alpha:.75;--field-glow:rgba(140,100,220,.16);--glass:rgba(26,22,40,.74);--shadow:0 1px 2px rgba(0,0,0,.45),0 14px 30px -16px rgba(0,0,0,.85)}
-/* The ground is dark in both themes, so there is nothing for the theme button to switch */
-.theme-toggle-btn{display:none}
-/* The logo: the light-on-dark one on this ground in both themes, as the dark theme shows it on the other pages. Its letters (#e2e8f0) give 15.44:1 on #110e1c; the dark-blue logo's (#1a365d) gave 1.57:1. Forced colours keep the text name, as portfolio.css says. */
-:root.vault-music.vault-music .brand{background-image:url(../brand/header-nmai-research-dark.svg)}
-@media(forced-colors:active){:root.vault-music.vault-music .brand{background:none}}
+/* Keep the light-on-dark logo on the dark ground. The shared stylesheet supplies the light theme and forced-colour treatment. */
+:root.vault-music.vault-music:not([data-theme="light"]) .brand{background-image:url(../brand/header-nmai-research-dark.svg)}
+@media(forced-colors:active){:root.vault-music.vault-music:not([data-theme="light"]) .brand{background:none}}
 .track{--a:#8b5cf6;--b:#2dd4bf;background-color:color-mix(in srgb,var(--a) 7%,var(--surface));border-color:color-mix(in srgb,var(--a) 30%,var(--line));transition:box-shadow .25s var(--ease,ease)}
 .track:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--a) 70%,transparent),0 16px 44px -18px var(--a)}
 .track-play,.track-frame{background:var(--bg)}
@@ -16,6 +14,7 @@
 .track-meta::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--a),var(--b))}
 .track-meta h3{color:color-mix(in srgb,var(--a) 22%,var(--heading))}
 .track-len{color:color-mix(in srgb,var(--b) 60%,var(--heading))}
+:root.vault-music[data-theme="light"] .track-len{color:var(--muted)}
 .play-badge{background:color-mix(in srgb,var(--bg) 66%,transparent);border-color:var(--accent)}
 .play-badge svg{fill:var(--heading)}
 .track-play:hover .play-badge,.track-play:focus-visible .play-badge{background:color-mix(in srgb,var(--accent) 42%,var(--bg))}
