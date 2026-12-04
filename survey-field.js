@@ -1,8 +1,8 @@
 // Survey field: slowly drifting contour lines behind the page's opening section, like a map being surveyed.
-// Mark one element with data-survey-field; the canvas spans the viewport width from the top of the page to that
-// element's bottom edge and fades out below it. Colours come from CSS custom properties (--field-rgb,
+// Mark the opening section with data-survey-field. The backdrop reaches at least the Game Vault opening depth,
+// or the end of a shorter page. Colours come from CSS custom properties (--field-rgb,
 // --field-alpha, --field-major-alpha, --field-lens-rgb, --field-lens-alpha), so both themes follow the site palette.
-// Still under prefers-reduced-motion; paused when the section is off screen or the tab is hidden.
+// Still under prefers-reduced-motion; paused when the backdrop is off screen or the tab is hidden.
 (() => {
   "use strict";
   const target = document.querySelector("[data-survey-field]");
@@ -66,11 +66,18 @@
   }
 
   function size() {
-    const box = target.getBoundingClientRect();
-    W = document.documentElement.clientWidth;
-    H = Math.max(240, Math.round(box.bottom + window.scrollY + 48));
-    layer.style.height = H + "px";
-    dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3200000 / Math.max(1, W * H)));
+    const root = document.documentElement;
+    const openingEnd = Math.max(240, Math.round(target.getBoundingClientRect().bottom + window.scrollY + 48));
+    // The body's in-flow box excludes this absolute layer, so the backdrop cannot lengthen a short page.
+    const pageEnd = Math.max(root.clientHeight, Math.round(document.body.getBoundingClientRect().bottom + window.scrollY));
+    layer.style.height = "min(" + pageEnd + "px, max(" + openingEnd + "px, var(--survey-opening-depth, 0px)))";
+    const width = root.clientWidth;
+    const height = layer.offsetHeight;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3200000 / Math.max(1, width * height)));
+    if (!width || !height || (width === W && height === H && ratio === dpr)) return;
+    W = width;
+    H = height;
+    dpr = ratio;
     for (const c of [canvas, lensCanvas]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
     canvas.style.width = W + "px";
     canvas.style.height = H + "px";
@@ -185,8 +192,12 @@
   reduced.addEventListener("change", schedule);
   new MutationObserver(() => { readColours(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColours(); draw(); });
-  if ("IntersectionObserver" in window) new IntersectionObserver((entries) => { onScreen = entries[0].isIntersecting; schedule(); }).observe(target);
-  if ("ResizeObserver" in window) new ResizeObserver(() => size()).observe(target);
+  if ("IntersectionObserver" in window) new IntersectionObserver((entries) => { onScreen = entries[0].isIntersecting; schedule(); }).observe(layer);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(size);
+    observer.observe(target);
+    observer.observe(document.body);
+  }
   window.addEventListener("resize", size);
   readColours();
   size();
