@@ -47,8 +47,60 @@
     h2.h1, h3.h2{ break-after:avoid; }
     blockquote.callout, pre.codebox{ break-inside:avoid; }
   }
+</style>
+<style data-design-style="screen">
+/* Screen layouts for the authored article and the generated diagram shells. */
+@media screen {
+  body[data-design-page="article-print"] { padding: 0; }
+  body[data-design-page="article-print"] .page {
+    box-sizing: border-box;
+    inline-size: min(calc(100% - 28px), 57rem);
+    min-block-size: 0;
+    margin: 20px auto;
+    padding: clamp(18px,6vw,82px);
+    border: 0;
+    box-shadow: none;
+  }
+  body[data-design-page="article-print"] .page :is(p,li,td,th,a) { overflow-wrap: anywhere; }
+  body[data-design-page="article-print"] .page table { inline-size: 100%; table-layout: fixed; }
+  body[data-design-page="article-print"] .title { max-inline-size: 21ch; }
+  body[data-design-page="diagram"] .toolbar { min-inline-size: 0; flex-wrap: wrap; }
+  body[data-design-page="diagram"] .container { box-sizing: border-box; max-inline-size: min(94vw, 1440px); min-inline-size: 0; }
+  body[data-design-page="diagram"] :is(h1,h2,h3,button) { overflow-wrap: anywhere; }
+  body[data-design-page="diagram"] .toolbar > * { min-inline-size: 0; }
+  body[data-design-page="diagram"] .container :is(img,iframe) { max-inline-size: 100%; }
+}
+@media (max-width: 640px) {
+  body[data-design-page="diagram"] .toolbar { gap: 6px; }
+  body[data-design-page="diagram"] .toolbar :is(a,button,input,select) { max-inline-size: 100%; }
+  body[data-design-page="diagram"] .container { padding-inline: min(14px, 4vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-design-page="diagram"] .toolbar * { transition: none !important; animation-duration: .001ms !important; }
+}
+@media screen {
+  body[data-design-page="article-print"] .page {
+    border-block-start: 5px solid var(--navy, #21334c);
+    font-size: 1rem;
+  }
+  body[data-design-page="article-print"] .title {
+    font: 500 clamp(2.25rem,6vw,4.5rem)/1.02 Georgia, "DejaVu Serif", serif;
+    letter-spacing: -.042em;
+  }
+  body[data-design-page="diagram"] .toolbar { border-block-end: 4px solid var(--frontend-stroke, currentColor); }
+  body[data-design-page="diagram"] .container { border-block-start: 1px solid var(--frontend-stroke, currentColor); }
+  body[data-design-page="diagram"] .container h1 { font: 500 clamp(1.8rem,4.7vw,3.6rem)/1.04 Georgia, "DejaVu Serif", serif; }
+}
+</style>
+<style data-journal-release="screen">
+@media screen {
+  blockquote.callout {
+    border-left:0;
+    border-block-start: 1px solid var(--navy);
+  }
+}
 </style></head>
-<body><main class="page">
+<body data-design-page="article-print"><main class="page">
 <h1 class="title">Announced against financed: Britain's data centre grid queue</h1>
 <p class="subtitle">Britain's data centre connection queue measures applications, not investment. The distinction is now doing real work in planning and regulation.</p>
 <p class="body">Author: NMAI Research (ORCID: 0009-0003-4213-7769) · Version: 0.1 · Date: 2026-08-01, updated 2026-10-17 · Licence: CC BY 4.0</p>

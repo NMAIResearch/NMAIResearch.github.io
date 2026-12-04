@@ -22,7 +22,6 @@
 .follow a,.section-head a,.card .links a,.band-side>a:not(.btn){color:var(--accent);text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
 .follow a{color:var(--muted)}
 .follow a:hover{color:var(--accent)}
-.follow a::after,.card .links a::after,.band-side>a:not(.btn)::after{content:"\2197";display:inline-block;margin-left:.28em;font-size:.9em}
 .hero-panel{padding:12px 0 0;background:none;border:0;border-top:2px solid var(--accent);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .hero-panel h2{margin:0 0 6px;color:var(--muted);font-size:.7rem;font-weight:650;line-height:1.5;letter-spacing:.17em;text-transform:uppercase}
 .areas{margin:0;padding:0;list-style:none}
@@ -34,7 +33,6 @@
 .section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:24px}
 .section-head h2{margin:0;color:var(--heading);font-size:clamp(1.45rem,2.3vw,1.8rem);font-weight:740;letter-spacing:-.028em}
 .section-head a{font-size:.84rem;font-weight:560}
-.section-head a::after{content:"\2192";display:inline-block;margin-left:.35em}
 
 /* Featured articles form one list with thin rules. */
 .featured{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;counter-reset:card}
