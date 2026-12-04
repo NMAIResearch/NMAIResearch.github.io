@@ -10,10 +10,6 @@
     isolation: auto;
   }
 
-  body:has(#start, #work) > .survey-field {
-    display: none;
-  }
-
   #start .brand-hero h1,
   #work .rail-header h1 {
     color: var(--heading);
