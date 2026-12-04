@@ -104,7 +104,7 @@ html{scrollbar-gutter:stable}
 @media(prefers-reduced-motion:reduce){.entry-row,.vault-video .track{transition:none}}
 
 
-/* Shared layout foundation for the two local design proposals. */
+/* Shared portfolio layout. */
 :root {
   --layout-gutter: clamp(20px, 4.2vw, 66px);
   --layout-width: 1440px;
@@ -163,11 +163,6 @@ body { min-inline-size: 0; }
 :root {
   --layout-width: 1352px;
   --layout-display: Georgia, "DejaVu Serif", serif;
-}
-:root .site-header {
-  padding-block: 23px;
-  border-block-start: 5px solid var(--accent);
-  background: var(--bg);
 }
 :root .vault-subnav { padding-block: 12px; }
 :root .site-nav a { text-transform: none; font-weight: 620; }
@@ -241,37 +236,13 @@ body { min-inline-size: 0; }
 :root .home .principles { grid-template-columns: repeat(2,minmax(0,1fr)); }
 :root .home .duo .band { border-block-start-style: double; }
 :root .home .elsewhere a { font-weight: 650; }
-:root .track-list, :root .track-list.trio { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 clamp(14px,3vw,32px); }
-:root .track {
-  display: grid;
-  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
-  align-items: center;
-  border: 0;
-  border-block-start: 1px solid var(--layout-rule);
-  border-radius: 0;
-  box-shadow: none;
-  min-inline-size: 0;
-  margin: 0;
-  padding-block: 14px;
-  background: var(--surface);
-}
-:root .track:is(:hover,:focus-within) { box-shadow: none; transform: none; }
-:root .track-meta { min-inline-size: 0; padding: 8px 14px; background: var(--surface); }
-:root .track-meta h3 { color: var(--heading); font-size: clamp(1.04rem,2vw,1.36rem); }
-:root .track-meta :is(p,.track-len) { color: var(--muted); }
-:root .track-meta::before { background: none; }
-:root .track-play .play-badge { background: var(--surface); border-color: var(--accent); inline-size: 46px; block-size: 46px; }
-:root .track-play .play-badge svg { inline-size: 20px; block-size: 20px; fill: var(--heading); }
-:root .track-play:is(:hover,:focus-visible) .play-badge { transform: none; background: var(--layout-panel); }
 @media(max-width: 1040px) {
   :root .home .brand-hero { grid-template-columns: minmax(0,1fr); }
 }
 @media(max-width: 720px) {
   :root .entry-row, :root .home .featured > .card { grid-template-columns: minmax(0,1fr); gap: 7px; }
   :root .entry-row > *, :root .home .featured > .card > * { grid-column: 1 !important; grid-row: auto !important; }
-  :root .home .principles, :root .track-list, :root .track-list.trio { grid-template-columns: minmax(0,1fr); }
-  :root .track { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
-  :root .track-meta { padding-inline: 12px 8px; }
+  :root .home .principles { grid-template-columns: minmax(0,1fr); }
 }
 
 /* Journal reading hierarchy. Routes and controls retain their existing markup. */
@@ -333,26 +304,9 @@ body { min-inline-size: 0; }
     box-shadow: none;
     font-weight: 640;
   }
-  :root .track-list, :root .track-list.trio {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    background: var(--surface);
-  }
-  :root .track {
-    grid-template-columns: minmax(0,clamp(7.5rem, 24vw, 19rem)) minmax(0,1fr);
-    align-items: center;
-    column-gap: clamp(.8rem,3vw,2rem);
-    background: transparent;
-  }
-  :root .track-meta {
-    padding: .5rem .5rem .5rem 0;
-    background: transparent;
-  }
-  :root .track .track-play { min-inline-size: 0; }
 }
 @media screen and (max-width: 620px) {
   :root .home .elsewhere { grid-template-columns: minmax(0,1fr); }
-  :root .track { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
 }
 
 @media screen {
