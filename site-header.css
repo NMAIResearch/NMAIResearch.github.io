@@ -1,4 +1,14 @@
 /* Portfolio navigation, including the standalone reports and diagram viewers. */
+/* Game Vault's opening grows when its navigation wraps and its introduction stacks. */
+@media screen {
+  :root { --survey-opening-depth: 50rem; }
+}
+@media screen and (max-width: 1199px) {
+  :root { --survey-opening-depth: 58rem; }
+}
+@media screen and (max-width: 960px) {
+  :root { --survey-opening-depth: clamp(79rem, 178rem - 300vw, 116rem); }
+}
 @media screen {
   :root .site-header {
     --nav-ink: var(--heading, #1a365d);
