@@ -1,6 +1,6 @@
 @media screen {
   #start, #work {
-    --journal-type: Charter, "Bitstream Charter", "Liberation Serif", Georgia, serif;
+    --journal-type: var(--sans);
     --journal-rule: color-mix(in srgb, var(--heading) 29%, transparent);
   }
 
@@ -15,9 +15,9 @@
     color: var(--heading);
     font-family: var(--journal-type);
     font-size: clamp(2.75rem, 6.55vw, 6rem);
-    font-weight: 400;
+    font-weight: 650;
     letter-spacing: -.04em;
-    line-height: .98;
+    line-height: 1.04;
     margin: 0 0 .34em;
     max-inline-size: 15ch;
     text-wrap: balance;
@@ -44,7 +44,7 @@
 
   #start .hero-panel h2 {
     color: var(--heading);
-    font: 400 clamp(1.5rem, 2.4vw, 2.15rem)/1.08 var(--journal-type);
+    font: 650 clamp(1.5rem, 2.4vw, 2.15rem)/1.08 var(--journal-type);
     letter-spacing: -.025em;
     margin: 0 0 .6rem;
     text-transform: none;
@@ -104,7 +104,7 @@
   }
 
   #start .featured > .card h3 {
-    font: 400 clamp(1.55rem, 2.6vw, 2.2rem)/1.11 var(--journal-type);
+    font: 650 clamp(1.55rem, 2.6vw, 2.2rem)/1.11 var(--journal-type);
     letter-spacing: -.025em;
     margin: 0;
     padding: 0;
@@ -156,7 +156,7 @@
 
   #work .section-label {
     color: var(--heading);
-    font: 400 clamp(1.14rem, 2.1vw, 1.55rem)/1.2 var(--journal-type);
+    font: 650 clamp(1.14rem, 2.1vw, 1.55rem)/1.2 var(--journal-type);
     letter-spacing: 0;
     text-transform: none;
   }
@@ -167,7 +167,7 @@
   }
 
   #work .entry-row h2 {
-    font: 400 clamp(1.56rem, 2.85vw, 2.44rem)/1.13 var(--journal-type);
+    font: 650 clamp(1.56rem, 2.85vw, 2.44rem)/1.13 var(--journal-type);
     letter-spacing: -.023em;
     max-inline-size: 40ch;
     text-wrap: pretty;

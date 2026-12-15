@@ -162,7 +162,7 @@ body { min-inline-size: 0; }
 /* Research journal */
 :root {
   --layout-width: 1352px;
-  --layout-display: Georgia, "DejaVu Serif", serif;
+  --layout-display: var(--sans);
 }
 :root .vault-subnav { padding-block: 12px; }
 :root .site-nav a { text-transform: none; font-weight: 620; }
@@ -176,13 +176,13 @@ body { min-inline-size: 0; }
   max-inline-size: 19ch;
   font-family: var(--layout-display);
   font-size: clamp(2.45rem, 5.6vw, 5.05rem);
-  line-height: .99;
-  letter-spacing: -.055em;
-  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  font-weight: 650;
 }
 :root :is(main,.home) :is(h2,h3) {
   font-family: var(--layout-display);
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: -.026em;
 }
 :root :is(.hero,.rail-header) :is(.lede,p) { max-inline-size: 58ch; line-height: 1.75; }
