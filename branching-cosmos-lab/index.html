@@ -225,6 +225,7 @@
   .music-toggle-btn.is-playing { border-color: var(--gold); }
   .music-caption { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--dim); text-align: right; }
   .music-caption a { color: var(--cyan); }
+  .meta-line a { color: var(--cyan); }
   @media (max-width: 720px) {
     .lab-music { float: none; max-width: none; margin: 0 0 8px; }
   }
@@ -242,6 +243,7 @@
   <p>
     <strong>Top (3D Automated Cosmos Illustration):</strong> Watch a visual illustration of an automated branching hypothesis built on a Game of Life cellular-automaton structure with no operator and no outside tuning. Each sphere runs its own <code>14&times;14&times;14</code> interior; when dense pockets collapse, fixed rules seed daughter universes in 3D (drag to orbit, scroll to zoom, click any sphere to inspect its interior; untick <em>Auto-restart</em> to leave extinct chains stopped). This visual illustration has its own cellular-automaton extinction dynamics, distinct from the exact Galton-Watson operator below.
   </p>
+  <p class="meta-line">The Game of Life is John Horton Conway's cellular automaton (1970), made widely known by Martin Gardner in <a href="https://doi.org/10.1038/scientificamerican1070-120" rel="noopener" target="_blank">Scientific American</a>.</p>
   <p>
     <strong>Bottom (Exact Transfer-Operator &amp; Extinction Lab):</strong> Companion to <em>A Self-Sustaining Cosmos: Idea Register, Equations, Code and Interactive Lab</em> (version 2.0, concept DOI <code>10.5281/zenodo.25273024</code>). Measure the self-sustainability threshold <code>&lambda; &gt; 1</code>, exact single-ancestor extinction probability <code>q_ext</code>, and predictive concentration <code>D_KL</code> live across the study's astrophysical landscapes and reset kernels, verified against Python <code>reproduce.py</code> to <code>&lt; 10<sup>&minus;8</sup></code>.
   </p>
