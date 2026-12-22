@@ -15,6 +15,7 @@
     --nav-muted: var(--muted, #475569);
     --nav-accent: var(--accent, #2b6cb0);
     --nav-rule: var(--line, #d8e0e8);
+    --name-ink: var(--nav-ink);
     box-sizing: border-box;
     display: grid;
     grid-template-columns: 211px minmax(0, 1fr) var(--hdr-lang, 7.9rem) var(--hdr-tools, 10.4rem);
@@ -41,6 +42,17 @@
     overflow: hidden; text-indent: 100%; white-space: nowrap; color: transparent;
   }
   :root[data-theme="dark"] .site-header .brand { background-image: url("brand/header-nmai-research-dark.svg"); }
+  /* The name takes the headline colour of the vault it stands in: the same outlines, as a mask over that colour.
+     The mask is on a layer inside the link, so the link keeps its focus ring. Without masks the pictures above show. */
+  @supports (mask: url("brand/header-nmai-research-light.svg") left center / contain no-repeat) {
+    :root .site-header .brand { position: relative; background-image: none !important; }
+    .site-header .brand::before {
+      content: ""; position: absolute; inset: 0; background: var(--name-ink);
+      mask: url("brand/header-nmai-research-light.svg") left center / contain no-repeat;
+    }
+  }
+  /* Black in the light theme where the menu marks no vault, on the front page above all. */
+  :root[data-theme="light"] .site-header:not(:has(.site-nav [aria-current])) { --name-ink: #000; }
   .site-header .brand-subtitle { margin-top: 4px; font-size: .8rem; color: var(--nav-muted); }
   .site-header .site-nav { grid-area: nav; display: flex; flex-wrap: wrap; align-items: center; justify-self: start; gap: 4px 25px; margin-left: 12px; }
   :root .site-header .site-nav a, .site-header .lang-switch a {
@@ -73,6 +85,9 @@
   }
   :root[data-theme="dark"] .portfolio-standalone[data-design-page="article-print"] { background-color: #171e28; }
 }
+@media screen and (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .site-header:not(:has(.site-nav [aria-current])) { --name-ink: #000; }
+}
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .site-header .brand { background-image: url("brand/header-nmai-research-dark.svg"); }
 }
@@ -99,6 +114,7 @@
 }
 @media (forced-colors: active) {
   :root .site-header .brand { background: none; color: LinkText; text-indent: 0; }
+  :root .site-header .brand::before { content: none; }
   :root .site-header a:not([aria-current]) { border-bottom-style: none; }
 }
 @media print { .site-header, .survey-field { display: none !important; } }
