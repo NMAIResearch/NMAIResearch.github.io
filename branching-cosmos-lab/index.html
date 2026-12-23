@@ -305,7 +305,7 @@
   </div>
   <p id="banner" role="status"></p>
   <details class="more">
-    <summary>3D settings</summary>y>
+    <summary>3D settings</summary>
     <div class="ctrl-group">
       <label>Reset rule:
         <select id="reset-mode">
@@ -317,7 +317,7 @@
       <label><input id="show-wh" type="checkbox" checked> Family links</label>
       <label><input id="auto" type="checkbox" checked> Auto-restart</label>
     </div>
-    <p>Coupling &rho; and peak yield N of the four families: Fresh laws each time (NMAI's Register in the paper) 0 and 12, Mostly inherited 0.88 and 6, Half inherited 0.50 and 4, Too few children 0 and 3.</p>
+    <p>Likeness to the parent (&rho;) and black holes per universe (peak) of the four families: Fresh laws each time (NMAI's Register in the paper) 0 and 12, Mostly inherited 0.88 and 6, Half inherited 0.50 and 4, Too few children 0 and 3.</p>
     <p>Each ball follows a variation on the Game of Life. In the deterministic mode a dense pocket can produce a child; in the stochastic mode births follow a schedule. A child can keep or change its parent's rule.</p>
     <p>The chosen universe: <span id="info-rule">-</span>. Universes still active: <span id="s-working">0</span>.</p>
     <p>The view holds up to 1,200 balls, or 250 on a phone. Untick Auto-restart to leave a finished chain stopped. Once the view is selected, scroll to zoom, or use the keys: arrows turn it, + and &minus; zoom, N and P choose a universe.</p>
@@ -326,7 +326,7 @@
 
   <section id="transfer-lab" class="part">
   <h2>Does the family keep going?</h2>
-  <p>The paper's model: a growth rate above 1 means it can. The numbers are small to keep the chances readable: our universe has at least 10<sup>18</sup> black holes.</p>
+  <p>The paper's model: a growth rate above 1 means it can. Small numbers of black holes keep the chance of dying out visible here; our universe has at least 10<sup>18</sup>.</p>
 
   <div class="controls">
     <div class="ctrl-group">
@@ -379,7 +379,7 @@
       <div class="lab-note" id="note-pi">The expected newborn mix after many generations.</div>
     </div>
     <div class="lab-card">
-      <h3 id="h-phase">Results along the slider <small>Phase curves</small></h3>
+      <h3 id="h-phase">Results as &rho; goes from 0 to 1 <small>Phase curves</small></h3>
       <canvas id="c-phase" width="380" height="300" role="img" aria-labelledby="h-phase note-phase"></canvas>
       <div class="lab-note" id="note-phase">Blue: growth rate (red dashes: 1). Gold: concentration. Green: families that die out, from the best start. Each has its own scale.</div>
       <div class="lab-note" id="phase-progress"></div>
@@ -427,9 +427,9 @@
     </p>
     <p><strong>This landscape:</strong> <span id="note-land"></span></p>
     <p><strong>The charts:</strong> the best start is a first universe at the most fertile place. In the third chart the white line marks your setting, and the concentration is in bits.</p>
-    <p><strong>The kernels:</strong> with K1, a linear mixture (Altenberg 2013 / Karlin), some children stay near the parent and the others are random. With K2, a non-linear Gaussian of width &sigma; (Remark 1), every child takes a random step from the parent. With K3, an AR(1) / OU process on a bounded box, the steps are pulled to the middle; its cut-off walls alone give D_KL = 0.224 b at &rho; = 0 on the uniform control.</p>
+    <p><strong>The kernels:</strong> with K1, some children stay near the parent and the others are random (a linear mixture, Altenberg 2013 / Karlin). With K2, every child takes a random step from the parent (a non-linear Gaussian of width &sigma;, Remark 1). With K3, the steps are pulled to the middle of a bounded box (an AR(1) / OU process); this pull alone gives D_KL = 0.224 b at &rho; = 0 on the uniform control.</p>
     <p><strong>The tree:</strong> the picture keeps at most 40 dots per row and stops after six generations, or 14 and four on a phone. Only the dots on show have children in the next row, so a branch can vanish from view. A sampled tree can look different from the calculated mix.</p>
-    <p>The comparison with <code>reproduce.py</code> covers 30 branching-model settings and six values of the dimension in the scaling section; the largest reported difference is below <code>10<sup>&minus;8</sup></code>. The mix divides the expected newborn counts by their total, so it can be worked out even for a family that will die out. The tree and the extra settings have separate checks. The page uses 15 by 15 cells and the paper's main tables 31 by 31, so some numbers differ a little.</p>
+    <p>The comparison with <code>reproduce.py</code> covers 30 branching-model settings and six values of the dimension in the scaling section; the largest reported difference is below <code>10<sup>&minus;8</sup></code>. The mix divides the expected newborn counts by their total, so it can be worked out even for a family that will die out. The tree and the extra settings have separate checks. The page uses 15 by 15 cells and the paper's main tables 31 by 31, so some numbers differ a little. Near a growth rate of 1, that can decide whether a family can survive.</p>
     <div class="stat-strip">
       <div class="stat-card"><div class="k">Viable share P_viable / prior</div><div class="v" id="op-viab">-</div></div>
       <div class="stat-card" id="extra-card" hidden><div class="k">Share on the lower, wider peak</div><div class="v" id="op-extra" style="font-size:0.95rem">-</div></div>
@@ -488,7 +488,7 @@
     <details class="more big">
     <summary><h2>Sources</h2></summary>
     <ul class="credits-list">
-      <li><strong>Branching constants and the transfer operator:</strong> Lee Smolin (1994, 2006) for cosmological natural selection; Samuel Karlin (1982) and Lee Altenberg (2013) for the operator's behaviour; Fred C. Adams (2008, 2016, 2026) and Luke A. Barnes et al. (2018) for the limits on stars and structure.</li>
+      <li><strong>Branching constants and the transfer operator:</strong> Lee Smolin (1994, 2006) for cosmological natural selection, first proposed in 1992; Samuel Karlin (1982) and Lee Altenberg (2013) for the operator's behaviour; Fred C. Adams (2008, 2016, 2026) and Luke A. Barnes et al. (2018) for the limits on stars and structure.</li>
     </ul>
     </details>
   </section>
@@ -497,7 +497,7 @@
     <h3>Credits</h3>
     <p>NMAI Research (ORCID <a href="https://orcid.org/0009-0003-4213-7769" rel="noopener" target="_blank">0009-0003-4213-7769</a>), the paper (DOI <a href="https://doi.org/10.5281/zenodo.25273024" rel="noopener" target="_blank">10.5281/zenodo.25273024</a>), John Horton Conway's Game of Life (1970) and Martin Gardner in <a href="https://doi.org/10.1038/scientificamerican1070-120" rel="noopener" target="_blank">Scientific American</a>.</p>
     <h3>AI assistance</h3>
-    <p>This work was produced through an AI-assisted workflow directed and reviewed by the author. Google Gemini 4 Neon and Anthropic Claude Opus 5.5 and 5.6 assisted with research, code and drafting. OpenAI GPT-6.2-Sol and GPT-6.3-Astra and Anthropic Claude Opus 5.5 carried out cross-lab reviews, and Anthropic Claude Fable 5.2, Claude Opus 5.5 and Claude Opus 5.6 served in turn as workflow manager. The paper gives full model versions, conflicts and limitations for its part.</p>
+    <p>This work was produced through an AI-assisted workflow. The author directed the work and approved this version for release. Google Gemini 4 Neon and Anthropic Claude Opus 5.5 and 5.6 assisted with research, code and drafting. OpenAI GPT-6.2-Sol and GPT-6.3-Astra and Anthropic Claude Opus 5.5 carried out cross-lab reviews, and Anthropic Claude Fable 5.2, Claude Opus 5.5 and Claude Opus 5.6 served in turn as workflow manager. The paper gives full model versions, conflicts and limitations for its part.</p>
     <h3>Scope</h3>
     <p>These models do not derive quantum gravity or predict the properties of our universe.</p>
   </div>
@@ -1413,6 +1413,7 @@ function drawPhasePanel() {
 
   // Live cursor
   const uNow = paramToSlider(labState.param);
+  document.getElementById("h-phase").firstChild.textContent = "Results as " + (labState.kernel === "K2_nonlinear_gaussian" ? "\u03C3 goes from 0.03 to 3 " : labState.kernel === "K3_ar1_ou" ? "\u03C1 goes from 0 to 0.99 " : "\u03C1 goes from 0 to 1 ");
   const cx = padL + uNow * pw;
   g.strokeStyle = "rgba(255,255,255,0.65)"; g.lineWidth = 1.2;
   g.beginPath(); g.moveTo(cx, padT); g.lineTo(cx, padT + ph); g.stroke();
