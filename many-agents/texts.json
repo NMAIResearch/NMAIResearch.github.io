@@ -1,0 +1,242 @@
+{
+  "about": "The words of the page. No numbers here: every number is a {placeholder} that build.py fills in from day.json.",
+  "en": {
+    "title": "A day with many AI agents",
+    "description": "Many AI agents on one computer for a whole day, drawn from the records: the queue, the board, the checks, and the things that still went wrong.",
+    "intro": [
+      "{seats} named AI agents, with short-lived helpers beside them, worked on one computer for {hours} hours. They wrote, programmed, drew and checked each other. This page shows the whole day, counted from the records.",
+      "It is for people who want to run more than one agent. You will see what goes wrong without help, what three small tools do about it, and which one to try first."
+    ],
+    "sections": {
+      "day": "The whole day",
+      "queue": "The queue",
+      "board": "The board",
+      "check": "The last check",
+      "wrong": "Things that still went wrong",
+      "start": "Start with two agents",
+      "how": "How it was counted"
+    },
+    "day_text": "Most rows show one agent, named by its task. One row holds two agents, and three rows hold the helpers. Time runs from left to right, from hour {first} to hour {hours}.",
+    "legend": {
+      "card": "a job on the graphics card",
+      "jobs": "other work through the queue",
+      "messages": "a message to other agents",
+      "stops": "a check that said no"
+    },
+    "hour": "Hour",
+    "top": {
+      "card": "The graphics card: one job at a time",
+      "workers": "Helpers at work at the same time, at most {workers_most} on this day"
+    },
+    "groups": {
+      "lead": "Leading",
+      "write": "Writing",
+      "tools": "Tools",
+      "games": "Games",
+      "pictures": "Pictures and film"
+    },
+    "lanes": {
+      "manager": "Manager",
+      "readers": "Readers and helpers, one row for all",
+      "prices": "Prices and papers",
+      "papers": "Papers",
+      "website": "Website and papers",
+      "water": "Water figures",
+      "counting": "Another paper",
+      "shelf": "Preparing a test",
+      "law": "Law pages, two agents",
+      "plans": "Reading plans",
+      "checks": "Checking and mending",
+      "tools": "Tools and archive",
+      "repairs": "Repairs, many helpers",
+      "course": "A course, many helpers",
+      "racing": "Racing game",
+      "sports": "Sports game",
+      "keyboard": "Music game",
+      "small": "Small games",
+      "new_a": "New game, idea A",
+      "new_b": "New game, idea B",
+      "new_c": "New game, idea C",
+      "visuals": "Pictures for music",
+      "moving": "Moving pictures",
+      "video": "Video tools",
+      "cutter": "Film cutter"
+    },
+    "lane_label": "{name}. Jobs on the graphics card: {card}. Other work in the queue: {jobs} stretches. Messages: {messages}. Checks that said no: {stops}.",
+    "not_shown": "not shown",
+    "table": "The rows as numbers",
+    "table_heads": ["Row", "Jobs on the graphics card", "Other work, stretches", "Messages", "Checks that said no"],
+    "tools": {
+      "queue": {
+        "big": "{card_jobs} jobs",
+        "kind": "took turns on one graphics card. Never two at the same time.",
+        "without": "Without it: two agents start heavy work in the same minute. Both get slow, or one fails because the memory is full. In the worst case the computer closes other programs, and the agents with them.",
+        "does": "With it: agents are told not to start heavy work by themselves. An agent asks the queue, says how much memory it needs and for how long, and waits for its turn. Only a fixed number of helpers can work at the same time. A job that needs more memory than it asked for is stopped alone. A job on the card that only takes longer than it said is written down, not stopped.",
+        "story": "On this day: at the busiest moment {card_most_in_line} jobs stood in line for the card. {card_waited} of the {card_jobs} waited for more than a minute, one of them for {card_longest_wait} minutes. The card was at work for {card_hours} of the {hours} hours. One job reached its memory limit and was stopped alone."
+      },
+      "board": {
+        "big": "{claims} recorded claims",
+        "kind": "on files and folders. No two agents had claimed the same place at the same time.",
+        "without": "Without it: two agents change the same file. The one that saves last wipes out the work of the other, and nobody notices.",
+        "does": "With it: the rule is to claim a file or folder before writing in it. If another agent holds it, the claim is refused and the board says who that is. Nothing stops an agent that ignores the rule, so every agent has to follow it. Agents also leave short messages there: a question, a task, a result.",
+        "story": "On this day: two agents had to change the same list. One held it, the other asked. The first finished its own line and said so, and the second then changed its two lines. That took {share_minutes} minutes, and no line was lost."
+      },
+      "check": {
+        "big": "{checks_no} of {checks}",
+        "kind": "saved results of the last check said no.",
+        "without": "Without it: an agent says “done”, and it sounds convincing. Something unfinished goes public.",
+        "does": "With it: before anything goes public, a program looks at it. Do the tests pass? Would a file or a section disappear? Is there private text in it? If one point fails, nothing is sent, however sure the agent sounds. It finds only what it was told to look for, and it helps only if nobody goes around it.",
+        "story": "On this day: a new page was ready, but a sentence about it had no Hungarian twin yet. The check said no. With the translation it said yes. Not every no is a mistake: {checks_no_address} of the {checks_no} came from rehearsals, because a web address did not exist yet."
+      }
+    },
+    "wrong_intro": "The tools do not make agents careful. Three true examples:",
+    "wrong": [
+      "<b>A test that frightened.</b> An agent tried its new tests on an old version of the queue. The old version really did fill its memory limit, again and again. The system showed {memory_notices} warnings that memory had run out. Nothing was short of memory. It was only the test.",
+      "<b>A warning that was read late.</b> One agent stopped a program of its own, and could have hit another agent's program of the same name. It said so on the board at once. The other agent read it {longest_read} hours later. Of the {addressed} messages to a single agent ({messages} in all), {read_in_ten} were read within ten minutes, and {unread} were still unread at hour {hours}. A board only helps those who look at it.",
+      "<b>A stop that came too late.</b> This one is not in the picture. An order to stop came. Just then several things were on their way out, one after the other. The last two still went out, less than a minute later, before the agent in charge had read the message. Both had passed their checks. But a stop only works once somebody reads it."
+    ],
+    "start_text": [
+      "With two agents, <b>begin with the board</b>. It is one file, it needs no graphics card, and two agents in one folder can get in each other's way from the first minute. Add the queue when both start heavy work. Set up the last check for your own files. An agent can write a first version, and you try it with a mistake made on purpose: it has to know what must never happen to <em>your</em> files.",
+      "You need a computer with Linux and Python for the board. The queue is made for one NVIDIA graphics card. It has also been tested on Windows and macOS, but less."
+    ],
+    "steps": [
+      "Give each agent a name of its own.",
+      "Tell both: before you write in a folder, claim it. If the claim is refused, do something else or ask.",
+      "Tell both: read the board at the start, and before each claim.",
+      "Let them work for an hour, then read the board yourself."
+    ],
+    "links": [
+      ["https://github.com/NMAIResearch/agentboard-example", "Agent board on GitHub, with a first run in nine lines"],
+      ["https://github.com/NMAIResearch/turnstile-example", "Turnstile, the queue, on GitHub"]
+    ],
+    "links_note": "Both are worked examples, not finished products. Please read them before you rely on them.",
+    "how_text": [
+      "A program read the queue's log, the board's file and the saved results of the checks, and wrote one small data file. The page is built from that file. Work of one row that lies less than {join} minutes apart is drawn as one bar. The hours are counted from the start of the picture, so they are not times of day. The manager's messages are counted but not drawn.",
+      "The manager started {runs} runs of AI models on this day: {runs_anthropic} with models from Anthropic, {runs_google} from Google and {runs_openai} from OpenAI. A run can be one reading of a text, or hours of work.",
+      "What the records do not hold: refused claims, and checks whose result nobody saved. So the page cannot say how often a claim was refused, and there may have been more checks than {checks}. Very short work is drawn a little wider than it was, or nobody would see it.",
+      "This is one day on one computer, not more. The page does not say that this way of working is safe, or cheaper than another."
+    ],
+    "feedback": "Did you find a mistake? Please report it on the <a href=\"{feedback}\">feedback page</a>.",
+    "disclosure": "AI disclosure: this page was drafted with Opus 5.6 (Claude Code CLI), which is also one of the agents in the picture. The author directed the work and approved this version for release."
+  },
+  "hu": {
+    "title": "Egy nap sok MI-ügynökkel",
+    "description": "Sok MI-ügynök egy számítógépen, egy teljes napon át, a feljegyzésekből megrajzolva: a sor, a tábla, az ellenőrzések, és ami mégis elromlott.",
+    "intro": [
+      "{seats} névvel ellátott MI-ügynök dolgozott egy számítógépen {hours} órán át, rövid időre indított segítőkkel együtt. Írtak, programoztak, rajzoltak, és ellenőrizték egymást. Ez az oldal a feljegyzések alapján mutatja be a teljes napot.",
+      "Azoknak szól, akik egynél több ügynököt szeretnének futtatni. Kiderül, mi romlik el segítség nélkül, mit tesz ellene három kis eszköz, és melyiket érdemes először kipróbálni."
+    ],
+    "sections": {
+      "day": "A teljes nap",
+      "queue": "A sor",
+      "board": "A tábla",
+      "check": "Az utolsó ellenőrzés",
+      "wrong": "Ami mégis elromlott",
+      "start": "Kezdés két ügynökkel",
+      "how": "Hogyan készültek a számok"
+    },
+    "day_text": "A legtöbb sáv egy ügynök, a feladatáról elnevezve. Egy sávban két ügynök van, három sávban pedig a segítők. Az idő balról jobbra halad, {first} órától {hours} óráig.",
+    "legend": {
+      "card": "munka a videókártyán",
+      "jobs": "más, sorba állított munka",
+      "messages": "üzenet más ügynököknek",
+      "stops": "egy ellenőrzés nemet mondott"
+    },
+    "hour": "Óra",
+    "top": {
+      "card": "A videókártya: egyszerre egy munka",
+      "workers": "Egyszerre dolgozó segítők, ezen a napon legfeljebb {workers_most}"
+    },
+    "groups": {
+      "lead": "Irányítás",
+      "write": "Írás",
+      "tools": "Eszközök",
+      "games": "Játékok",
+      "pictures": "Képek és film"
+    },
+    "lanes": {
+      "manager": "Irányító",
+      "readers": "Olvasók és segítők, közös sávban",
+      "prices": "Árak és tanulmányok",
+      "papers": "Tanulmányok",
+      "website": "Honlap és tanulmányok",
+      "water": "Vízadatok",
+      "counting": "Egy másik tanulmány",
+      "shelf": "Egy teszt előkészítése",
+      "law": "Jogi oldalak, két ügynök",
+      "plans": "Tervek olvasása",
+      "checks": "Ellenőrzés és javítás",
+      "tools": "Eszközök és archívum",
+      "repairs": "Javítások, sok segítő",
+      "course": "Egy tanfolyam, sok segítő",
+      "racing": "Versenyjáték",
+      "sports": "Sportjáték",
+      "keyboard": "Zenés játék",
+      "small": "Kis játékok",
+      "new_a": "Új játék, A ötlet",
+      "new_b": "Új játék, B ötlet",
+      "new_c": "Új játék, C ötlet",
+      "visuals": "Képek zenéhez",
+      "moving": "Mozgó képek",
+      "video": "Videós eszközök",
+      "cutter": "Filmvágó"
+    },
+    "lane_label": "{name}. Munkák a videókártyán: {card}. Más munka a sorban: {jobs} szakasz. Üzenetek: {messages}. Nemet mondó ellenőrzések: {stops}.",
+    "not_shown": "nem szerepel",
+    "table": "A sávok számokban",
+    "table_heads": ["Sáv", "Munkák a videókártyán", "Más munka, szakaszok", "Üzenetek", "Nemet mondó ellenőrzések"],
+    "tools": {
+      "queue": {
+        "big": "{card_jobs} munka",
+        "kind": "váltotta egymást egyetlen videókártyán. Soha nem futott kettő egyszerre.",
+        "without": "Nélküle: két ügynök ugyanabban a percben kezd nehéz munkába. Mindkettő lelassul, vagy az egyik leáll, mert betelt a memória. A legrosszabb esetben a számítógép más programokat is bezár, velük együtt az ügynököket is.",
+        "does": "Vele: az ügynökök azt az utasítást kapják, hogy ne indítsanak el maguktól nehéz munkát. Az ügynök beáll a sorba, megmondja, mennyi memória kell és mennyi időre, aztán megvárja, míg sorra kerül. Egyszerre csak meghatározott számú segítő dolgozhat. Ha egy munkának több memória kell, mint amennyit kért, csak az az egy munka áll le. Ha egy munka a videókártyán csak tovább tart a megadott időnél, a sor feljegyzi, de nem állítja le.",
+        "story": "Ezen a napon: a legzsúfoltabb pillanatban {card_most_in_line} munka várt a kártyára. A {card_jobs} munkából {card_waited} várt egy percnél tovább, az egyik {card_longest_wait} percig. A kártya a {hours} órából {card_hours} órán át dolgozott. Egy munka elérte a memóriakorlátját, és a rendszer csak azt az egyet állította le."
+      },
+      "board": {
+        "big": "{claims} feljegyzett foglalás",
+        "kind": "fájlokra és mappákra. Soha nem foglalta le két ügynök egyszerre ugyanazt a helyet.",
+        "without": "Nélküle: két ügynök ugyanazt a fájlt módosítja. Aki utoljára ment, eltünteti a másik munkáját, és ezt senki sem veszi észre.",
+        "does": "Vele: a szabály az, hogy az ügynök írás előtt lefoglalja a fájlt vagy a mappát. Ha az már másé, a tábla elutasítja a foglalást, és megmondja, kié a hely. Semmi sem állítja meg azt az ügynököt, amelyik nem törődik a szabállyal, ezért mindegyiknek be kell tartania. Az ügynökök rövid üzeneteket is hagynak itt: kérdést, feladatot, eredményt.",
+        "story": "Ezen a napon: két ügynöknek ugyanazt a listát kellett módosítania. Az egyiké volt, a másik megkérdezte, írhat-e bele. Az első befejezte a saját sorát, és szólt, a második ezután átírta a maga két sorát. Az egész {share_minutes} percig tartott, és egyetlen sor sem veszett el."
+      },
+      "check": {
+        "big": "{checks} eredményből {checks_no}",
+        "kind": "mondott nemet. Ezek az utolsó ellenőrzés elmentett eredményei.",
+        "without": "Nélküle: az ügynök azt mondja, „kész”, és ez meggyőzően hangzik. Így félkész dolog kerül nyilvánosságra.",
+        "does": "Vele: mielőtt bármi nyilvános lesz, egy program megnézi. Átmennek a tesztek? Eltűnne egy fájl vagy egy fejezet? Van benne magánjellegű szöveg? Ha egyetlen pont is hibás, semmi sem megy ki, akármilyen biztos is a dolgában az ügynök. Csak azt veszi észre, amit keresnie kell, és csak akkor segít, ha senki sem kerüli meg.",
+        "story": "Ezen a napon: egy új oldal már kész volt, de egy róla szóló mondatnak még nem volt magyar párja. Az ellenőrzés nemet mondott. A fordítással együtt már igent. Nem minden „nem” jelent hibát: a {checks_no} elutasításból {checks_no_address} próba közben történt, mert egy webcím még nem létezett."
+      }
+    },
+    "wrong_intro": "Az eszközöktől az ügynökök még nem lesznek óvatosak. Három igaz példa:",
+    "wrong": [
+      "<b>Egy ijesztő teszt.</b> Egy ügynök az új tesztjeit a sor egy régi változatán próbálta ki. A régi változat valóban újra és újra elérte a memóriakorlátját. A rendszer {memory_notices} figyelmeztetést írt ki, hogy elfogyott a memória. Valójában nem fogyott el, a figyelmeztetéseket csak a teszt okozta.",
+      "<b>Egy későn elolvasott figyelmeztetés.</b> Egy ügynök leállította egy saját programját, és ezzel leállíthatta egy másik ügynök ugyanolyan nevű programját is. Ezt azonnal megírta a táblán. A másik ügynök {longest_read} órával később olvasta el. Az egy-egy ügynöknek küldött {addressed} üzenetből (összesen {messages} volt) {read_in_ten}-et tíz percen belül elolvastak, {unread} pedig a {hours}. óra végén még olvasatlan volt. A tábla csak annak segít, aki ránéz.",
+      "<b>Egy leállítás, amely túl későn érkezett.</b> Ez nincs rajta a képen. Jött egy utasítás a leállításra. Éppen akkor több dolog kiküldése zajlott, egymás után. Az utolsó kettő még kiment, nem egészen egy perccel később, mielőtt az irányító ügynök elolvasta volna az üzenetet. Mindkettő átment az ellenőrzésen. De a leállítás csak akkor hat, ha valaki elolvassa."
+    ],
+    "start_text": [
+      "Két ügynöknél <b>a táblával érdemes kezdeni</b>. Egyetlen fájl, nem kell hozzá videókártya, és egy közös mappában két ügynök már az első percben útjába kerülhet egymásnak. A sor akkor jöjjön, amikor már mindkettő nehéz munkát indít. Az utolsó ellenőrzést mindenkinek a saját fájljaihoz kell beállítania. Az első változatot egy ügynök is megírhatja, aztán érdemes egy szándékos hibával kipróbálni: az ellenőrzésnek tudnia kell, mi nem történhet meg soha <em>ezekkel</em> a fájlokkal.",
+      "A táblához linuxos számítógép és Python kell. A sor egyetlen NVIDIA videókártyához készült. Windowson és macOS-en is folyt tesztelés, de kevesebb."
+    ],
+    "steps": [
+      "Minden ügynök kapjon saját nevet.",
+      "Mindkettőnek szóljon az utasítás: mielőtt írsz egy mappába, foglald le. Ha a foglalást elutasítják, csinálj mást, vagy kérdezz.",
+      "Mindkettőnek: olvasd el a táblát az elején és minden foglalás előtt.",
+      "Dolgozzanak egy órát, aztán érdemes a táblát személyesen is elolvasni."
+    ],
+    "links": [
+      ["https://github.com/NMAIResearch/agentboard-example", "Az ügynöktábla a GitHubon, kilencsoros első próbával (angolul)"],
+      ["https://github.com/NMAIResearch/turnstile-example", "Turnstile, a sor, a GitHubon (angolul)"]
+    ],
+    "links_note": "Mindkettő kidolgozott példa, nem kész termék. Érdemes elolvasni őket, mielőtt valaki rájuk bízza magát.",
+    "how_text": [
+      "Egy program beolvasta a sor naplóját, a tábla fájlját és az ellenőrzések elmentett eredményeit, majd egyetlen kis adatfájlt írt belőlük. Az oldal ebből a fájlból készül. Ha egy sávban két munka között {join} percnél kevesebb telt el, egy vonalként látszanak. Az órák a kép elejétől számítanak, tehát nem napszakok. Az irányító üzenetei benne vannak a számokban, de a képen nem látszanak.",
+      "Az irányító ezen a napon {runs} MI-modell-futtatást indított: {runs_anthropic}-at az Anthropic, {runs_google}-öt a Google és {runs_openai}-at az OpenAI modelljeivel. Egy futtatás lehet egy szöveg egyszeri elolvasása, de többórás munka is.",
+      "Ami nincs benne a feljegyzésekben: az elutasított foglalások, és azok az ellenőrzések, amelyeknek senki sem mentette el az eredményét. Ezért az oldal nem tudja megmondani, hányszor utasított el foglalást a tábla, és {checks} ellenőrzésnél több is lehetett. A nagyon rövid munkák a valóságosnál kicsit szélesebbek a képen, különben nem látszanának.",
+      "Ez egyetlen nap egyetlen számítógépen, nem több. Az oldal nem állítja, hogy ez a munkamód biztonságos, vagy hogy olcsóbb egy másiknál."
+    ],
+    "feedback": "Hibát talált? Erre szolgál a <a href=\"{feedback}\">visszajelzési oldal</a>.",
+    "disclosure": "MI-nyilatkozat: az oldal szövege az Opus 5.6 (Claude Code CLI) segítségével készült, amely maga is a képen látható ügynökök egyike. A munkát a szerző irányította, és ezt a változatot ő hagyta jóvá közzétételre.",
+    "translation": "A magyar fordítás az Opus 5.6 (Claude Code CLI) segítségével készült. Eltérés esetén az angol változat az irányadó."
+  }
+}
