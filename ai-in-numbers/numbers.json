@@ -131,6 +131,12 @@
       "source": "iea_april",
       "page": 108,
       "words": "Total 360 416 485 945 1 193 1 008 1 637 868 1 013 833 942"
+    },
+    "future_from": {
+      "value": 2025,
+      "source": "iea_november",
+      "page": 85,
+      "words": "Global electricity generation for data centres in the STEPS, 2025-2030"
     }
   }
 }

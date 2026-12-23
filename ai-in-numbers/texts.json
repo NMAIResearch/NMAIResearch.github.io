@@ -22,10 +22,10 @@
     },
     "blocks": {
       "models": {
-        "kind": "OpenAI's dearest model against its cheapest",
+        "kind": "OpenAI's dearest flagship model against its cheapest",
         "big": "{ratio} times",
-        "quote": "On {read}, the dearest of OpenAI's four flagship models cost {ratio} times as much as the cheapest, for the same number of tokens in and out.",
-        "note": "A token is a piece of a word. {dear}: ${dear_in} for a million tokens in and ${dear_out} for a million out. {cheap}: ${cheap_in} and ${cheap_out}.",
+        "quote": "On {read}, on OpenAI's price list for developers, the dearest of four flagship models cost {ratio} times as much as the cheapest, for each token (a piece of a word) in and out.",
+        "note": "{dear}: ${dear_in} for a million tokens in and ${dear_out} for a million out. {cheap}: ${cheap_in} and ${cheap_out}.",
         "not": "It does not say which model is worth its price. The cheap one can fail at work that the dear one finishes.",
         "by": "OpenAI set the prices. We divided them.",
         "when": "{read}",
@@ -33,10 +33,10 @@
         "more": "AI Cost Watch: prices at more companies"
       },
       "spending": {
-        "kind": "Planned spending in {cap_year}, for each of four companies",
+        "kind": "Planned capital spending in {cap_year}, for each of four companies",
         "big": "${cap_low} to ${cap_high} billion",
-        "quote": "Amazon, Alphabet, Microsoft and Meta each expect capital spending of about ${cap_low} billion to ${cap_high} billion in {cap_year}.",
-        "note": "Capital spending is the money for buildings, computers and other equipment.",
+        "quote": "For {cap_year}, Meta expects capital spending of {p_meta}, Microsoft {p_microsoft}, Alphabet {p_alphabet} and Amazon {p_amazon}.",
+        "note": "Capital spending is the money for a company's buildings, computers and other equipment.",
         "not": "It does not say what AI alone costs. The four companies count in different ways, so please do not add the figures up.",
         "by": "Each company, for itself",
         "when": "{cap_first} to {cap_last}",
@@ -59,8 +59,8 @@
       "future": {
         "kind": "Electricity for the world's data centres in {fut_year}, in one scenario",
         "big": "{fut} TWh",
-        "quote": "In one scenario of the International Energy Agency (IEA), the electricity use of the world's data centres doubles to {fut} terawatt-hours (TWh) by {fut_year}.",
-        "note": "The scenario is called Stated Policies. It is the newest IEA figure that we found.",
+        "quote": "In one scenario of the International Energy Agency (IEA), the electricity use of the world's data centres doubles between {fut_from} and {fut_year}, to {fut} terawatt-hours (TWh).",
+        "note": "The scenario, Stated Policies, counts policies in force and policies proposed but not yet adopted.",
         "not": "It does not say what will happen. In April the IEA had {base} TWh in its Base Case, and {lo} to {hi} TWh in its other cases.",
         "by": "IEA",
         "when": "{nov}, for the year {fut_year}",
@@ -71,9 +71,9 @@
       "question": {
         "kind": "Electricity for one question to ChatGPT or Codex, the middle value",
         "big": "{wh} Wh",
-        "quote": "Half of all questions to ChatGPT and Codex used no more than {wh} watt-hours (Wh) of electricity in {month}, by OpenAI's own estimate.",
-        "note": "OpenAI looked at a sample of one question in a thousand, with pictures and sound among them.",
-        "not": "It does not say how much all questions use together. Long jobs use far more, so the average is {wh_mean} Wh. Training the models is not included.",
+        "quote": "Half of all questions to ChatGPT and Codex used no more than {wh} watt-hours (Wh) of electricity in {month}, and the average was {wh_mean} Wh, by OpenAI's own estimate.",
+        "note": "Codex is OpenAI's coding tool. The sample is one question in a thousand, and the records cover more than a quarter of the computing power for answers.",
+        "not": "It does not say how much all questions use together. Long jobs pull the average up. Training the models is not included.",
         "by": "OpenAI, about its own service",
         "when": "{dec}, for {month}",
         "where": "{t_q}, page {p_q}, table 1",
@@ -82,9 +82,9 @@
       "water": {
         "kind": "Water for one question to ChatGPT or Codex, on average",
         "big": "{ml} ml",
-        "quote": "On average, a question to ChatGPT or Codex used up {ml} millilitres (ml) of water at the data centre in {month}, by OpenAI's own estimate.",
+        "quote": "On average, a question to ChatGPT or Codex used up {ml} millilitres (ml) of water at the data centre in {month}, but half of all questions used no more than {ml_med} ml, by OpenAI's own estimate.",
         "note": "For most of the computing power, OpenAI used averages for a region, not the site's own water figure.",
-        "not": "It does not say what is usual: the middle value is {ml_med} ml. Nor does it say how much water went into making the electricity. OpenAI counts that apart, for the United States only: {ml_power} ml on average.",
+        "not": "It does not say how much water went into making the electricity. OpenAI counts that apart, for the United States only: on average {ml_nohydro} ml without hydropower and {ml_power} ml with it.",
         "by": "OpenAI, about its own service",
         "when": "{dec}, for {month}",
         "where": "{t_q}, page {p_q}, table 1",
@@ -94,17 +94,17 @@
     "about_title": "About this page",
     "about_text": [
       "We did not measure these numbers. They come from the companies and from the IEA. A small program builds the page from the data files of our tools and from the sources above.",
-      "Did you find a mistake? Please tell us on the <a href=\"{feedback}\">feedback page</a>."
+      "Did you find a mistake? Please tell us on <a href=\"{feedback}\">our feedback page</a>."
     ],
     "disclosure": "AI disclosure: this page was drafted with Opus 5.6 (Claude Code CLI). It is a model by Anthropic, a competitor of OpenAI, Alphabet and Meta. Amazon has invested in Anthropic. The author directed the work and approved this version for release.",
     "glance": "The six numbers"
   },
   "hu": {
     "title": "Az MI hat számban",
-    "description": "Hat szám az MI áráról, áramfogyasztásáról és vízfogyasztásáról. Mindegyik mellett ott a forrása, a dátuma és az, hogy mit nem mond el.",
+    "description": "Hat szám az MI áráról, áramfogyasztásáról és vízfogyasztásáról. Mindegyik mellett ott a forrása, a dátuma és az, hogy mi nem derül ki belőle.",
     "intro": [
-      "Ár, áram és víz: hat szám, amelyet idézhet. Mindegyik mellett ott a forrása, a dátuma és egy sor arról, hogy mit nem mond el.",
-      "Minden forrást megnyitottunk ezen a napon: {read}"
+      "Ár, áram és víz: hat szám, amelyet idézhet. Mindegyik mellett ott a forrása, a dátuma és egy sor arról, hogy mi nem derül ki belőle.",
+      "Minden forrást {read_on} nyitottunk meg."
     ],
     "counted": "Ki számolta",
     "when": "Dátum",
@@ -121,11 +121,11 @@
     },
     "blocks": {
       "models": {
-        "kind": "Az OpenAI legdrágább modellje a legolcsóbbhoz képest",
+        "kind": "Az OpenAI legdrágább fő modellje a legolcsóbbhoz képest",
         "big": "{ratio}-szoros ár",
-        "quote": "Az OpenAI négy fő modellje közül a legdrágább {ratio}-szor annyiba került, mint a legolcsóbb, ugyanannyi bemenő és kimenő tokenre számolva ({read}).",
-        "note": "A token egy szó darabja. {dear}: {dear_in} dollár egymillió bemenő és {dear_out} dollár egymillió kimenő tokenért. {cheap}: {cheap_in} és {cheap_out} dollár.",
-        "not": "Nem mondja el, melyik modell éri meg az árát. Az olcsó elbukhat olyan feladaton, amelyet a drága megold.",
+        "quote": "{read_on} az OpenAI fejlesztői árlistáján a négy fő modell közül a legdrágább tokenenként (a token egy szó darabja) {ratio}-szor annyiba került, mint a legolcsóbb, bemenetnél és kimenetnél is.",
+        "note": "{dear}: {dear_in} dollár egymillió bemenő és {dear_out} dollár egymillió kimenő tokenért. {cheap}: {cheap_in} és {cheap_out} dollár.",
+        "not": "Ebből nem derül ki, melyik modell éri meg az árát. Az olcsó elbukhat olyan feladaton, amelyet a drága megold.",
         "by": "Az árakat az OpenAI szabta meg. Az osztás a miénk.",
         "when": "{read}",
         "where": "Árlista fejlesztőknek, a „Flagship models” cím alatt",
@@ -134,33 +134,33 @@
       "spending": {
         "kind": "Négy cég tervezett beruházása {cap_year}-ban, cégenként",
         "big": "{cap_low} és {cap_high} milliárd dollár között",
-        "quote": "Az Amazon, az Alphabet, a Microsoft és a Meta egyenként körülbelül {cap_low} és {cap_high} milliárd dollár közötti beruházásra számít {cap_year}-ban.",
-        "note": "A beruházás az a pénz, amely épületekre, számítógépekre és más eszközökre megy.",
-        "not": "Nem mondja el, mennyibe kerül maga az MI. A négy cég másképp számol, ezért kérjük, ne adja össze a számokat.",
+        "quote": "{cap_year}-ra a Meta {p_meta}, a Microsoft {p_microsoft}, az Alphabet {p_alphabet}, az Amazon pedig {p_amazon} beruházással számol.",
+        "note": "A beruházás itt az egész cég kiadása épületekre, számítógépekre és más eszközökre.",
+        "not": "Ebből nem derül ki, mennyibe kerül maga az MI. A négy cég másképp számol, ezért kérjük, ne adja össze a számokat.",
         "by": "Minden cég a sajátját",
         "when": "{cap_first} és {cap_last} között",
-        "range": "{low} és {high} milliárd dollár között",
-        "about": "körülbelül {low} milliárd dollár",
+        "range": "{low} és {high} milliárd dollár közötti",
+        "about": "körülbelül {low} milliárd dolláros",
         "more": "AI Cost Watch: hogyan változtak ezek a tervek"
       },
       "world": {
         "kind": "A világ adatközpontjainak áramfogyasztása {dc_year}-ben",
         "big": "{dc} TWh",
-        "quote": "A világ adatközpontjai {dc_year}-ben {dc} terawattóra (TWh) áramot használtak a Nemzetközi Energiaügynökség (IEA) becslése szerint.",
-        "note": "Ez {dc} milliárd kilowattóra, vagyis körülbelül {share} százaléka annak a {all} TWh áramnak, amelyet az egész világ abban az évben használt.",
-        "not": "Nem mondja el, mennyi ebből az MI. Az adatközpontok fájlokat is tárolnak, és filmeket is közvetítenek. Az IEA modellel számol, a leszállított szerverek számából.",
+        "quote": "A világ adatközpontjai {dc_year}-ben {dc} terawattóra (TWh) áramot fogyasztottak a Nemzetközi Energiaügynökség (IEA) becslése szerint.",
+        "note": "Ez {dc} milliárd kilowattóra, vagyis körülbelül {share} százaléka annak a {all} TWh áramnak, amelyet az egész világ abban az évben felhasznált.",
+        "not": "Ebből nem derül ki, mekkora része az MI. Az adatközpontok fájlokat is tárolnak, és filmek streamelését is kiszolgálják. Az IEA ezt modellel, a leszállított szerverek számából becsüli.",
         "by": "IEA",
         "when": "{apr} (a {dc_year}. évről)",
         "where": "{t_dc}, {p_dc}. oldal, A.1 táblázat",
         "more": "Forecast Scorecard: mit mérnek az ilyen adatok",
-        "also": "A világ összesen: {t_jul}"
+        "also": "A világ teljes fogyasztása: {t_jul}"
       },
       "future": {
         "kind": "A világ adatközpontjainak áramfogyasztása {fut_year}-ban, egy forgatókönyv szerint",
         "big": "{fut} TWh",
-        "quote": "A Nemzetközi Energiaügynökség (IEA) egyik forgatókönyvében a világ adatközpontjainak áramfogyasztása {fut_year}-ra megduplázódik, és eléri az {fut} terawattórát (TWh).",
-        "note": "A forgatókönyv neve Stated Policies. Ez a legújabb IEA-adat, amelyet találtunk.",
-        "not": "Nem mondja el, mi fog történni. Áprilisban az IEA alapesetében {base} TWh állt, a többi esetben {lo} és {hi} TWh közötti érték.",
+        "quote": "A Nemzetközi Energiaügynökség (IEA) egyik forgatókönyvében a világ adatközpontjainak áramfogyasztása {fut_from} és {fut_year} között megduplázódik, és eléri az {fut} terawattórát (TWh).",
+        "note": "A Stated Policies nevű forgatókönyv a hatályos és a javasolt, de még el nem fogadott intézkedésekkel számol.",
+        "not": "Ebből nem derül ki, mi fog történni. Áprilisban az IEA alapforgatókönyvében {base} TWh szerepelt, a többi forgatókönyvben {lo} és {hi} TWh közötti érték.",
         "by": "IEA",
         "when": "{nov} (a {fut_year}. évről)",
         "where": "{t_fut}, {p_fut}. oldal",
@@ -170,9 +170,9 @@
       "question": {
         "kind": "Egy ChatGPT- vagy Codex-kérdés áramfogyasztása, középső érték",
         "big": "{wh} Wh",
-        "quote": "A ChatGPT-nek és a Codexnek feltett kérdések fele legfeljebb {wh} wattóra (Wh) áramot használt {month}, az OpenAI saját becslése szerint.",
-        "note": "Az OpenAI minden ezredik kérdést nézte meg, képekkel és hanggal együtt.",
-        "not": "Nem mondja el, mennyit használ az összes kérdés együtt. A hosszú feladatok sokkal többet fogyasztanak, ezért az átlag {wh_mean} Wh. A modellek tanítása nincs benne.",
+        "quote": "A ChatGPT- és Codex-kérdések fele legfeljebb {wh} wattóra (Wh) áramot fogyasztott {month}, az átlag pedig {wh_mean} Wh volt, az OpenAI saját becslése szerint.",
+        "note": "A Codex az OpenAI programozó eszköze. A mintába ezer kérdésből egy került, az adatok pedig a válaszadás számítási teljesítményének több mint negyedét fedik le.",
+        "not": "Ebből nem derül ki, mennyit fogyaszt az összes kérdés együtt. Az átlagot a hosszú feladatok húzzák fel. A modellek tanítása nincs benne.",
         "by": "Az OpenAI, a saját szolgáltatásáról",
         "when": "{dec} (a mérés hónapja: {month_name})",
         "where": "{t_q}, {p_q}. oldal, 1. táblázat",
@@ -181,9 +181,9 @@
       "water": {
         "kind": "Egy ChatGPT- vagy Codex-kérdés vízfogyasztása, átlagosan",
         "big": "{ml} ml",
-        "quote": "Egy kérdés a ChatGPT-nek vagy a Codexnek átlagosan {ml} milliliter (ml) vizet használt el az adatközpontban {month}, az OpenAI saját becslése szerint.",
-        "note": "A számítási teljesítmény nagyobb részénél az OpenAI egy egész térség átlagával számolt, nem a telephely saját vízadatával.",
-        "not": "Nem mondja el, mi a szokásos: a középső érték {ml_med} ml. Azt sem mondja el, mennyi víz kellett az áram előállításához. Ezt az OpenAI külön számolja, csak az Egyesült Államokra: átlagosan {ml_power} ml.",
+        "quote": "Egy ChatGPT- vagy Codex-kérdés átlagosan {ml} milliliter (ml) vizet használt fel az adatközpontban {month}, de a kérdések fele legfeljebb {ml_med} ml-t, az OpenAI saját becslése szerint.",
+        "note": "A számítási teljesítmény nagyobb részénél az OpenAI térségi átlagokkal számolt, nem az adott telephely saját vízadatával.",
+        "not": "Ebből nem derül ki, mennyi víz kellett az áram előállításához. Ezt az OpenAI külön számolja, csak az Egyesült Államokra: átlagosan {ml_nohydro} ml a vízerőművek nélkül és {ml_power} ml velük együtt.",
         "by": "Az OpenAI, a saját szolgáltatásáról",
         "when": "{dec} (a mérés hónapja: {month_name})",
         "where": "{t_q}, {p_q}. oldal, 1. táblázat",
@@ -193,7 +193,7 @@
     "about_title": "Erről az oldalról",
     "about_text": [
       "Ezeket a számokat nem mi mértük. A cégektől és az IEA-tól származnak. Az oldalt egy kis program állítja össze az eszközeink adatfájljaiból és a fenti forrásokból.",
-      "Hibát talált? Itt írhatja meg nekünk: <a href=\"{feedback}\">visszajelzési oldal</a>."
+      "Hibát talált? Kérjük, jelezze <a href=\"{feedback}\">a visszajelzési oldalunkon</a>."
     ],
     "disclosure": "MI-nyilatkozat: az oldal szövege az Opus 5.6 (Claude Code CLI) segítségével készült. Ez az Anthropic modellje, az Anthropic pedig az OpenAI, az Alphabet és a Meta versenytársa. Az Amazon befektetett az Anthropicba. A munkát a szerző irányította, és ezt a változatot ő hagyta jóvá közzétételre.",
     "translation": "A magyar fordítás az Opus 5.6 (Claude Code CLI) segítségével készült. Eltérés esetén az angol változat az irányadó.",

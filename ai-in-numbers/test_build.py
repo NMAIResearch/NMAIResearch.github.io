@@ -39,7 +39,7 @@ class PageFollowsTheData(unittest.TestCase):
         fore = next(x for x in TOOLS["forecast-scorecard"].splitlines() if x.startswith("O03,"))
         for name, tools in {
             "one question": change("OAI-E-MED", "0.33", "0.34"), "average": change("OAI-E-MEAN", "2.9", "3.0"),
-            "water": change("OAI-DW-MEAN", "0.97", "0.98"), "water, middle value": change("OAI-DW-MED", "0.002", "0.003"), "water for electricity": change("OAI-IW-MEAN", "11", "12"),
+            "water": change("OAI-DW-MEAN", "0.97", "0.98"), "water, middle value": change("OAI-DW-MED", "0.002", "0.003"), "water for electricity": change("OAI-IW-MEAN", "11", "12"), "the same without hydropower": change("OAI-IW0-MEAN", "5.7", "5.8"),
             "Base Case": swap("forecast-scorecard", fore, fore.replace("945", "950")),
             "Microsoft": swap("cost-watch", "Microsoft about $170B for calendar 2026", "Microsoft about $171B for calendar 2026"),
             "Alphabet": swap("cost-watch", "Alphabet $195-205B, Meta $135-145B", "Alphabet $195-206B, Meta $135-145B"),
@@ -96,7 +96,7 @@ class WhatAReaderGets(unittest.TestCase):
                 with self.subTest(f"{lang} {key}"):
                     part = re.search(rf'<article class="figure" id="{key}".*?</article>', page, re.S).group(0)
                     text = html.unescape(part)
-                    self.assertRegex(text, r'<p class="not">' + ("It does not say " if lang == "en" else "Nem mondja el, "))
+                    self.assertRegex(text, r'<p class="not">' + ("It does not say " if lang == "en" else "Ebből nem derül ki, "))
                     self.assertIn(build.MORE[key], text)
                     self.assertRegex(text, r"\b20\d\d\b")
                     quote = re.search(r'<p class="quote">(.*?)</p>', text, re.S).group(1)
@@ -111,6 +111,18 @@ class WhatAReaderGets(unittest.TestCase):
         digits = lambda s: re.findall(r"\d+(?:\.\d+)?", s.replace("1,000", "1000").replace(",", "."))
         for a, b in zip(en, hu):
             self.assertEqual(digits(a), digits(b))
+
+    def test_a_hungarian_day_has_its_ending(self):
+        for iso, text in (("2026-12-23", "2026. december 23-án"), ("2027-01-01", "2027. január 1-jén"), ("2027-01-05", "2027. január 5-én"), ("2027-01-31", "2027. január 31-én")):
+            self.assertEqual(build.on_day(iso, "hu"), text)
+
+    def test_the_sentence_to_quote_carries_what_it_needs(self):
+        need = {"spending": ["$135 to $145", "about $170", "$195 to $205", "about $220"], "question": ["0.33", "2.9"], "water": ["0.97", "0.002"], "future": ["2025", "2030", "1,000"], "models": ["price list for developers", "flagship"]}
+        page = next(iter(PUBLISHED.values()))
+        for key, parts in need.items():
+            quote = html.unescape(re.search(rf'id="{key}".*?<p class="quote">(.*?)</p>', page, re.S).group(1))
+            for part in parts:
+                self.assertIn(part, quote, key)
 
     def test_calm_and_readable_without_scripts(self):
         for page in PUBLISHED.values():
