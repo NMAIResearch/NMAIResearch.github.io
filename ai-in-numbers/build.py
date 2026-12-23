@@ -29,6 +29,10 @@ MONTHS = {"en": "January February March April May June July August September Oct
           "hu": "január február március április május június július augusztus szeptember október november december".split()}
 
 
+# "On the 23rd" in Hungarian: the ending follows the sound of the number.
+ON_DAY = ["jén" if d == 1 else "án" if d in (2, 3, 6, 8, 13, 16, 18, 20, 23, 26, 28, 30) else "én" for d in range(1, 32)]
+
+
 class Stop(Exception):
     """The data no longer has the shape or the state that the page was written for."""
 
@@ -67,6 +71,10 @@ def day(iso, lang):
     return f"{d.day} {MONTHS['en'][d.month - 1]} {d.year}" if lang == "en" else f"{d.year}. {MONTHS['hu'][d.month - 1]} {d.day}."
 
 
+def on_day(iso, lang):
+    return day(iso, lang) if lang == "en" else f"{day(iso, lang)[:-1]}-{ON_DAY[date.fromisoformat(iso).day - 1]}"
+
+
 def one(found, what):
     need(len(found) == 1, f"{what}: expected one row, found {len(found)}")
     return found[0]
@@ -99,36 +107,37 @@ def collect(tools, facts):
     v["base"] = int(base["point"])
 
     rows = {r["row_id"]: r for r in csv.DictReader(io.StringIO(tools["ai-water-tracker"]))}
-    for key, row, unit in (("wh", "OAI-E-MED", "Wh/query"), ("wh_mean", "OAI-E-MEAN", "Wh/query"), ("ml", "OAI-DW-MEAN", "mL/query"), ("ml_med", "OAI-DW-MED", "mL/query"), ("ml_power", "OAI-IW-MEAN", "mL/query")):
+    for key, row, unit in (("wh", "OAI-E-MED", "Wh/query"), ("wh_mean", "OAI-E-MEAN", "Wh/query"), ("ml", "OAI-DW-MEAN", "mL/query"), ("ml_med", "OAI-DW-MED", "mL/query"), ("ml_power", "OAI-IW-MEAN", "mL/query"), ("ml_nohydro", "OAI-IW0-MEAN", "mL/query")):
         need(row in rows and rows[row]["unit"] == unit, f"{row} in the Water Tracker is missing or has another unit")
         v[key] = rows[row]["figure"]
     paper = rows["OAI-E-MED"]
-    need(all(rows[r]["source_url"] == paper["source_url"] and rows[r]["place_in_source"] == paper["place_in_source"] for r in ("OAI-E-MEAN", "OAI-DW-MEAN", "OAI-DW-MED", "OAI-IW-MEAN")), "the five figures of OpenAI no longer share one place")
+    need(all(rows[r]["source_url"] == paper["source_url"] and rows[r]["place_in_source"] == paper["place_in_source"] for r in ("OAI-E-MEAN", "OAI-DW-MEAN", "OAI-DW-MED", "OAI-IW-MEAN", "OAI-IW0-MEAN")), "the six figures of OpenAI no longer share one place")
     month = re.search(r"([A-Z][a-z]+) (\d{4})", paper["sample_and_period"].split("audio),")[1])
     v.update(paper_url=paper["source_url"], paper_date=paper["source_date"], p_q=int(re.search(r"page (\d+)", paper["place_in_source"]).group(1)),
              month=(MONTHS["en"].index(month.group(1)), int(month.group(2))), paper_title=paper["source_title"])
     f = facts["facts"]
-    v.update(dc=f["world_dc"], all=f["world_all"], share=f["world_share"], fut=f["future_dc"], lo=f["future_low"], hi=f["future_high"])
+    v.update(dc=f["world_dc"], all=f["world_all"], share=f["world_share"], fut=f["future_dc"], fut_from=f["future_from"], lo=f["future_low"], hi=f["future_high"])
     need(v["all"]["year"] == v["dc"]["year"], "the world's electricity is for another year than the data centres'")
     need(round(100 * v["dc"]["value"] / v["all"]["value"], 1) == v["share"]["value"], "the share of the world's electricity does not follow from its two numbers")
     need(v["lo"]["value"] < v["base"] < v["hi"]["value"], "the Base Case lies outside the other cases")
     return v
 
 
-def fill(v, facts, lang):
-    """The placeholders of texts.json, as text in one language."""
+def fill(v, facts, lang, spending):
+    """The placeholders of texts.json, as text in one language. spending: the two forms of a company's plan."""
     n = lambda x, p=None: number(x, lang, p)
     decimal = lambda s: s if lang == "en" else s.replace(".", ",")
     s = facts["sources"]
     m, y = v["month"]
     days = sorted(s[c]["date"] for c in COMPANIES)
-    return {"read": day(v["read"], lang), "ratio": n(v["ratio"]), "dear": v["dear"]["name"], "cheap": v["cheap"]["name"],
+    plan = lambda low, high: spending["about" if low == high else "range"].format(low=n(low), high=n(high))
+    return {"read": day(v["read"], lang), "read_on": on_day(v["read"], lang), **{f"p_{c}": plan(*v["plans"][c]) for c in COMPANIES}, "ratio": n(v["ratio"]), "dear": v["dear"]["name"], "cheap": v["cheap"]["name"],
             "dear_in": money(v["dear"]["in"], lang), "dear_out": money(v["dear"]["out"], lang), "cheap_in": money(v["cheap"]["in"], lang), "cheap_out": money(v["cheap"]["out"], lang),
             "cap_low": n(v["cap_low"]), "cap_high": n(v["cap_high"]), "cap_year": str(v["cap_year"]), "cap_first": day(days[0], lang), "cap_last": day(days[-1], lang),
             "dc": n(v["dc"]["value"]), "dc_year": str(v["dc"]["year"]), "p_dc": str(v["dc"]["page"]), "all": n(v["all"]["value"]), "share": n(v["share"]["value"], 1),
-            "fut": n(v["fut"]["value"]), "fut_year": str(v["fut"]["year"]), "p_fut": str(v["fut"]["page"]), "base": n(v["base"]), "lo": n(v["lo"]["value"]), "hi": n(v["hi"]["value"]),
+            "fut": n(v["fut"]["value"]), "fut_year": str(v["fut"]["year"]), "fut_from": str(v["fut_from"]["value"]), "p_fut": str(v["fut"]["page"]), "base": n(v["base"]), "lo": n(v["lo"]["value"]), "hi": n(v["hi"]["value"]),
             "apr": day(s["iea_april"]["date"], lang), "nov": day(s["iea_november"]["date"], lang), "dec": day(v["paper_date"], lang),
-            "wh": decimal(v["wh"]), "wh_mean": decimal(v["wh_mean"]), "ml": decimal(v["ml"]), "ml_med": decimal(v["ml_med"]), "ml_power": decimal(v["ml_power"]), "p_q": str(v["p_q"]),
+            "wh": decimal(v["wh"]), "wh_mean": decimal(v["wh_mean"]), "ml": decimal(v["ml"]), "ml_med": decimal(v["ml_med"]), "ml_power": decimal(v["ml_power"]), "ml_nohydro": decimal(v["ml_nohydro"]), "p_q": str(v["p_q"]),
             "month": f"{MONTHS['en'][m]} {y}" if lang == "en" else f"{y} {MONTHS['hu'][m]}ában" if m == 6 else f"{y}. {MONTHS['hu'][m]}",
             "month_name": f"{y}. {MONTHS['hu'][m]}", "feedback": "../feedback/",
             "t_dc": s["iea_april"]["title"], "t_jul": s["iea_july"]["title"], "t_fut": s["iea_november"]["title"], "t_q": v["paper_title"]}
@@ -151,10 +160,8 @@ def block(key, t, p, v, facts, lang):
     if key == "spending":
         plans, cited = [], []
         for c in COMPANIES:
-            low, high = v["plans"][c]
-            text = t["blocks"][key]["about" if low == high else "range"].format(low=number(low, lang), high=number(high, lang))
             url = page(s[c]["url"], s[c].get("page"))
-            plans.append(f'<li><b>{e(s[c]["by"])}</b>: {e(text)}<br>{link(url, s[c]["title"], other)}, {e(day(s[c]["date"], lang))}</li>')
+            plans.append(f'<li>{e(s[c]["by"])}: {link(url, s[c]["title"], other)}, {e(day(s[c]["date"], lang))}</li>')
             cited.append(f'{s[c]["by"]}, {s[c]["title"]}, {day(s[c]["date"], lang)}, {url}')
         where, cite = f'<ul class="plans">{"".join(plans)}</ul>', "; ".join(cited)
     else:
@@ -178,7 +185,7 @@ STYLE = """.glance{margin:0 0 40px}.glance ul{list-style:none;margin:0;padding:0
 .figure{padding:0 0 34px;margin:0 0 34px;border-bottom:1px solid var(--line)}.figure:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
 .figure h3{margin:0 0 14px;line-height:1.2;color:var(--heading)}.figure .kind{display:block;font-size:.92rem;font-weight:500;line-height:1.5;color:var(--muted);margin-bottom:6px;letter-spacing:0}.figure .big{display:block;font-size:clamp(2rem,6vw,3rem);font-weight:660;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .case-content .quote{font-size:1.12rem;color:var(--heading);margin:0 0 12px}.case-content .note{margin:0 0 14px;color:var(--muted);font-size:.95rem}.case-content .not{margin:0 0 16px;padding:2px 0 2px 16px;border-left:3px solid var(--accent)}
-.facts{margin:0;font-size:.9rem;line-height:1.6}.facts div{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:2px 14px;padding:3px 0}.facts dt{color:var(--muted)}.facts dd{margin:0;overflow-wrap:anywhere}.facts a{display:inline-block;padding:2px 0}.plans{list-style:none;margin:0;padding:0}.plans li{margin:0 0 8px}
+.facts{margin:0;font-size:.9rem;line-height:1.6}.facts div{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:2px 14px;padding:3px 0}.facts dt{color:var(--muted)}.facts dd{margin:0;overflow-wrap:anywhere}.facts a{display:inline-block;padding:2px 0}.plans{list-style:none;margin:0;padding:0}.plans li{margin:0 0 2px}
 .case-content .copy{margin:14px 0 0;font-size:.9rem;color:var(--muted)}.copy button{min-height:44px;font-size:.9rem}
 @media(max-width:480px){.facts div{grid-template-columns:1fr;padding:5px 0}.facts a{display:inline-block;padding:4px 0}}
 @media print{.copy{display:none}}"""
@@ -206,7 +213,7 @@ NAV = {"en": ("Skip to content", "Independent AI research", "Main navigation", "
 
 def page(lang, texts, v, facts):
     t, e = texts[lang], html.escape
-    p = fill(v, facts, lang)
+    p = fill(v, facts, lang, t["blocks"]["spending"])
     here = f"{SITE}/{'hu/' if lang == 'hu' else ''}{SLUG}/"
     root = "../../" if lang == "hu" else "../"
     title = f'{t["title"]} · NMAI Research'
