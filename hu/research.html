@@ -84,7 +84,7 @@
 <a href="https://doi.org/10.5281/zenodo.21819102" rel="noopener" target="_blank">Tanulmány / adatlap</a>
 </div>
 </footer>
-</article><article class="entry-row" data-cats="tools infra" data-kind="tool" data-kw="announced vs deliverable ai power demand interconnection queue pjm ercot deflation calculator áram electricity" id="work-power">
+</article><article class="entry-row" data-cats="tools infra" data-kind="tool" data-kw="announced vs deliverable ai power demand interconnection queue pjm ercot deflation calculator áram electricity adatközpontok data centre" id="work-power">
 <div class="entry-top">
 <span>ESZKÖZ 03 · DOI 10.5281/zenodo.20559430</span>
 <span class="tag-badge tag-infra">MEGVALÓSULÁSI KALKULÁTOR</span>
@@ -99,7 +99,7 @@
 <a href="https://github.com/NMAIResearch/announced-vs-deliverable-power" rel="noopener" target="_blank">Kód és adatok</a>
 </div>
 </footer>
-</article><article class="entry-row" data-cats="tools infra" data-kind="tool" data-kw="ai data centre water evidence explorer cooling evaporative off-site relocation ledger openai google mistral per question energy power electricity watt-hour wh per query per prompt chatgpt gemini adatközpont" id="work-water">
+</article><article class="entry-row" data-cats="tools infra" data-kind="tool" data-kw="ai data centre water evidence explorer cooling evaporative off-site relocation ledger openai google mistral per question energy power electricity watt-hour watts wh per query per prompt chatgpt gemini adatközpontok" id="work-water">
 <div class="entry-top">
 <span>ESZKÖZ 04 · DOI 10.5281/zenodo.21318960</span>
 <span class="tag-badge tag-infra">VÍZADATOK BÖNGÉSZŐJE</span>
@@ -129,7 +129,7 @@
 <a href="https://github.com/NMAIResearch/cost-watch" rel="noopener" target="_blank">Kód és adatok</a>
 </div>
 </footer>
-</article><article class="entry-row" data-cats="tools infra" data-kind="tool" data-kw="ai energy demand forecast scorecard electricity demand transparency data centre energy forecast evaluation energy forecasting reproducibility ai infrastructure forecast vintages power consumption twh iea how much electricity does ai use áram" id="work-forecast">
+</article><article class="entry-row" data-cats="tools infra" data-kind="tool" data-kw="ai energy demand forecast scorecard electricity demand transparency data centre energy forecast evaluation energy forecasting reproducibility ai infrastructure forecast vintages power consumption twh iea how much electricity does ai use áram adatközpontok" id="work-forecast">
 <div class="entry-top">
 <span>ESZKÖZ 06 · DOI 10.5281/zenodo.20572928</span>
 <span class="tag-badge tag-infra">ELŐREJELZÉSI MÁTRIX</span>
@@ -292,7 +292,7 @@
 <a href="../measured-planets/">Az oldal megnyitása</a>
 </div>
 </footer>
-</article><div class="section-label" data-sec="infra" role="heading" aria-level="2">Fizikai infrastruktúra és energia</div><article class="entry-row" data-cats="infra" data-kind="paper" data-kw="britain data centre grid queue ofgem neso demand connections green belt london plan power electricity áram" id="work-queue">
+</article><div class="section-label" data-sec="infra" role="heading" aria-level="2">Fizikai infrastruktúra és energia</div><article class="entry-row" data-cats="infra" data-kind="paper" data-kw="britain data centre grid queue ofgem neso demand connections green belt london plan power electricity áram adatközpontok" id="work-queue">
 <div class="entry-top">
 <span>SZAKPOLITIKAI CIKK</span>
 <span>2026. AUGUSZTUS</span>
@@ -349,7 +349,7 @@
 <a href="https://doi.org/10.5281/zenodo.20807278" rel="noopener" target="_blank">Tanulmány / adatlap</a>
 </div>
 </footer>
-</article><article class="entry-row" data-cats="gov" data-kind="paper" data-kw="consumer incidence ai buildout household electricity device prices tax abatements" id="work-incidence">
+</article><article class="entry-row" data-cats="gov" data-kind="paper" data-kw="consumer incidence ai buildout household electricity device prices tax abatements data centre" id="work-incidence">
 <div class="entry-top">
 <span>DOI 10.5281/zenodo.20941003</span>
 <span>MEGJELENT: 2026. JÚN. 26.</span>
@@ -538,7 +538,7 @@
       let activeFilter = "all";
 
       // Same spelling on both sides: lower case, "center" as "centre", "datacentre" as two words, punctuation as a space.
-      const words = s => s.toLowerCase().normalize("NFC").replace(/center?/g, "centre").replace(/\bdatac/g, "data c")
+      const words = s => s.toLowerCase().normalize("NFC").replace(/cent(?:ers?|res?|e(?![a-z]))/g, "centre").replace(/\bdatac/g, "data c")
         .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
       const bare = s => s.normalize("NFD").replace(/\p{M}/gu, "");
       // One or two letters count only at the start of a word.
