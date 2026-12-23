@@ -104,7 +104,7 @@
     "description": "Hat szám az MI áráról, áramfogyasztásáról és vízfogyasztásáról. Mindegyik mellett ott a forrása, a dátuma és az, hogy mi nem derül ki belőle.",
     "intro": [
       "Ár, áram és víz: hat szám, amelyet idézhet. Mindegyik mellett ott a forrása, a dátuma és egy sor arról, hogy mi nem derül ki belőle.",
-      "Minden forrás megnyitása {read_on} történt."
+      "Az NMAI Research minden forrást {read_on} nyitott meg."
     ],
     "counted": "Ki számolta",
     "when": "Dátum",
