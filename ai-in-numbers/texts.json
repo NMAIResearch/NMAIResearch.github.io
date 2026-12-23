@@ -5,7 +5,7 @@
     "description": "Six numbers on the price, the electricity and the water of AI. Each has its source, its date and a line on what it does not say.",
     "intro": [
       "Price, electricity and water: six numbers that you can quote. Each comes with its source, its date and a line on what it does not say.",
-      "We opened every source on {read}."
+      "Every source was opened on {read}."
     ],
     "counted": "Counted by",
     "when": "Date",
@@ -27,7 +27,7 @@
         "quote": "On {read}, on OpenAI's price list for developers, the dearest of four flagship models cost {ratio} times as much as the cheapest, for each token (a piece of a word) in and out.",
         "note": "{dear}: ${dear_in} for a million tokens in and ${dear_out} for a million out. {cheap}: ${cheap_in} and ${cheap_out}.",
         "not": "It does not say which model is worth its price. The cheap one can fail at work that the dear one finishes.",
-        "by": "OpenAI set the prices. We divided them.",
+        "by": "OpenAI set the prices; the division was made for this page.",
         "when": "{read}",
         "where": "Price list for developers, under “Flagship models”",
         "more": "AI Cost Watch: prices at more companies"
@@ -93,8 +93,8 @@
     },
     "about_title": "About this page",
     "about_text": [
-      "We did not measure these numbers. They come from the companies and from the IEA. A small program builds the page from the data files of our tools and from the sources above.",
-      "Did you find a mistake? Please tell us on <a href=\"{feedback}\">our feedback page</a>."
+      "NMAI Research did not measure these numbers. They come from the companies and from the IEA. A small program builds the page from the data files of NMAI Research's tools and from the sources above.",
+      "Did you find a mistake? The <a href=\"{feedback}\">feedback page</a> is the place for it."
     ],
     "disclosure": "AI disclosure: this page was drafted with Opus 5.6 (Claude Code CLI). It is a model by Anthropic, a competitor of OpenAI, Alphabet and Meta. Amazon has invested in Anthropic. The author directed the work and approved this version for release.",
     "glance": "The six numbers"
@@ -104,7 +104,7 @@
     "description": "Hat szám az MI áráról, áramfogyasztásáról és vízfogyasztásáról. Mindegyik mellett ott a forrása, a dátuma és az, hogy mi nem derül ki belőle.",
     "intro": [
       "Ár, áram és víz: hat szám, amelyet idézhet. Mindegyik mellett ott a forrása, a dátuma és egy sor arról, hogy mi nem derül ki belőle.",
-      "Minden forrást {read_on} nyitottunk meg."
+      "Minden forrás megnyitása {read_on} történt."
     ],
     "counted": "Ki számolta",
     "when": "Dátum",
@@ -112,7 +112,7 @@
     "more": "Bővebben",
     "copy": "A mondat másolása",
     "copied": "Kimásolva, a forrásával együtt.",
-    "failed": "A böngésző nem engedte. Kérjük, jelölje ki és másolja ki a mondatot.",
+    "failed": "A böngésző nem engedte. A mondat kijelölés után kézzel is kimásolható.",
     "source": "Forrás",
     "sections": {
       "price": "Ár",
@@ -126,7 +126,7 @@
         "quote": "{read_on} az OpenAI fejlesztői árlistáján a négy fő modell közül a legdrágább tokenenként (a token egy szó darabja) {ratio}-szor annyiba került, mint a legolcsóbb, bemenetnél és kimenetnél is.",
         "note": "{dear}: {dear_in} dollár egymillió bemenő és {dear_out} dollár egymillió kimenő tokenért. {cheap}: {cheap_in} és {cheap_out} dollár.",
         "not": "Ebből nem derül ki, melyik modell éri meg az árát. Az olcsó elbukhat olyan feladaton, amelyet a drága megold.",
-        "by": "Az árakat az OpenAI szabta meg. Az osztás a miénk.",
+        "by": "Az árakat az OpenAI szabta meg; az osztás ehhez az oldalhoz készült.",
         "when": "{read}",
         "where": "Árlista fejlesztőknek, a „Flagship models” cím alatt",
         "more": "AI Cost Watch: több cég árai"
@@ -136,7 +136,7 @@
         "big": "{cap_low} és {cap_high} milliárd dollár között",
         "quote": "{cap_year}-ra a Meta {p_meta}, a Microsoft {p_microsoft}, az Alphabet {p_alphabet}, az Amazon pedig {p_amazon} beruházással számol.",
         "note": "A beruházás itt az egész cég kiadása épületekre, számítógépekre és más eszközökre.",
-        "not": "Ebből nem derül ki, mennyibe kerül maga az MI. A négy cég másképp számol, ezért kérjük, ne adja össze a számokat.",
+        "not": "Ebből nem derül ki, mennyibe kerül maga az MI. A négy cég másképp számol, ezért a számokat nem szabad összeadni.",
         "by": "Minden cég a sajátját",
         "when": "{cap_first} és {cap_last} között",
         "range": "{low} és {high} milliárd dollár közötti",
@@ -192,8 +192,8 @@
     },
     "about_title": "Erről az oldalról",
     "about_text": [
-      "Ezeket a számokat nem mi mértük. A cégektől és az IEA-tól származnak. Az oldalt egy kis program állítja össze az eszközeink adatfájljaiból és a fenti forrásokból.",
-      "Hibát talált? Kérjük, jelezze <a href=\"{feedback}\">a visszajelzési oldalunkon</a>."
+      "Ezeket a számokat nem az NMAI Research mérte. A cégektől és az IEA-tól származnak. Az oldalt egy kis program állítja össze az NMAI Research eszközeinek adatfájljaiból és a fenti forrásokból.",
+      "Hibát talált? Erre való a <a href=\"{feedback}\">visszajelzési oldal</a>."
     ],
     "disclosure": "MI-nyilatkozat: az oldal szövege az Opus 5.6 (Claude Code CLI) segítségével készült. Ez az Anthropic modellje, az Anthropic pedig az OpenAI, az Alphabet és a Meta versenytársa. Az Amazon befektetett az Anthropicba. A munkát a szerző irányította, és ezt a változatot ő hagyta jóvá közzétételre.",
     "translation": "A magyar fordítás az Opus 5.6 (Claude Code CLI) segítségével készült. Eltérés esetén az angol változat az irányadó.",

@@ -1,5 +1,5 @@
 {
-  "about": "Facts read at the first source, each with its place and the source's own words. Numbers that stand in the data files of our tools are not here: build.py reads them there.",
+  "about": "Facts read at the first source, each with its place and the source's own words. Numbers that stand in the data files of the tools of NMAI Research are not here: build.py reads them there.",
   "read": "2026-12-23",
   "sources": {
     "openai_prices": {
