@@ -23,6 +23,8 @@ ALLOWED = {
     "Minden módosítás, amelyet dokumentálni tudtunk, felfelé mutat.": "the translation of a quotation",
     # titles
     "Renting My Own Name": "a song", "Orchestra in My Pocket": "a song", "How I hear it": "a film",
+    # a style of music, which ends like a Hungarian "we"
+    "funk": "music",
     # Hungarian "their" and "them", which look like "our"
     "köztük": "among them", "hozzájuk": "to them", "rájuk": "onto them", "elküldésük": "their sending",
 }
@@ -82,7 +84,7 @@ def test():
     bad = {False: ["<p>We opened it.</p>", "<p>Tell us.</p>", '<img alt="our page">', "<h1>How many have we found?</h1>", '<script>x="We counted them"</script>', "<p>It is <b>our</b> list.</p>"],
            True: ["<p>Hibáink</p>", "<p>Kijavítottuk őket.</p>", "<p>Kérjük, írja meg.</p>", "<p>a nyilvános munkáinkban</p>", "<p>nem mi mértük</p>", "<p>Arra figyelmeztettünk.</p>", "<p>az eszközünk</p>"]}
     good = {False: ["<p>US rules, and the USA.</p>", "<blockquote>every revision we could document</blockquote>", "<p>These models do not predict our universe.</p>", "<p>He used it with music.</p>", '<a href="https://example.org/en-us/me">page</a>'],
-            True: ["<p>köztük a Suno</p>", "<p>Erre való a visszajelzési oldal.</p>", "<p>Ez a link működik, a Think Again is.</p>", "<p>Hogy mi nem derül ki belőle.</p>"]}
+            True: ["<p>köztük a Suno</p>", "<p>Electro-funk. 2:42</p>", "<p>Erre való a visszajelzési oldal.</p>", "<p>Ez a link működik, a Think Again is.</p>", "<p>Hogy mi nem derül ki belőle.</p>"]}
     for hungarian in (False, True):
         for page in bad[hungarian]:
             assert found(page, hungarian), ("not noticed", page)
