@@ -24,7 +24,7 @@
           "limit": ""
         },
         {
-          "project": "SW",
+          "project": "Sovereign Watch",
           "text": "Ask how a monitoring service should expose incomplete work and preserve recovery opportunities.",
           "url": "sovereign-watch-case-study.html",
           "label": "Read the operations case study",
@@ -66,7 +66,7 @@
           "limit": ""
         },
         {
-          "project": "SW",
+          "project": "Sovereign Watch",
           "text": "Source capture retains document text and content hashes, while failed and deferred assessments remain visible.",
           "url": "sovereign-watch-workflow-v4.html",
           "label": "Explore source capture and recovery",
@@ -246,7 +246,7 @@
       "name": "Power demand"
     },
     {
-      "name": "SW"
+      "name": "Sovereign Watch"
     }
   ],
   "verification": "The shared structure is the author’s description, supported by method documents and selected project records. Each link illustrates a step or supporting component; it does not certify that a study recorded every stage, used the same software or passed every gate. Missing history is left unrecorded. This map does not revalidate findings. Project-specific reproduction and review limits still apply. No workflow-effectiveness or time-saving baseline was run.",

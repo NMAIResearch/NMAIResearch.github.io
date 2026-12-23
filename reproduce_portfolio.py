@@ -11,6 +11,8 @@ import sys
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from diagram_shell import dress
 
 
 def link(url, label):
@@ -71,7 +73,8 @@ h1,h2,h3{{color:var(--heading)}}
 section>h2,section>.summary{{grid-column:1/-1}}.summary{{color:var(--muted);max-width:820px}}.example{{margin-top:22px}}.limit{{font-size:.86rem;color:var(--muted)}}
 footer{{margin-top:46px;border-top:1px solid var(--line);padding:24px 0 28px;font-size:.85rem;color:var(--muted)}}
 :focus-visible{{outline:3px solid var(--link);outline-offset:4px}}@media(max-width:720px){{.projects,.operations{{grid-template-columns:1fr}}iframe{{height:620px}}}}
-</style><script src="portfolio-theme.js"></script><script defer src="survey-field.js"></script></head><body><a class="skip-link" href="#guide">Skip to content</a>
+</style><script src="portfolio-theme.js"></script><script defer src="survey-field.js"></script><link rel="stylesheet" href="site-header.css">
+</head><body data-design-page="article"><a class="skip-link" href="#guide">Skip to content</a>
 <header class="site-header"><div><a class="brand" href="index.html">NMAI Research</a>
 <div class="brand-subtitle">Independent AI research</div></div>
 <nav aria-label="Main navigation" class="site-nav"><a aria-current="true" href="research.html">Research<span class="nav-vault"> Vault</span></a><a href="software-vault/">Software<span class="nav-vault"> Vault</span></a><a href="https://nmairesearch.com/game-vault/">Game<span class="nav-vault"> Vault</span></a><a href="music-vault/">Music<span class="nav-vault"> Vault</span></a><a href="video-vault/">Video<span class="nav-vault"> Vault</span></a></nav>
@@ -132,10 +135,7 @@ def main():
                     raise RuntimeError('Renderer did not confirm delivery')
                 css = (ROOT / 'house-diagram-palette.css').read_text(encoding='utf-8')
                 rendered = output.read_text(encoding='utf-8')
-                if rendered.count('</head>') != 1:
-                    raise RuntimeError('Expected one HTML head for the house palette')
-                output.write_text(rendered.replace('</head>',
-                    '<style id="nmai-house-palette">\n' + css + '</style>\n</head>'), encoding='utf-8')
+                output.write_text(dress(rendered, css), encoding='utf-8')
                 report['diagram'] = {'sha256':sha(output.read_bytes()),
                     'matches':output.read_bytes() == (ROOT / 'portfolio-research-architecture.html').read_bytes()}
         print(json.dumps(report,indent=2))
