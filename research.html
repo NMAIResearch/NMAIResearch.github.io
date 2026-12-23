@@ -587,8 +587,9 @@
         const subjectName = safe(subject.options[subject.selectedIndex].text.replace(/ \(\d+\)$/, ""));
         const searchLabel = terms.length ? ` matching &ldquo;${safeQuery}&rdquo;` : "";
         const catLabel = activeFilter === "all" ? "" : ` in &ldquo;${subjectName}&rdquo;`;
+        const shown = activeFilter === "all" ? `<b>${hits}</b> of ${rows.length}` : `&ldquo;${subjectName}&rdquo;: <b>${hits}</b> of all ${rows.length}`;
         found.innerHTML = hits
-          ? `<b>${hits}</b> of ${rows.length} records shown${searchLabel}${catLabel}.`
+          ? `${shown} records shown${searchLabel}.`
           : `No records match${searchLabel}${catLabel}. All papers are archived on <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0003-4213-7769%22" target="_blank" rel="noopener">Zenodo</a>.`;
       }
 
