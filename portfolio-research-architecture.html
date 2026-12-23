@@ -5061,6 +5061,13 @@ html[data-theme="dark"] {
   .guided-view-copy { border-left:0; }
 }
 </style><link rel="stylesheet" href="site-header.css">
+<style>
+/* The view buttons keep one line and the row scrolls. In a frame the outer page already shows the site header. */
+.diagram-nav button{white-space:nowrap;flex-shrink:0}
+@media(max-width:480px){.diagram-nav button,.diagram-nav [data-view="reset"]{min-width:2.25rem}.diagram-nav :is(#btn-route-probe,#btn-overview-map,#btn-semantic-lens){padding-inline:.25rem}}
+html[data-framed] .site-header{display:none}
+</style>
+<script>if (window.self !== window.top) document.documentElement.dataset.framed = 'true';</script>
 <script defer src="survey-field.js"></script>
 </head>
 <body data-design-page="diagram" class="portfolio-standalone">
