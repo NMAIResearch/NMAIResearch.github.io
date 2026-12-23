@@ -124,6 +124,27 @@ class WhatAReaderGets(unittest.TestCase):
             for part in parts:
                 self.assertIn(part, quote, key)
 
+    def test_no_first_person_in_either_language(self):
+        # A reader should not have to ask whether "we" is a university or one person. The page speaks in the third person.
+        root = build.HERE.parent
+        english = re.compile(r"\b(?:[Ww]e|WE|[Oo]urs?|OUR|us|[Oo]urselves|I|[Mm]y|me|[Mm]ine|[Mm]yself)\b|\b(?:[Ww]e|I)['\u2019](?:re|ve|ll|d|m)\b|\b[Ll]et['\u2019]s\b")
+        case = "(?:at|et|ot|t|on|en|ön|ban|ben|ba|be|ból|ből|nak|nek|ról|ről|ra|re|hoz|hez|höz|tól|től|nál|nél|kal|kel|ért|ig|ként)?"
+        hungarian = re.compile(rf"\b(?!link\b)\w+(?:[uü]nk|ink|[áé]nk){case}\b|\b\w+(?:juk|jük|tuk|tük|suk|sük|szuk|szük|zuk|zük)\b|\b(?:nem|csak|is) mi\b|\b(?:minket|bennünket|nekünk|velünk|tőlünk|rólunk|hozzánk|nálunk|miénk|mieink|vagyok|vagyunk)\b", re.I)
+        for sentence in ("We opened it.", "Ask us.", "It is ours.", "I read it.", "Our tools"):
+            self.assertRegex(sentence, english)
+        for sentence in ("Minden forrást megnyitottunk.", "Kérjük, jelezze.", "az eszközeink adatai", "a visszajelzési oldalunkon", "Az osztás a miénk.", "nem mi mértük"):
+            self.assertRegex(sentence, hungarian)
+        card = lambda f: re.search(r'<article class="entry-row"[^>]*id="work-numbers">.*?</article>', (root / f).read_text(encoding="utf-8"), re.S).group(0)
+        home = lambda f: re.search(r'<a href="ai-in-numbers/">.*?</a>', (root / f).read_text(encoding="utf-8")).group(0)
+        readme = " ".join(x for x in (root / "README.md").read_text(encoding="utf-8").splitlines() if "ai-in-numbers" in x)
+        en, hu = PUBLISHED.values()
+        words = lambda x: re.sub(r"https?://\S+", " ", html.unescape(html.unescape(re.sub(r"<style>.*?</style>", " ", x, flags=re.S))))
+        for name, text, rule in (("page", en, english), ("card", card("research.html"), english), ("link", home("index.html"), english), ("README", readme, english), ("texts", json.dumps(TEXTS["en"]), english),
+                                 ("build.py", (build.HERE / "build.py").read_text(encoding="utf-8"), english), ("numbers.json", FACTS["about"], english),
+                                 ("oldal", hu, hungarian), ("kártya", card("hu/research.html"), hungarian), ("hivatkozás", home("hu/index.html"), hungarian), ("szövegek", json.dumps(TEXTS["hu"], ensure_ascii=False), hungarian)):
+            with self.subTest(name):
+                self.assertEqual([m.group(0) for m in rule.finditer(words(text))], [])
+
     def test_calm_and_readable_without_scripts(self):
         for page in PUBLISHED.values():
             self.assertNotRegex(page, r"survey-field|@keyframes|animation|autoplay|<video|<iframe|setInterval|requestAnimationFrame")

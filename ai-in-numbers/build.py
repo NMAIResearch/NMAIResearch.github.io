@@ -1,6 +1,6 @@
 """Build the page "AI in six numbers" in English and Hungarian.
 
-Numbers come from two places only: the public data files of our tools, and numbers.json, which holds facts read at the
+Numbers come from two places only: the public data files of the tools of NMAI Research, and numbers.json, which holds facts read at the
 first source. The words are in texts.json. No number is typed there.
 
     python3 build.py --tools DIR           write both pages; DIR holds clones of cost-watch, forecast-scorecard and ai-water-tracker
