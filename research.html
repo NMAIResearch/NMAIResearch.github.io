@@ -591,7 +591,7 @@
         const shown = activeFilter === "all" ? `<b>${hits}</b> of ${rows.length}` : `&ldquo;${subjectName}&rdquo;: <b>${hits}</b> of all ${rows.length}`;
         found.innerHTML = hits
           ? `${shown} records shown${searchLabel}.`
-          : `No records match${searchLabel}${catLabel}. All papers are archived on <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0003-4213-7769%22" target="_blank" rel="noopener">Zenodo</a>.`;
+          : `No records${terms.length ? searchLabel : " match"}${catLabel}. All papers are archived on <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0003-4213-7769%22" target="_blank" rel="noopener">Zenodo</a>.`;
       }
 
       subject.addEventListener("change", () => {
