@@ -4,14 +4,15 @@
     "title": "A day with many AI agents",
     "description": "Many AI agents on one computer for a whole day, drawn from the records: the queue, the board, the checks, and the things that still went wrong.",
     "intro": [
-      "{seats} named AI agents, with short-lived helpers beside them, worked on one computer for {hours} hours. They wrote, programmed, drew and checked each other. This page shows the whole day, counted from the records.",
-      "It is for people who want to run more than one agent. You will see what goes wrong without help, what three small tools do about it, and which one to try first."
+      "Over {hours} hours, {seats} named AI agents worked on one computer, with short-lived helpers beside them. They wrote, programmed, drew and checked each other. This page shows the whole day, counted from the records.",
+      "It is for people who want to run more than one agent. You will see what goes wrong without help, what three small tools and one habit do about it, and which tool to try first."
     ],
     "sections": {
       "day": "The whole day",
       "queue": "The queue",
       "board": "The board",
       "check": "The last check",
+      "notes": "The notes",
       "wrong": "Things that still went wrong",
       "start": "Start with two agents",
       "how": "How it was counted"
@@ -21,7 +22,8 @@
       "card": "a job on the graphics card",
       "jobs": "other work through the queue",
       "messages": "a message to other agents",
-      "stops": "a check that said no"
+      "stops": "a check that said no",
+      "compactions": "an agent's conversation was shortened (compaction)"
     },
     "hour": "Hour",
     "top": {
@@ -49,6 +51,7 @@
       "checks": "Checking and mending",
       "tools": "Tools and archive",
       "repairs": "Repairs, many helpers",
+      "flash": "A check for flashing in films",
       "course": "A course, many helpers",
       "racing": "Racing game",
       "sports": "Sports game",
@@ -62,10 +65,11 @@
       "video": "Video tools",
       "cutter": "Film cutter"
     },
-    "lane_label": "{name}. Jobs on the graphics card: {card}. Other work in the queue: {jobs} stretches. Messages: {messages}. Checks that said no: {stops}.",
+    "lane_label": "{name}. Jobs on the graphics card: {card}. Other work in the queue: {jobs} stretches. Messages: {messages}. Checks that said no: {stops}. Compactions: {compactions}.",
     "not_shown": "not shown",
+    "not_drawn": "{compactions_not_drawn}, not drawn",
     "table": "The rows as numbers",
-    "table_heads": ["Row", "Jobs on the graphics card", "Other work, stretches", "Messages", "Checks that said no"],
+    "table_heads": ["Row", "Jobs on the graphics card", "Other work, stretches", "Messages", "Checks that said no", "Compactions"],
     "tools": {
       "queue": {
         "big": "{card_jobs} jobs",
@@ -87,6 +91,15 @@
         "without": "Without it: an agent says “done”, and it sounds convincing. Something unfinished goes public.",
         "does": "With it: before anything goes public, a program looks at it. Do the tests pass? Would a file or a section disappear? Is there private text in it? If one point fails, nothing is sent, however sure the agent sounds. It finds only what it was told to look for, and it helps only if nobody goes around it.",
         "story": "On this day: a new page was ready, but a sentence about it had no Hungarian twin yet. The check said no. With the translation it said yes. Not every no is a mistake: {checks_no_address} of the {checks_no} came from rehearsals, because a web address did not exist yet."
+      },
+      "notes": {
+        "big": "{compactions} times",
+        "kind": "an agent's conversation was shortened.",
+        "what": "An agent can hold only so much text at once. When the room runs out, or when the agent asks for it, the program puts a short summary in place of the older text. What the summary leaves out, the agent no longer has in front of it. This is called compaction.",
+        "without": "Without notes: the agent may have to rely on the summary. A rule, a promise or a half-finished step can be missing from it, and the agent may not notice.",
+        "does": "With notes: the agent does not wait until the room runs out. At a suitable stopping point, it writes into a file what is finished, what comes next and which rules hold. Then it asks for the compaction. Its first task afterwards is to open that file.",
+        "story": "On this day: {compactions_chosen} times the agent asked for it itself. Its notes were there each time, typically about {notes_minutes} minute old. {compactions_notes_first} times they were the first file it opened afterwards, and once it opened two others first. In these cases there were typically about {compact_before} thousand tokens before and {compact_after} thousand after. (A token is a piece of text, such as a word or part of a word.) The other {compactions_by_program} times, Google's program did it by itself, all in one conversation. These numbers do not show what the notes left out.",
+        "test": "In three paired tests, Claude Code gave {test_right} correct answers out of {test_questions} with Checkpoint compact and {test_right_without} out of {test_questions} with automatic compaction. Each side left three unanswered. The plugin lets the agent choose when to ask for compaction and leaves a file that can be checked."
       }
     },
     "wrong_intro": "The tools do not make agents careful. Three true examples:",
@@ -97,22 +110,25 @@
     ],
     "start_text": [
       "With two agents, <b>begin with the board</b>. It is one file, it needs no graphics card, and two agents in one folder can get in each other's way from the first minute. Add the queue when both start heavy work. Set up the last check for your own files. An agent can write a first version, and you try it with a mistake made on purpose: it has to know what must never happen to <em>your</em> files.",
-      "You need a computer with Linux and Python for the board. The queue is made for one NVIDIA graphics card. It has also been tested on Windows and macOS, but less."
+      "You need a computer with Linux and Python for the board. The queue is made for one NVIDIA graphics card. It has also been tested on Windows and macOS, but less. Checkpoint compact requires Claude Code in a terminal on Linux."
     ],
     "steps": [
       "Give each agent a name of its own.",
       "Tell both: before you write in a folder, claim it. If the claim is refused, do something else or ask.",
       "Tell both: read the board at the start, and before each claim.",
+      "Tell both: before you ask for a compaction, write into a file what is finished, what comes next and which rules hold. Open that file first afterwards.",
       "Let them work for an hour, then read the board yourself."
     ],
     "links": [
       ["https://github.com/NMAIResearch/agentboard-example", "Agent board on GitHub, with a first run in nine lines"],
-      ["https://github.com/NMAIResearch/turnstile-example", "Turnstile, the queue, on GitHub"]
+      ["https://github.com/NMAIResearch/turnstile-example", "Turnstile, the queue, on GitHub"],
+      ["https://github.com/NMAIResearch/checkpoint-compact-example", "Checkpoint compact, for the notes in Claude Code, on GitHub"]
     ],
-    "links_note": "Both are worked examples, not finished products. Please read them before you rely on them.",
+    "links_note": "All three are worked examples, not finished products. Please read them before you rely on them.",
     "how_text": [
-      "A program read the queue's log, the board's file and the saved results of the checks, and wrote one small data file. The page is built from that file. Work of one row that lies less than {join} minutes apart is drawn as one bar. The hours are counted from the start of the picture, so they are not times of day. The manager's messages are counted but not drawn.",
+      "A program read the queue's log, the board's file and the saved results of the checks, and wrote one small data file. The page is built from that file. Work of one row that lies less than {join} minutes apart is drawn as one bar. The hours are counted from the start of the picture, so they are not times of day. The manager's messages are counted but not drawn. The same goes for its {compactions_not_drawn} compactions.",
       "The manager started {runs} runs of AI models on this day: {runs_anthropic} with models from Anthropic, {runs_google} from Google and {runs_openai} from OpenAI. A run can be one reading of a text, or hours of work.",
+      "The compactions come from the logs of the programs that the agents run in, made by Anthropic, Google and OpenAI. OpenAI's program had none on this day. In one of the {compactions_chosen} cases the log does not show the notes being written. One agent did not use the board. It has a row because of its {off_the_board_compactions} compactions. “Typically” means the middle value when all are put in order. For an even number of values, it is the average of the two middle ones.",
       "What the records do not hold: refused claims, and checks whose result nobody saved. So the page cannot say how often a claim was refused, and there may have been more checks than {checks}. Very short work is drawn a little wider than it was, or nobody would see it.",
       "This is one day on one computer, not more. The page does not say that this way of working is safe, or cheaper than another."
     ],
@@ -123,14 +139,15 @@
     "title": "Egy nap sok MI-ügynökkel",
     "description": "Sok MI-ügynök egy számítógépen, egy teljes napon át, a feljegyzésekből megrajzolva: a sor, a tábla, az ellenőrzések, és ami mégis elromlott.",
     "intro": [
-      "{seats} névvel ellátott MI-ügynök dolgozott egy számítógépen {hours} órán át, rövid időre indított segítőkkel együtt. Írtak, programoztak, rajzoltak, és ellenőrizték egymást. Ez az oldal a feljegyzések alapján mutatja be a teljes napot.",
-      "Azoknak szól, akik egynél több ügynököt szeretnének futtatni. Kiderül, mi romlik el segítség nélkül, mit tesz ellene három kis eszköz, és melyiket érdemes először kipróbálni."
+      "{hours} óra alatt {seats} névvel ellátott MI-ügynök dolgozott egy számítógépen, rövid időre indított segítőkkel együtt. Írtak, programoztak, rajzoltak, és ellenőrizték egymást. Ez az oldal a feljegyzések alapján mutatja be a teljes napot.",
+      "Azoknak szól, akik egynél több ügynököt szeretnének futtatni. Kiderül, mi romlik el segítség nélkül, mit tesz ellene három kis eszköz és egy szokás, és melyik eszközt érdemes először kipróbálni."
     ],
     "sections": {
       "day": "A teljes nap",
       "queue": "A sor",
       "board": "A tábla",
       "check": "Az utolsó ellenőrzés",
+      "notes": "A jegyzetek",
       "wrong": "Ami mégis elromlott",
       "start": "Kezdés két ügynökkel",
       "how": "Hogyan készültek a számok"
@@ -140,7 +157,8 @@
       "card": "munka a videókártyán",
       "jobs": "más, sorba állított munka",
       "messages": "üzenet más ügynököknek",
-      "stops": "egy ellenőrzés nemet mondott"
+      "stops": "egy ellenőrzés nemet mondott",
+      "compactions": "egy ügynök beszélgetése lerövidült (tömörítés)"
     },
     "hour": "Óra",
     "top": {
@@ -168,6 +186,7 @@
       "checks": "Ellenőrzés és javítás",
       "tools": "Eszközök és archívum",
       "repairs": "Javítások, sok segítő",
+      "flash": "Villogás-ellenőrzés filmekhez",
       "course": "Egy tanfolyam, sok segítő",
       "racing": "Versenyjáték",
       "sports": "Sportjáték",
@@ -181,10 +200,11 @@
       "video": "Videós eszközök",
       "cutter": "Filmvágó"
     },
-    "lane_label": "{name}. Munkák a videókártyán: {card}. Más munka a sorban: {jobs} szakasz. Üzenetek: {messages}. Nemet mondó ellenőrzések: {stops}.",
+    "lane_label": "{name}. Munkák a videókártyán: {card}. Más munka a sorban: {jobs} szakasz. Üzenetek: {messages}. Nemet mondó ellenőrzések: {stops}. Tömörítések: {compactions}.",
     "not_shown": "nem szerepel",
+    "not_drawn": "{compactions_not_drawn}, nincs a képen",
     "table": "A sávok számokban",
-    "table_heads": ["Sáv", "Munkák a videókártyán", "Más munka, szakaszok", "Üzenetek", "Nemet mondó ellenőrzések"],
+    "table_heads": ["Sáv", "Munkák a videókártyán", "Más munka, szakaszok", "Üzenetek", "Nemet mondó ellenőrzések", "Tömörítések"],
     "tools": {
       "queue": {
         "big": "{card_jobs} munka",
@@ -206,6 +226,15 @@
         "without": "Nélküle: az ügynök azt mondja, „kész”, és ez meggyőzően hangzik. Így félkész dolog kerül nyilvánosságra.",
         "does": "Vele: mielőtt bármi nyilvános lesz, egy program megnézi. Átmennek a tesztek? Eltűnne egy fájl vagy egy fejezet? Van benne magánjellegű szöveg? Ha egyetlen pont is hibás, semmi sem megy ki, akármilyen biztos is a dolgában az ügynök. Csak azt veszi észre, amit keresnie kell, és csak akkor segít, ha senki sem kerüli meg.",
         "story": "Ezen a napon: egy új oldal már kész volt, de egy róla szóló mondatnak még nem volt magyar párja. Az ellenőrzés nemet mondott. A fordítással együtt már igent. Nem minden „nem” jelent hibát: a {checks_no} elutasításból {checks_no_address} próba közben történt, mert egy webcím még nem létezett."
+      },
+      "notes": {
+        "big": "{compactions} alkalommal",
+        "kind": "rövidült le egy ügynök beszélgetése.",
+        "what": "Egy ügynök egyszerre csak korlátozott mennyiségű szöveget tud kezelni. Amikor elfogy a hely, vagy amikor az ügynök kéri, a program a régebbi szöveg helyére rövid összefoglalót tesz. Ami ebből kimarad, az már nincs az ügynök előtt. Ezt hívják tömörítésnek, angolul compactionnek.",
+        "without": "Jegyzetek nélkül: előfordulhat, hogy az ügynök csak az összefoglalóra támaszkodhat. Kimaradhat belőle egy szabály, egy ígéret vagy egy félkész lépés, és lehet, hogy az ügynök ezt észre sem veszi.",
+        "does": "Jegyzetekkel: az ügynök nem várja meg, míg elfogy a hely. Amikor alkalmas a pillanat a megállásra, fájlba írja, mi készült el, mi következik, és milyen szabályok érvényesek. Aztán ő maga kéri a tömörítést. Utána az az első dolga, hogy megnyissa ezt a fájlt.",
+        "story": "Ezen a napon: {compactions_chosen} alkalommal maga az ügynök kérte. A jegyzete mindannyiszor megvolt, és jellemzően körülbelül {notes_minutes} perces volt. {compactions_notes_first} alkalommal ez volt az első fájl, amelyet utána megnyitott, egyszer pedig két másikat nyitott meg előbb. Ezekben az esetekben előtte jellemzően körülbelül {compact_before} ezer token volt, utána {compact_after} ezer. (A token a szöveg egy egysége, például egy szó vagy szórészlet.) A többi {compactions_by_program} alkalommal a Google programja tömörített magától, mindig ugyanabban a beszélgetésben. Ezekből a számokból nem derül ki, mi maradt ki a jegyzetekből.",
+        "test": "Három páros próbában a Claude Code a Checkpoint compact bővítménnyel és automatikus tömörítéssel is {test_questions} kérdésből {test_right}-re válaszolt helyesen. Mindkét oldalon három kérdés maradt válasz nélkül. A bővítménnyel az ügynök maga döntheti el, mikor kér tömörítést. A jegyzetfájl később is ellenőrizhető."
       }
     },
     "wrong_intro": "Az eszközöktől az ügynökök még nem lesznek óvatosak. Három igaz példa:",
@@ -216,22 +245,25 @@
     ],
     "start_text": [
       "Két ügynöknél <b>a táblával érdemes kezdeni</b>. Egyetlen fájl, nem kell hozzá videókártya, és egy közös mappában két ügynök már az első percben útjába kerülhet egymásnak. A sor akkor jöjjön, amikor már mindkettő nehéz munkát indít. Az utolsó ellenőrzést mindenkinek a saját fájljaihoz kell beállítania. Az első változatot egy ügynök is megírhatja, aztán érdemes egy szándékos hibával kipróbálni: az ellenőrzésnek tudnia kell, mi nem történhet meg soha <em>ezekkel</em> a fájlokkal.",
-      "A táblához linuxos számítógép és Python kell. A sor egyetlen NVIDIA videókártyához készült. Windowson és macOS-en is folyt tesztelés, de kevesebb."
+      "A táblához linuxos számítógép és Python kell. A sor egyetlen NVIDIA videókártyához készült. Windowson és macOS-en is folyt tesztelés, de kevesebb. A Checkpoint compact csak Linuxon, a Claude Code terminálos változatával használható."
     ],
     "steps": [
       "Minden ügynök kapjon saját nevet.",
       "Mindkettőnek szóljon az utasítás: mielőtt írsz egy mappába, foglald le. Ha a foglalást elutasítják, csinálj mást, vagy kérdezz.",
       "Mindkettőnek: olvasd el a táblát az elején és minden foglalás előtt.",
+      "Mindkettőnek: mielőtt tömörítést kérsz, írd fájlba, mi készült el, mi következik, és milyen szabályok érvényesek. Utána ezt a fájlt nyisd meg először.",
       "Dolgozzanak egy órát, aztán érdemes a táblát személyesen is elolvasni."
     ],
     "links": [
       ["https://github.com/NMAIResearch/agentboard-example", "Az ügynöktábla a GitHubon, kilencsoros első próbával (angolul)"],
-      ["https://github.com/NMAIResearch/turnstile-example", "Turnstile, a sor, a GitHubon (angolul)"]
+      ["https://github.com/NMAIResearch/turnstile-example", "Turnstile, a sor, a GitHubon (angolul)"],
+      ["https://github.com/NMAIResearch/checkpoint-compact-example", "Checkpoint compact, a jegyzetekhez Claude Code-ban, a GitHubon (angolul)"]
     ],
-    "links_note": "Mindkettő kidolgozott példa, nem kész termék. Érdemes elolvasni őket, mielőtt valaki rájuk bízza magát.",
+    "links_note": "Mindhárom kidolgozott példa, nem kész termék. Érdemes elolvasni őket, mielőtt valaki rájuk bízza magát.",
     "how_text": [
-      "Egy program beolvasta a sor naplóját, a tábla fájlját és az ellenőrzések elmentett eredményeit, majd egyetlen kis adatfájlt írt belőlük. Az oldal ebből a fájlból készül. Ha egy sávban két munka között {join} percnél kevesebb telt el, egy vonalként látszanak. Az órák a kép elejétől számítanak, tehát nem napszakok. Az irányító üzenetei benne vannak a számokban, de a képen nem látszanak.",
+      "Egy program beolvasta a sor naplóját, a tábla fájlját és az ellenőrzések elmentett eredményeit, majd egyetlen kis adatfájlt írt belőlük. Az oldal ebből a fájlból készül. Ha egy sávban két munka között {join} percnél kevesebb telt el, egy vonalként látszanak. Az órák a kép elejétől számítanak, tehát nem napszakok. Az irányító üzenetei benne vannak a számokban, de a képen nem látszanak. Ugyanez igaz a {compactions_not_drawn} tömörítésére is.",
       "Az irányító ezen a napon {runs} MI-modell-futtatást indított: {runs_anthropic}-at az Anthropic, {runs_google}-öt a Google és {runs_openai}-at az OpenAI modelljeivel. Egy futtatás lehet egy szöveg egyszeri elolvasása, de többórás munka is.",
+      "A tömörítések száma az Anthropic, a Google és az OpenAI programjainak naplóiból származik. Az OpenAI programjában ezen a napon egy sem volt. A {compactions_chosen} eset egyikében a jegyzet megírásának nincs nyoma a naplóban. Egy ügynök nem használta a táblát. A {off_the_board_compactions} tömörítése miatt van saját sávja. A „jellemzően” azt az értéket jelenti, amely középre kerül, ha az összes érték sorba van rendezve. Páros számú adat esetén ez a két középső érték átlaga.",
       "Ami nincs benne a feljegyzésekben: az elutasított foglalások, és azok az ellenőrzések, amelyeknek senki sem mentette el az eredményét. Ezért az oldal nem tudja megmondani, hányszor utasított el foglalást a tábla, és {checks} ellenőrzésnél több is lehetett. A nagyon rövid munkák a valóságosnál kicsit szélesebbek a képen, különben nem látszanának.",
       "Ez egyetlen nap egyetlen számítógépen, nem több. Az oldal nem állítja, hogy ez a munkamód biztonságos, vagy hogy olcsóbb egy másiknál."
     ],
