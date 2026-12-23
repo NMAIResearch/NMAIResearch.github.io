@@ -10,7 +10,7 @@ One front door to the Research, Software, Game, Music and Video Vaults, linking 
 - **Studies:** reproducible working papers and analytical notes built from public data.
 - **Games, music and video:** made with AI, in the Game, Music and Video Vaults.
 
-Static pages with no build step, except `portfolio-map.html`, which `reproduce_portfolio.py` generates. `index.html` is the homepage and `hu/` holds the Hungarian pages; add a new tool or paper to `research.html`.
+Static pages with no build step, with two exceptions: `reproduce_portfolio.py` generates `portfolio-map.html`, and `ai-in-numbers/build.py` generates `ai-in-numbers/` and its Hungarian page. Change those two pages through their texts and data, not by hand. `index.html` is the homepage and `hu/` holds the Hungarian pages; add a new tool or paper to `research.html`.
 
 ## Licence
 

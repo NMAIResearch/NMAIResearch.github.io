@@ -1,0 +1,136 @@
+{
+  "about": "Facts read at the first source, each with its place and the source's own words. Numbers that stand in the data files of our tools are not here: build.py reads them there.",
+  "read": "2026-12-23",
+  "sources": {
+    "openai_prices": {
+      "by": "OpenAI",
+      "title": "Pricing",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "date": "2026-12-23",
+      "sha256": "3d7fad1c08ac3fcccd0db0c4b602b17bd4bf34ae3deb683268a43563cc9e286e"
+    },
+    "iea_april": {
+      "by": "International Energy Agency (IEA)",
+      "title": "Key Questions on Energy and AI",
+      "url": "https://www.iea.org/files/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf",
+      "date": "2026-04-16",
+      "sha256": "a3a47f07b35420e74b243878f631192b04788110db3c75275feb0fbdee7f4858"
+    },
+    "iea_november": {
+      "by": "International Energy Agency (IEA)",
+      "title": "World Energy Outlook 2026",
+      "url": "https://www.iea.org/files/89d1ee44-1629-4c32-bf8f-1fa02fed074c/WorldEnergyOutlook2026.pdf",
+      "date": "2026-11-19",
+      "sha256": "9536addfefec170b3658644f1db76b9f736a32ae8f1446c38339e4e3969c7e97"
+    },
+    "meta": {
+      "by": "Meta",
+      "title": "Third Quarter 2026 Results",
+      "url": "https://s21.q4cdn.com/399680738/files/content_files/Meta-09-30-2026-Exhibit-99-1_FINAL.pdf",
+      "page": 2,
+      "date": "2026-10-21",
+      "words": "We anticipate 2026 capital expenditures, including principal payments on finance leases, to be in the range of $135-145 billion"
+    },
+    "microsoft": {
+      "by": "Microsoft",
+      "title": "FY27 Q1 earnings call",
+      "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+      "date": "2026-10-28",
+      "words": "for the calendar year, spend should be approximately $170 billion"
+    },
+    "alphabet": {
+      "by": "Alphabet",
+      "title": "Q3 2026 Earnings Call",
+      "url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
+      "page": 12,
+      "date": "2026-10-28",
+      "words": "our full‑year 2026 CapEx guidance range of $195‑$205 billion"
+    },
+    "amazon": {
+      "by": "Amazon",
+      "title": "Third Quarter Results",
+      "url": "https://s2.q4cdn.com/299287126/files/doc_earnings/2026/q3/earnings-result/AMZN-Q3-2026-Earnings-Release.pdf",
+      "page": 4,
+      "date": "2026-10-29",
+      "words": "We continue to expect 2026 cash capital expenditures to be approximately $220 billion."
+    },
+    "iea_july": {
+      "by": "International Energy Agency (IEA)",
+      "title": "Electricity Mid-Year Update 2026",
+      "url": "https://www.iea.org/reports/electricity-mid-year-update-2026/executive-summary",
+      "date": "2026-07-23",
+      "sha256": "96b9414b5629ba91693e6e9e62591b698ef66af7d81a14b9ea933041c3a82faa"
+    }
+  },
+  "flagship_prices": {
+    "source": "openai_prices",
+    "unit": "US dollars for a million tokens, standard, short context",
+    "words": "Flagship models",
+    "models": [
+      {
+        "name": "GPT-6.3 Astra",
+        "in": 8.0,
+        "out": 40.0,
+        "words": "gpt-6.3-astra Short $8.00 Long $16.00 Short $40.00 Long $60.00"
+      },
+      {
+        "name": "GPT-6.2 Sol",
+        "in": 2.0,
+        "out": 10.0,
+        "words": "gpt-6.2-sol Short $2.00 Long $4.00 Short $10.00 Long $15.00"
+      },
+      {
+        "name": "GPT-6.1 Terra",
+        "in": 1.0,
+        "out": 5.0,
+        "words": "gpt-6.1-terra Short $1.00 Long $2.00 Short $5.00 Long $7.50"
+      },
+      {
+        "name": "GPT-6 Luna",
+        "in": 0.1,
+        "out": 0.5,
+        "words": "gpt-6-luna Short $0.10 Long $0.20 Short $0.50 Long $0.75"
+      }
+    ]
+  },
+  "facts": {
+    "world_dc": {
+      "value": 485,
+      "year": 2025,
+      "source": "iea_april",
+      "page": 108,
+      "words": "Total 360 416 485 945 1 193 1 008 1 637 868 1 013 833 942"
+    },
+    "world_all": {
+      "value": 28600,
+      "year": 2025,
+      "source": "iea_july",
+      "words": "up from 28 600 TWh in 2025"
+    },
+    "world_share": {
+      "value": 1.7,
+      "source": "iea_november",
+      "page": 151,
+      "words": "equivalent to 1.7% of global electricity demand"
+    },
+    "future_dc": {
+      "value": 1000,
+      "year": 2030,
+      "source": "iea_november",
+      "page": 82,
+      "words": "doubles to 1 000 TWh by 2030 in the STEPS"
+    },
+    "future_low": {
+      "value": 833,
+      "source": "iea_april",
+      "page": 108,
+      "words": "Total 360 416 485 945 1 193 1 008 1 637 868 1 013 833 942"
+    },
+    "future_high": {
+      "value": 1008,
+      "source": "iea_april",
+      "page": 108,
+      "words": "Total 360 416 485 945 1 193 1 008 1 637 868 1 013 833 942"
+    }
+  }
+}
