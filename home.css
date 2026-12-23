@@ -33,6 +33,7 @@
 .section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:24px}
 .section-head h2{margin:0;color:var(--heading);font-size:clamp(1.45rem,2.3vw,1.8rem);font-weight:740;letter-spacing:-.028em}
 .section-head a{font-size:.84rem;font-weight:560}
+.section-head p{flex-basis:100%;margin:0;color:var(--muted);font-size:.9rem}
 
 /* Featured articles form one list with thin rules. */
 .featured{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;counter-reset:card}
