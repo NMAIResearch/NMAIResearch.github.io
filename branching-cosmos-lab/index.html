@@ -99,6 +99,7 @@
     border: 1px solid var(--line);
     border-radius: 10px;
     cursor: grab;
+    touch-action: pan-y pinch-zoom;
   }
   #c3d:active { cursor: grabbing; }
   .hud-top {
@@ -254,6 +255,9 @@
   .lab-card h3 small { display: block; font-size: 0.76rem; font-weight: 500; color: var(--dim); }
   .stat-strip.pair { grid-template-columns: repeat(2, minmax(0, 230px)); }
   #credits { margin-top: 12px; }
+  #banner { min-height: 1.6em; }
+  #phase-progress { min-height: 1.44em; }
+  @media (max-width: 720px) { #banner { min-height: 4.6em; } }
 </style>
 </head>
 <body>
@@ -261,17 +265,17 @@
   <div class="lab-music"><button class="music-toggle-btn" data-src="../music-vault/media/rogue-planet.flac" data-title="Rogue Planet" hidden="" id="musicToggle" type="button"><svg class="icon-note" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 18.5V6.2l11-2.4v12.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 6.2l11-2.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="6.4" cy="18.5" rx="2.9" ry="2.3" fill="currentColor"/><ellipse cx="17.4" cy="16" rx="2.9" ry="2.3" fill="currentColor"/></svg><svg class="icon-pause" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg></button>
   <p class="music-caption" hidden="" id="musicCaption"><a href="https://www.youtube.com/watch?v=tku49Km6Hw4" rel="noopener" target="_blank">Rogue Planet</a>, an AI track made with Suno · <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener" target="_blank">CC BY-NC 4.0</a></p></div>
   <h1>Branching Cosmos Lab</h1>
-  <p class="lead">The idea: a universe that makes black holes has child universes, and each child can differ from its parent. Companion to the paper <a href="https://doi.org/10.5281/zenodo.25273024" rel="noopener" target="_blank"><em>A Self-Sustaining Cosmos</em></a>.</p>
+  <p class="lead">The idea, which no observation confirms: a universe that makes black holes has child universes, and each child can differ from its parent. Companion to the paper <a href="https://doi.org/10.5281/zenodo.25273024" rel="noopener" target="_blank"><em>A Self-Sustaining Cosmos</em></a>.</p>
 
   <section id="stage-3d">
   <h2>The family in 3D</h2>
-  <p>An illustration: each ball is a universe; lines join parents to children.</p>
+  <p>A picture with rules of its own: each ball is a universe; lines join parents to children. Choose a family for the picture and the numbers below:</p>
   <div class="controls">
     <div class="ctrl-group">
-      <button id="btn-register" class="preset-btn active" title="Coupling &rho; = 0, N = 12, deterministic rule">NMAI's Register</button>
-      <button id="btn-smolin" class="preset-btn" title="Coupling &rho; = 0.88, N = 6, stochastic rule">Smolin-like</button>
-      <button id="btn-partial" class="preset-btn" title="Coupling &rho; = 0.50, N = 4, deterministic rule">Partial</button>
-      <button id="btn-extinct" class="preset-btn" title="Coupling &rho; = 0, N = 3, deterministic rule">Extinction</button>
+      <button id="btn-register" class="preset-btn active" title="NMAI's Register in the paper: coupling &rho; = 0, N = 12, deterministic rule">Fresh laws each time</button>
+      <button id="btn-smolin" class="preset-btn" title="Coupling &rho; = 0.88, N = 6, stochastic rule">Mostly inherited</button>
+      <button id="btn-partial" class="preset-btn" title="Coupling &rho; = 0.50, N = 4, deterministic rule">Half inherited</button>
+      <button id="btn-extinct" class="preset-btn" title="Coupling &rho; = 0, N = 3, deterministic rule">Too few children</button>
     </div>
     <div class="ctrl-group">
       <button id="pause">Pause</button>
@@ -286,7 +290,7 @@
     <canvas id="c3d" width="1340" height="630" tabindex="0" role="application" aria-label="3D family of universes. Arrow keys turn the view, plus and minus zoom, N and P choose the next or previous universe."></canvas>
     <p id="c3d-status" class="sr-only" role="status"></p>
     <div class="hud-top">
-      <b>Drag</b> to turn, <b>click</b> to look inside
+      <b>Drag</b> to turn, <b>click</b> a ball to choose it
     </div>
     <div class="inset">
       <div class="inset-title">Chosen universe</div>
@@ -297,10 +301,11 @@
 
   <div class="stat-strip pair">
     <div class="stat-card"><div class="k">Universes</div><div class="v" id="s-born">0</div></div>
-    <div class="stat-card"><div class="k">Generations</div><div class="v" id="s-gen">0</div></div>
+    <div class="stat-card"><div class="k">Latest generation</div><div class="v" id="s-gen">0</div></div>
   </div>
+  <p id="banner" role="status"></p>
   <details class="more">
-    <summary>More settings</summary>
+    <summary>3D settings</summary>y>
     <div class="ctrl-group">
       <label>Reset rule:
         <select id="reset-mode">
@@ -312,18 +317,16 @@
       <label><input id="show-wh" type="checkbox" checked> Family links</label>
       <label><input id="auto" type="checkbox" checked> Auto-restart</label>
     </div>
-    <p>The four presets set this view and the calculator below. Their coupling &rho; and peak yield N are: NMAI's Register 0 and 12, Smolin-like 0.88 and 6, Partial 0.50 and 4, Extinction 0 and 3.</p>
+    <p>Coupling &rho; and peak yield N of the four families: Fresh laws each time (NMAI's Register in the paper) 0 and 12, Mostly inherited 0.88 and 6, Half inherited 0.50 and 4, Too few children 0 and 3.</p>
     <p>Each ball follows a variation on the Game of Life. In the deterministic mode a dense pocket can produce a child; in the stochastic mode births follow a schedule. A child can keep or change its parent's rule.</p>
     <p>The chosen universe: <span id="info-rule">-</span>. Universes still active: <span id="s-working">0</span>.</p>
-    <p>3D growth estimate: <span id="s-reff" class="waits">Waiting for the first universe to reach 60 steps.</span><span id="s-reff-badge"></span> It is births, not counting the first universe, divided by the universes whose first 60 steps are decided.</p>
-    <p id="banner">Starting the 3D view.</p>
     <p>The view holds up to 1,200 balls, or 250 on a phone. Untick Auto-restart to leave a finished chain stopped. Once the view is selected, scroll to zoom, or use the keys: arrows turn it, + and &minus; zoom, N and P choose a universe.</p>
   </details>
   </section>
 
   <section id="transfer-lab" class="part">
   <h2>Does the family keep going?</h2>
-  <p>The paper's model: a growth rate above 1 means it can.</p>
+  <p>The paper's model: a growth rate above 1 means it can. The numbers are small to keep the chances readable: our universe has at least 10<sup>18</sup> black holes.</p>
 
   <div class="controls">
     <div class="ctrl-group">
@@ -359,26 +362,26 @@
   </div>
 
   <div class="stat-strip">
-    <div class="stat-card"><div class="k">Growth rate (&lambda;)</div><div class="v"><span id="op-lam">-</span><span id="op-badge"></span></div></div>
-    <div class="stat-card" title="For a first universe at the most fertile place"><div class="k">Families that die out (q_ext)</div><div class="v" id="op-qext">-</div></div>
-    <div class="stat-card"><div class="k">Concentration (D_KL)</div><div class="v"><span id="op-dkl">-</span> b</div></div>
+    <div class="stat-card"><div class="k">Growth rate (&lambda;)</div><div class="v" role="status"><span id="op-lam">-</span><span id="op-badge"></span></div></div>
+    <div class="stat-card" title="For a first universe at the most fertile place"><div class="k">Families that die out, from the best start (q_ext)</div><div class="v" id="op-qext">-</div></div>
+    <div class="stat-card"><div class="k">Concentration (D_KL, 0 = evenly spread)</div><div class="v"><span id="op-dkl">-</span> b</div></div>
   </div>
 
   <div class="lab-grid">
     <div class="lab-card">
-      <h3 id="h-fert">Where black holes are made <small>Fertility landscape N_BH(&theta;)</small></h3>
-      <canvas id="c-fert" width="380" height="300"></canvas>
+      <h3 id="h-fert">Where the model puts black holes <small>Fertility landscape N_BH(&theta;)</small></h3>
+      <canvas id="c-fert" width="380" height="300" role="img" aria-labelledby="h-fert note-fert"></canvas>
       <div class="lab-note" id="note-fert"></div>
     </div>
     <div class="lab-card">
       <h3 id="h-pi">Where the family settles <small>Stationary distribution &pi;(&theta;)</small></h3>
-      <canvas id="c-pi" width="380" height="300"></canvas>
+      <canvas id="c-pi" width="380" height="300" role="img" aria-labelledby="h-pi note-pi"></canvas>
       <div class="lab-note" id="note-pi">The expected newborn mix after many generations.</div>
     </div>
     <div class="lab-card">
-      <h3 id="h-phase">Results at every setting <small>Phase curves</small></h3>
-      <canvas id="c-phase" width="380" height="300"></canvas>
-      <div class="lab-note" id="note-phase">Blue: growth rate (red dashes: 1). Gold: concentration. Green: families that die out.</div>
+      <h3 id="h-phase">Results along the slider <small>Phase curves</small></h3>
+      <canvas id="c-phase" width="380" height="300" role="img" aria-labelledby="h-phase note-phase"></canvas>
+      <div class="lab-note" id="note-phase">Blue: growth rate (red dashes: 1). Gold: concentration. Green: families that die out, from the best start. Each has its own scale.</div>
       <div class="lab-note" id="phase-progress"></div>
       <p class="sr-only" id="phase-status" role="status"></p>
     </div>
@@ -392,7 +395,7 @@
   </div>
 
   <details class="more">
-    <summary>More settings</summary>
+    <summary>Model settings</summary>
     <div class="ctrl-group">
       <label>Boundary:
         <select id="boundary">
@@ -420,16 +423,16 @@
     <summary>How it is computed</summary>
     <p>
       Solves <code>&lambda; &pi;(&theta;') = &sum; T(&theta;' | &theta;) N_BH(&theta;) &pi;(&theta;)</code> and the exact multi-type Poisson Galton-Watson extinction fixed point
-      <code>q_j = exp(-N_BH(j) [1 - &sum; T_ij q_i])</code> live in the browser across the study's exact landscapes and spectral kernels (<code>K1</code>, <code>K2</code>, <code>K3</code>; multi-seed <code>K4</code> deterministic chaotic ensembles run in <code>reproduce.py</code>). The family can sustain itself when <code>&lambda; &gt; 1</code>.
+      <code>q_j = exp(-N_BH(j) [1 - &sum; T_ij q_i])</code> live in the browser across the study's exact landscapes and spectral kernels (<code>K1</code>, <code>K2</code>, <code>K3</code>; multi-seed <code>K4</code> deterministic chaotic ensembles run in <code>reproduce.py</code>).
     </p>
     <p><strong>This landscape:</strong> <span id="note-land"></span></p>
-    <p><strong>The charts:</strong> the share of families that die out is for a first universe at the most fertile place. In the third chart the white line marks your setting, and the concentration is in bits. Observations only give reference values for comparison.</p>
-    <p><strong>The kernels:</strong> with K1 some children stay near the parent and the others are random; with K2 every child takes a random step from the parent; with K3 the steps are pulled to the middle of the range. K1 is a linear mixture (Altenberg 2013 / Karlin), K2 a non-linear Gaussian of width &sigma; (Remark 1), and K3 a continuous AR(1) / OU process on a bounded box (truncated Gaussian: D_KL = 0.224 b at &rho; = 0 on the uniform control). K1 gives an even mix at zero coupling; other kernels and boundaries can differ.</p>
+    <p><strong>The charts:</strong> the best start is a first universe at the most fertile place. In the third chart the white line marks your setting, and the concentration is in bits.</p>
+    <p><strong>The kernels:</strong> with K1, a linear mixture (Altenberg 2013 / Karlin), some children stay near the parent and the others are random. With K2, a non-linear Gaussian of width &sigma; (Remark 1), every child takes a random step from the parent. With K3, an AR(1) / OU process on a bounded box, the steps are pulled to the middle; its cut-off walls alone give D_KL = 0.224 b at &rho; = 0 on the uniform control.</p>
     <p><strong>The tree:</strong> the picture keeps at most 40 dots per row and stops after six generations, or 14 and four on a phone. Only the dots on show have children in the next row, so a branch can vanish from view. A sampled tree can look different from the calculated mix.</p>
-    <p>The comparison with <code>reproduce.py</code> covers 30 branching-model settings and six values of the dimension in the scaling section; the largest reported difference is below <code>10<sup>&minus;8</sup></code>. The mix divides the expected newborn counts by their total, so it can be worked out even for a family that will die out. The tree and the extra settings have separate checks.</p>
+    <p>The comparison with <code>reproduce.py</code> covers 30 branching-model settings and six values of the dimension in the scaling section; the largest reported difference is below <code>10<sup>&minus;8</sup></code>. The mix divides the expected newborn counts by their total, so it can be worked out even for a family that will die out. The tree and the extra settings have separate checks. The page uses 15 by 15 cells and the paper's main tables 31 by 31, so some numbers differ a little.</p>
     <div class="stat-strip">
       <div class="stat-card"><div class="k">Viable share P_viable / prior</div><div class="v" id="op-viab">-</div></div>
-      <div class="stat-card"><div class="k">Extra diagnostic</div><div class="v" id="op-extra" style="font-size:0.95rem">-</div></div>
+      <div class="stat-card" id="extra-card" hidden><div class="k">Share on the lower, wider peak</div><div class="v" id="op-extra" style="font-size:0.95rem">-</div></div>
     </div>
   </details>
   </section>
@@ -439,7 +442,7 @@
     <summary><h2>What if more laws can vary?</h2></summary>
     <p class="lab-note">High-dimensional law-space scaling, for 1 to 30 varying constants (d)</p>
     <p>
-      Calibrated identically at <code>d = 2</code> to Adams (2008)'s stellar viability area (<code>f_2 = 19.601%</code>), comparing <strong>independent box</strong> constraints against <strong>coupled hypersphere</strong> constraints across the 19 to 31 dimensionless parameter range of the Standard Model and cosmology (Adams 2026, p. 7; Tegmark et al. 2006, p. 1). Compared with <code>reproduce.py</code> at six values of <code>d</code>, to <code>&lt; 10<sup>&minus;8</sup></code>.
+      Calibrated identically at <code>d = 2</code> to Adams (2008)'s stellar viability area (<code>f_2 = 19.601%</code>), comparing <strong>independent box</strong> constraints against <strong>coupled hypersphere</strong> constraints across the 19 to 31 dimensionless parameter range of the Standard Model and cosmology (Adams 2026, p. 7; Tegmark et al. 2006, p. 1).
     </p>
     <div class="controls">
       <div class="ctrl-group">
@@ -485,7 +488,7 @@
     <details class="more big">
     <summary><h2>Sources</h2></summary>
     <ul class="credits-list">
-      <li><strong>Branching constants and the transfer operator:</strong> Lee Smolin (1992, 2006) for cosmological natural selection; Samuel Karlin (1982) and Lee Altenberg (2013) for the operator's behaviour; Fred C. Adams (2008, 2016, 2026) and Luke A. Barnes et al. (2018) for the limits on stars and structure.</li>
+      <li><strong>Branching constants and the transfer operator:</strong> Lee Smolin (1994, 2006) for cosmological natural selection; Samuel Karlin (1982) and Lee Altenberg (2013) for the operator's behaviour; Fred C. Adams (2008, 2016, 2026) and Luke A. Barnes et al. (2018) for the limits on stars and structure.</li>
     </ul>
     </details>
   </section>
@@ -496,7 +499,7 @@
     <h3>AI assistance</h3>
     <p>This work was produced through an AI-assisted workflow directed and reviewed by the author. Google Gemini 4 Neon and Anthropic Claude Opus 5.5 and 5.6 assisted with research, code and drafting. OpenAI GPT-6.2-Sol and GPT-6.3-Astra and Anthropic Claude Opus 5.5 carried out cross-lab reviews, and Anthropic Claude Fable 5.2, Claude Opus 5.5 and Claude Opus 5.6 served in turn as workflow manager. The paper gives full model versions, conflicts and limitations for its part.</p>
     <h3>Scope</h3>
-    <p>The 3D view is an illustration; its chains die out by their own rules. These models do not derive quantum gravity or predict the properties of our universe.</p>
+    <p>These models do not derive quantum gravity or predict the properties of our universe.</p>
   </div>
 </main>
 
@@ -931,7 +934,7 @@ function updateHighDimLab() {
   document.getElementById("hd-nmin").textContent = fmtSciHD(-lf);
   document.getElementById("hd-lam0").textContent = fmtSciHD(lamLog);
   document.getElementById("hd-badge").innerHTML = lamLog > 0
-    ? '<span class="badge super">survives</span>'
+    ? '<span class="badge super">can survive</span>'
     : '<span class="badge sub">extinct</span>';
   document.getElementById("hd-sigc").textContent = sigC.toFixed(4);
   document.getElementById("hd-vol").textContent = fmtSciHD(d * Math.log10(2)) + "x";
@@ -1104,7 +1107,7 @@ function openWorker(text, message, accept, lost) {
 // The phase curves have 21 points. A worker made from the page's own functions solves them and each is
 // added as it arrives, so the page keeps answering. If the worker is lost, the missing points are solved here,
 // one at a time with a pause after each. Any change of a control drops the calculation that is running.
-const SWEEP_POINTS = 21;
+const SWEEP_POINTS = 21, ALL_IN = "The curves are complete.";
 let sweepJob = null;
 function sweepPoint(task, param) {
   const T = (task.is1D ? buildKernel1D : buildKernel2D)(task.kernel, task.n, param, task.boundary);
@@ -1121,7 +1124,7 @@ function dropSweep() { if (sweepJob) sweepJob.stop(); sweepJob = null; }
 // Finished and settled are two things: a setting can be done without a settled value, and then a curve has a gap.
 function sweepOutcome(sweep) {
   const growth = sweep.filter(r => r.lam === null).length, extinction = sweep.filter(r => r.lam !== null && r.qext === null).length;
-  if (!growth && !extinction) return "The curves are complete.";
+  if (!growth && !extinction) return ALL_IN;
   const at = (n, one, more, none) => n === 1 ? `one of the ${SWEEP_POINTS} settings; ${one}.` : n < SWEEP_POINTS ? `${n} of the ${SWEEP_POINTS} settings; ${more}.` : `any of the ${SWEEP_POINTS} settings, so ${none}.`;
   return "The calculation has finished."
     + (growth ? " Growth did not settle at " + at(growth, "the gap in all three curves marks it", "the gaps in all three curves mark them", "there are no curves") : "")
@@ -1129,7 +1132,7 @@ function sweepOutcome(sweep) {
 }
 // The line is for the eye. The status speaks once, when a calculation ends, and is empty while one runs.
 function saySweep(text, ended) {
-  document.getElementById("phase-progress").textContent = text;
+  document.getElementById("phase-progress").textContent = text === ALL_IN ? "" : text;
   document.getElementById("phase-status").textContent = ended ? "Phase curves: " + text : "";
 }
 function sayFilling(count) { saySweep(curvesAppearWhole() ? "Calculating the curves." : `Filling in the curves: ${count} of ${SWEEP_POINTS} points.`, false); }
@@ -1266,14 +1269,9 @@ function recomputeLab(rebuildSweep = true) {
   document.getElementById("op-qext").textContent = labState.qConverged ? extinctionText(labState.qExtPeak) : "not settled";
   document.getElementById("op-dkl").textContent = settled ? labState.dkl.toFixed(3) : "not settled";
   document.getElementById("op-viab").textContent = !settled ? "not settled" : `${(labState.pViab * 100).toFixed(1)}% / ${(labState.priorViab * 100).toFixed(1)}%`;
+  document.getElementById("extra-card").hidden = labState.landscape !== "L4_twin_peaks";
   if (labState.landscape === "L4_twin_peaks") {
-    document.getElementById("op-extra").innerHTML = settled ? `Flat peak (P2): <b>${(labState.flatPeakShare * 100).toFixed(1)}%</b>` : "not settled";
-  } else if (labState.landscape === "L0_uniform_null") {
-    document.getElementById("op-extra").innerHTML = settled ? `Wall bias: <b>${labState.dkl.toFixed(5)} b</b>` : "not settled";
-  } else if (is1D) {
-    document.getElementById("op-extra").innerHTML = `1D grid: <b>61 pts</b> [-2, 6]`;
-  } else {
-    document.getElementById("op-extra").innerHTML = `Boundary: <b>${bnd === "reflecting" ? "bounded box with wall truncation" : bnd}</b>`;
+    document.getElementById("op-extra").innerHTML = settled ? `<b>${(labState.flatPeakShare * 100).toFixed(1)}%</b>` : "not settled";
   }
 
   const FERT_NOTES = {
@@ -1285,7 +1283,7 @@ function recomputeLab(rebuildSweep = true) {
     L0_uniform_null: "Every cell has the same expected number of black holes, as a control. With some kernels, the walls of the bounded box favour the interior."
   };
   const PLAIN_NOTES = {
-    L1_adams_2d: "Brighter: more black holes. White line: limit for stars. Triangle: our universe.",
+    L1_adams_2d: "Brighter: more black holes, if they follow stars (an assumption of the model). White line: limit for stars. Triangle: our universe.",
     L2b_barnes2018_surrogate: "Higher: more black holes. A smooth stand-in, calibrated to simulations. Red line: our universe.",
     L3_unimodal: "Brighter: more black holes. One smooth plateau; a quarter of the map is viable.",
     L4_twin_peaks: "Brighter: more black holes. One peak is taller and narrow, the other lower and wide.",
@@ -1293,6 +1291,9 @@ function recomputeLab(rebuildSweep = true) {
     L0_uniform_null: "Every place has the same expected number of black holes, as a control."
   };
   document.getElementById("note-fert").textContent = PLAIN_NOTES[labState.landscape] || "";
+  document.getElementById("note-pi").textContent = settled && labState.dkl < 0.0005
+    ? (is1D ? "A flat line" : "One colour") + ": no kind of universe is favoured here."
+    : "The expected newborn mix after many generations.";
   document.getElementById("note-land").textContent = FERT_NOTES[labState.landscape] || "";
 
   document.getElementById("proxy").disabled = labState.landscape !== "L1_adams_2d";
@@ -1330,8 +1331,10 @@ function draw2DHeatmap(canvasId, arr, maxVal, overlayAdams) {
   }
   g.strokeStyle = "#33486e"; g.lineWidth = 1; g.strokeRect(padL, padT, pw, ph);
   g.fillStyle = "#9aa7bf"; g.font = "11px system-ui";
-  const lblX = overlayAdams ? "log10(alpha/alpha0) [-10..10]" : "Parameter theta_1 [-1..1]";
-  g.textAlign = "center"; g.fillText(lblX, padL + pw / 2, H - 6);
+  const range = ", 10\u207B\u00B9\u2070 to 10\u00B9\u2070 times the real value";
+  g.textAlign = "center"; g.fillText(overlayAdams ? "electromagnetism (\u03B1)" + range : "Parameter theta_1 [-1..1]", padL + pw / 2, H - 6);
+  g.save(); g.translate(20, padT + ph / 2); g.rotate(-Math.PI / 2);
+  g.fillText(overlayAdams ? "gravity (G)" + range : "Parameter theta_2 [-1..1]", 0, 0); g.restore();
 }
 
 function draw1DCurve(canvasId, zArr, arr, maxVal, color, refLine) {
@@ -1508,7 +1511,7 @@ for (let i = 0; i < 420; i++) {
 const cam3 = { yaw: 0.55, pitch: 0.32, dist: 16.0, targetDist: 16.0, cx: 0, cy: 0, cz: 0, userZoom: false };
 let dragging = false, dragMoved = false, lastMX = 0, lastMY = 0;
 let unis = [], spatial = new Map(), nextId = 0, tick = 0, frameNo = 0, endedAt = -1;
-let selected = null, pinned = false, stats = null;
+let selected = null, pinned = false, stats = null, veil = 0;   // veil: 0 clear, 1 dark
 
 const VN = 14, VN2 = VN * VN, VN3 = VN * VN * VN;
 const vox = { grid: new Uint8Array(VN3), next: new Uint8Array(VN3), yaw: 0.4, pitch: 0.35, flash: 0, bhX: 7, bhY: 7, bhZ: 7, uid: -1 };
@@ -1709,7 +1712,7 @@ function reset3D(keepTotals) {
   stats = { born: 0, gen: 0, died: 0, frozen: 0, noise: 0, ended: 0, working: 1, noRoom: 0, chains, mature: 0, survived60: 0, failedEarly: 0, workingKidsTotal: 0 };
   cam3.cx = cam3.cy = cam3.cz = 0;
   if (!cam3.userZoom) cam3.targetDist = 16.0;
-  const root = makeUniverse3(CONWAY, 1, 0, 0, 0, 0.6, 0.5, 0.62, 0.54, null, 0);
+  const root = makeUniverse3(CONWAY, 0, 0, 0, 0, 0.6, 0.5, 0.62, 0.54, null, 0);
   selected = root; initVoxelFromUniverse(root);
   redraw3d = cam3.snap = true;
 }
@@ -1788,6 +1791,7 @@ function draw3D(still) {
       ctx.beginPath(); ctx.arc(u.sx, u.sy, R + 5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     }
   }
+  if (veil > 0 && !still) { ctx.globalAlpha = veil; ctx.drawImage(SKY, 0, 0); }
   ctx.globalAlpha = 1.0;
   if (!pinned && (!selected || selected.state !== "working")) {
     for (let i = unis.length - 1; i >= 0; i--) if (unis[i].state === "working") { selected = unis[i]; initVoxelFromUniverse(selected); break; }
@@ -1795,22 +1799,15 @@ function draw3D(still) {
   drawVoxelInset(selected, still);
   if (!still && frameNo % 6 !== 1) return;   // the figures below change slowly, so they are written ten times a second
   if (selected) {
-    document.getElementById("info").innerHTML = `<b>Generation ${selected.gen}</b><br>Children: ${selected.kids}`;
+    document.getElementById("info").innerHTML = `<b>Generation ${selected.gen}</b><br>Children: ${selected.kids}<br>The small picture is for show.`;
     document.getElementById("info-rule").textContent = `rule ${selected.name}, ${selected.state}${selected.state === "working" ? ", step " + selected.age : ""}, flips ${selected.hDist}/17`;
   }
   document.getElementById("s-born").textContent = stats.born;
   document.getElementById("s-working").textContent = stats.working;
   document.getElementById("s-gen").textContent = stats.gen;
-  const decided = stats.survived60 + stats.failedEarly;
-  const reff = (decided > 0 ? stats.survived60 / decided : 0) * (stats.survived60 > 0 ? (stats.born - 1) / stats.survived60 : 0);
-  const known = stats.survived60 > 0, estimate = document.getElementById("s-reff");
-  estimate.className = known ? "" : "waits";
-  estimate.textContent = known ? reff.toFixed(2) : endedAt >= 0 ? "No universe reached 60 steps." : "Waiting for the first universe to reach 60 steps.";
-  document.getElementById("s-reff-badge").innerHTML = !known || decided < 4 ? "" : (reff >= 1.0 ? '<span class="badge super">&ge; 1</span>' : '<span class="badge sub">&lt; 1</span>');
-  document.getElementById("banner").textContent = endedAt >= 0
-    ? `3D chain ended at rho = ${simRho.toFixed(2)}: no working universe left (extinct).`
-    : (unis.length >= CAP ? `The 3D view has reached its display limit (${CAP}), so no more universes can join this run.`
-      : `3D cosmos active at rho = ${simRho.toFixed(2)} (${resetMode === "collapse" ? "deterministic rule hash, 3D CA" : "stochastic rule flips, 3D CA"}, max ${simNMax} BH/universe).`);
+  const full = unis.length >= CAP, limit = `The picture is full (${CAP.toLocaleString("en-GB")} universes), so `, line = document.getElementById("banner");
+  const word = endedAt >= 0 ? (full ? limit + "this run stops here. That is a limit of the picture, not an extinction." : stats.noRoom ? "This run has ended. Some births found no room in the picture." : "This family has died out.") : full ? limit + "no more can join." : "";
+  if (line.textContent !== word) line.textContent = word;
 }
 
 function frame() {
@@ -1820,7 +1817,9 @@ function frame() {
   frameNo++;
   const [steps, every] = SPEED_MODES[speed] || [1, 1];
   if (frameNo % every === 0) for (let i = 0; i < steps; i++) stepAll();
-  if (endedAt >= 0 && document.getElementById("auto").checked && frameNo - endedAt > 240) reset3D(true);
+  const since = endedAt >= 0 && document.getElementById("auto").checked ? frameNo - endedAt : 0;
+  veil = Math.max(0, Math.min(1, veil + (since > 170 ? 1 : -1) / 60));
+  if (since > 240) reset3D(true);
   draw3D(false);
 }
 // Anything the visitor does in this section redraws a paused picture once.
@@ -1832,15 +1831,15 @@ if (typeof IntersectionObserver === "function") {
 /* ----------------------------------------------------------------------------
    PART 4: CONTROLS & EVENT WIRING
    ---------------------------------------------------------------------------- */
-c3d.addEventListener("mousedown", e => { dragging = true; dragMoved = false; lastMX = e.clientX; lastMY = e.clientY; });
-window.addEventListener("mousemove", e => {
-  if (!dragging) return;
-  const dx = e.clientX - lastMX, dy = e.clientY - lastMY;
+c3d.addEventListener("pointerdown", e => { if (!e.isPrimary) return; dragging = true; dragMoved = false; lastMX = e.clientX; lastMY = e.clientY; });
+window.addEventListener("pointermove", e => {
+  if (!dragging || !e.isPrimary) return;
+  const dx = e.clientX - lastMX, dy = e.pointerType === "touch" ? 0 : e.clientY - lastMY;
   if (Math.hypot(dx, dy) > 3) dragMoved = true;
   cam3.yaw += dx * 0.007; cam3.pitch = Math.max(-1.45, Math.min(1.45, cam3.pitch + dy * 0.007));
   lastMX = e.clientX; lastMY = e.clientY; redraw3d = true;
 });
-window.addEventListener("mouseup", () => { dragging = false; });
+for (const kind of ["pointerup", "pointercancel"]) window.addEventListener(kind, () => { dragging = false; });
 c3d.addEventListener("wheel", e => {
   if (document.activeElement !== c3d) return;   // the page scrolls as usual until the view is selected
   e.preventDefault(); zoom3D(e.deltaY > 0 ? 1.12 : 0.89);
@@ -1883,13 +1882,20 @@ function syncParamLabel() {
   document.getElementById("param-slider").setAttribute("aria-valuetext", pv.textContent);
 }
 
+function lightPreset(id) {
+  document.querySelectorAll(".preset-btn").forEach(b => { b.classList.toggle("active", b.id === id); b.setAttribute("aria-pressed", String(b.id === id)); });
+}
+
 function setPreset(btnId, rhoVal, nMaxVal, modeVal) {
-  document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b.id === btnId));
+  lightPreset(btnId);
   simRho = rhoVal; simNMax = nMaxVal; resetMode = modeVal;
   labState.kernel = "K1_linear_mixture";
   labState.param = rhoVal;
   labState.nMax = nMaxVal;
   document.getElementById("kernel").value = "K1_linear_mixture";
+  document.getElementById("landscape").value = labState.landscape = "L1_adams_2d";
+  document.getElementById("proxy").value = labState.proxy = "smooth_gamma1";
+  labState.boundary = "periodic";
   document.getElementById("reset-mode").value = modeVal;
   document.getElementById("param-slider").value = paramToSlider(rhoVal).toFixed(3);
   document.getElementById("nmax").value = String(nMaxVal);
@@ -1909,31 +1915,31 @@ document.getElementById("theme-toggle").onclick = e => {
   e.target.textContent = isLight ? "Dark" : "Light";
 };
 
-document.getElementById("landscape").onchange = e => { labState.landscape = e.target.value; recomputeLab(true); };
+document.getElementById("landscape").onchange = e => { labState.landscape = e.target.value; lightPreset(""); recomputeLab(true); };
 document.getElementById("kernel").onchange = e => {
   labState.kernel = e.target.value;
+  lightPreset("");
   labState.param = labState.kernel === "K2_nonlinear_gaussian" ? 0.12 : 0.50;
   document.getElementById("param-slider").value = paramToSlider(labState.param).toFixed(3);
   syncParamLabel();
   syncBoundaryControl();
   recomputeLab(true);
 };
-document.getElementById("proxy").onchange = e => { labState.proxy = e.target.value; recomputeLab(true); };
-document.getElementById("boundary").onchange = e => { labState.boundary = e.target.value; recomputeLab(true); };
+document.getElementById("proxy").onchange = e => { labState.proxy = e.target.value; lightPreset(""); recomputeLab(true); };
+document.getElementById("boundary").onchange = e => { labState.boundary = e.target.value; lightPreset(""); recomputeLab(true); };
 document.getElementById("param-slider").oninput = e => {
   labState.param = sliderToParam(e.target.value);
-  if (labState.kernel !== "K2_nonlinear_gaussian") simRho = labState.param;
-  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+  lightPreset("");
   syncParamLabel();
   recomputeLab(false);
 };
 document.getElementById("nmax").oninput = e => {
-  labState.nMax = Number(e.target.value); simNMax = labState.nMax;
+  labState.nMax = Number(e.target.value);
   document.getElementById("nmax-val").textContent = String(labState.nMax);
-  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+  lightPreset("");
   recomputeLab(true);
 };
-document.getElementById("reset-mode").onchange = e => { resetMode = e.target.value; reset3D(false); };
+document.getElementById("reset-mode").onchange = e => { resetMode = e.target.value; lightPreset(""); reset3D(false); };
 document.getElementById("pause").onclick = () => { pausedByCalm = false; setPaused(!paused); };
 document.getElementById("restart").onclick = () => reset3D(false);
 document.getElementById("reset-cam").onclick = () => { cam3.yaw = 0.55; cam3.pitch = 0.32; cam3.userZoom = false; cam3.snap = true; };
