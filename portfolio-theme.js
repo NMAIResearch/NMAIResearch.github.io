@@ -36,3 +36,10 @@
     system.addEventListener('change', () => { if (!preference) apply(); });
   });
 })();
+
+// A Christmas hat and slow snow until 1 January 2027 (winter.js); the page loads without them afterwards.
+if (new Date() < new Date(2027, 0, 1) && document.currentScript) {
+  const winter = document.createElement('script');
+  winter.src = new URL('winter.js', document.currentScript.src).href;
+  document.head.append(winter);
+}
