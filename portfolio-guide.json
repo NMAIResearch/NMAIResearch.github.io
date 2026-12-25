@@ -175,35 +175,35 @@
     {
       "id": "archive",
       "title": "8. Archive branches",
-      "summary": "A question or study can pause, stop, be reframed or merge into other work. Retain the recorded decision and any useful materials. An archived item has not necessarily failed novelty. Missing history stays unrecorded.",
+      "summary": "A question or study can pause, stop, change its question or become part of other work. The decision and any useful material are kept. An idea in the archive has not necessarily failed the check on whether it is new. Where the history is not known, nothing is made up.",
       "examples": [
         {
           "project": "Embodied Energy",
-          "text": "The retained literature-position review recommends against a standalone paper because the proposed contribution was largely covered by existing literature. It recommends retaining the work as a method example.",
+          "text": "A look at the literature advised against a paper of its own, because most of it was already known. The work was to be kept as an example of method.",
           "url": "RESEARCH_ROUTE_EXAMPLES.md#embodied-energy",
-          "label": "Read the selected decision record",
-          "limit": "This records a recommendation; the map has not repeated its literature search."
+          "label": "Read why",
+          "limit": "The search of the literature was not repeated for this map."
         },
         {
           "project": "Critical Minerals",
-          "text": "The project record labels the standalone publication folded after its novelty check, while retaining a method demonstration.",
+          "text": "The separate publication was dropped, because it did not pass the check on whether it brings something new. The work is kept to show the method.",
           "url": "RESEARCH_ROUTE_EXAMPLES.md#critical-minerals",
-          "label": "Read the selected decision record",
-          "limit": "This records the decision, not a fresh validation of the underlying mineral-market claims."
+          "label": "Read why",
+          "limit": "Its market figures and sources were not checked again for this map."
         },
         {
           "project": "DRACO-lite",
-          "text": "The retained README calls this a parked evaluation skeleton rather than an active project.",
+          "text": "There is a working skeleton for an evaluation, but nobody is working on it; it is set aside.",
           "url": "RESEARCH_ROUTE_EXAMPLES.md#draco-lite",
-          "label": "Read the selected decision record",
-          "limit": "That record does not say it failed a novelty check."
+          "label": "Read why",
+          "limit": "Its records do not say that it failed a check on whether it brings something new."
         },
         {
           "project": "FineWeb-Edu",
-          "text": "The handover distinguishes the superseded Dolma auditability design from the later FineWeb-Edu work.",
+          "text": "This work began with a plan to ask how well Dolma, another collection of texts, can be audited. That plan was given up. The FineWeb-Edu study, published later, is another piece of work.",
           "url": "RESEARCH_ROUTE_EXAMPLES.md#dolma-and-fineweb-edu",
-          "label": "Read the selected decision record",
-          "limit": "A superseded research arm is not a failed published FineWeb-Edu study."
+          "label": "Read why",
+          "limit": "A plan that was given up is not a failed study."
         }
       ]
     }

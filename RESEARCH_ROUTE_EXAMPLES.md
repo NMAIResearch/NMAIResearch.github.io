@@ -1,27 +1,27 @@
-# Selected research-route decisions
+# Four ideas that were stopped or changed
 
-Purpose: show different recorded outcomes for selected research branches. These are bounded transcriptions and summaries of retained project records, not a new assessment of the underlying research or a census of every attempted idea. The original working records remain private.
+Not every idea becomes a paper. These four were stopped, set aside or replaced by something else. This page sums up what NMAI Research's own project records, which are not public, say about them. It is not a new look at the research, and it does not list every idea that was tried.
 
 ## Embodied Energy
 
-The literature-position finding recommends: “do NOT mint this as a standalone research paper.” Its reason is that the proposed contribution largely restates existing literature. It recommends retaining the boundary-normalisation work as a method example. This is the recorded recommendation; the map has not repeated that literature search.
+The idea was a research paper of its own. A look at the literature showed that it would mostly repeat what was already known, so the advice was not to publish it as one. The part on making different system boundaries comparable was to be kept as an example of method. The search of the literature was not repeated for this page.
 
 ## Critical Minerals
 
-The project record labels the standalone publication “FOLDED” and gives “novelty gate failed” as its reason. The same record retains it as a method demonstration. This is evidence of the route decision, not a fresh check of its market figures or source claims.
+The idea was a publication of its own. It did not pass the check on whether it brings something new, so the separate publication was dropped. The work is kept to show the method. Its market figures and sources were not checked again for this page.
 
 ## DRACO-lite
 
-The README labels the project “STATUS: PARKED” and describes a “working skeleton, not an active project”. It does not record a failed novelty check. The map therefore shows a parked branch without inventing that reason.
+There is a working skeleton of this project, but nobody is working on it; it is set aside. Its records do not say that it failed a check on whether it brings something new, so that is not given as the reason here.
 
 ## Dolma and FineWeb-Edu
 
-The FineWeb-Edu handover states: “This work began as a Dolma 3 auditability arm of *The Model Is a Dependency*. It is not that.” It records the earlier design premise as void because the proposed corpus/model pair no longer corresponded. The map records that supersession; it has not rechecked the external dataset’s present state. A superseded arm is distinct from the later published FineWeb-Edu study.
+This work began as a part of [The Model Is a Dependency](https://github.com/NMAIResearch/model-dependency). It was to ask how well Dolma 3, a collection of texts, can be audited. The plan was given up when the collection and the model that were to be studied together no longer belonged together. The study of [FineWeb-Edu](https://github.com/NMAIResearch/fineweb-edu-threshold), which was published later, is another piece of work. How Dolma looks today was not checked.
 
-## Verification and limits
+## What this page rests on
 
-The extracts were checked against the retained project records for the stated decisions. No fresh literature search, dataset audit or evaluation was run. The selected cases do not estimate how often ideas are stopped, and a parked project may be resumed only through a separate author decision.
+The four decisions were checked against the project records. No new search of the literature, check of data sets or evaluation was made. Four chosen cases do not show how often ideas are stopped.
 
 ## AI assistance
 
-NMAI Research selected the permitted examples and makes substantive and publication decisions. OpenAI GPT-6 prepared these summaries from the records; Claude Opus proposed wording and reviewed an earlier candidate. Both providers are subjects of the wider portfolio.
+NMAI Research chose the examples. The summaries were written with AI assistance: GPT-6 (OpenAI) and Claude Opus (Anthropic). Both companies are subjects of the wider portfolio.
