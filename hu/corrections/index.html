@@ -26,6 +26,7 @@
 .case-content .label{margin:0;font-size:.78rem;font-weight:650;color:var(--muted)}.new .label{color:var(--accent)}.case-content .what{margin:0 0 10px;font-size:.92rem;color:var(--muted)}
 .case-content .hu{margin:6px 0 0;font-size:.95rem}
 .facts{margin:16px 0 0;font-size:.9rem;line-height:1.6}.facts div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:2px 14px;padding:3px 0}.facts dt{color:var(--muted)}.facts dd{margin:0;overflow-wrap:anywhere}
+.old .count,.new .count{margin:0}.old .count{color:var(--muted)}.new .count{color:var(--heading)}
 @media(max-width:480px){.facts div{grid-template-columns:1fr;padding:5px 0}.facts a{display:inline-block;padding:4px 0}}
 </style>
 </head><body>
@@ -36,7 +37,7 @@
 <button class="theme-toggle-btn" hidden id="themeToggle" type="button">Téma</button></header>
 <main class="page-shell" id="main"><div class="hero case-hero" data-survey-field><p class="eyebrow">Javítások</p><h1>Kijavított hibák</h1>
 <p>Ezek a hibák ott voltak az NMAI Research nyilvános munkáiban. Azóta ki vannak javítva. Mindegyiknél látható a régi szöveg, az új szöveg és a forrás.</p>
-<p>A listán csak a megtalált és kijavított hibák szerepelnek. Ha valami nincs rajta, az nem jelenti azt, hogy helyes.</p></div>
+<p>A listán csak a megtalált és kijavított hibák szerepelnek. Ahol maradt még javítanivaló, azt a bejegyzés jelzi. Ha valami nincs a listán, az nem jelenti azt, hogy helyes.</p></div>
 <section class="case-section" id="w12"><h2><span class="section-number">01</span>Számok, amelyek nem voltak benne az idézett tanulmányban</h2><div class="case-content">
 <p class="what">A nevadai Henderson vízellátási kapacitása, millió liter naponta</p>
 <div class="old"><p class="label">Régi szöveg</p><blockquote lang="en">15.2</blockquote></div>
@@ -149,7 +150,18 @@
 <div><dt>Ennyi ideig volt kint</dt><dd>3 napig, 2026. június 15-ig</dd></div>
 <div><dt>Munka</dt><dd><span lang="en">The AI Private-to-Public Ledger</span>: <a href="https://zenodo.org/records/20672582">előtte</a>, <a href="https://zenodo.org/records/20709174">utána</a></dd></div></dl>
 </div></section>
-<section class="case-section" id="about"><h2><span class="section-number">13</span>Erről a listáról</h2><div class="case-content">
+<section class="case-section" id="lost-links"><h2><span class="section-number">13</span>Linkek, amelyek kimaradtak a PDF-ből</h2><div class="case-content">
+<p class="what">A források webcímei a tanulmány táblázataiban</p>
+<div class="old"><p class="label">Régi PDF</p><p class="count">A 17 közül egyikre sem lehet kattintani</p></div>
+<div class="new"><p class="label">Új PDF</p><p class="count">Mind a 17-re lehet kattintani</p></div>
+<p>A források neve ott volt az oldalon, de a mögöttük lévő linkek hiányoztak. A PDF melletti szövegfájlban megvoltak. Az NMAI Research PDF-készítő programja a táblázatokból minden linket kihagyott. Most már megáll, ha egy link hiányzik.</p>
+<dl class="facts"><div><dt>Forrás</dt><dd><a href="https://zenodo.org/records/23434495">A tanulmány szövege a nyilvános adatlapon, a régi PDF mellett</a></dd></div>
+<div><dt>Ki találta meg</dt><dd>Az Anthropic egyik modellje</dd></div>
+<div><dt>Ennyi ideig volt kint</dt><dd>68 napig a GitHubon, 2026. december 24-ig</dd></div>
+<div><dt>Munka</dt><dd><span lang="en">The AI Energy-Demand Forecast Scorecard</span>: <a href="https://zenodo.org/records/23434495">előtte</a>, <a href="https://github.com/NMAIResearch/forecast-scorecard/blob/main/v0.5/PAPER.pdf">utána</a></dd></div>
+<div><dt>Még hátravan</dt><dd>A Zenodón még a régi PDF van fent. <a href="https://zenodo.org/records/25546294">Az AI Cost Watch 7. számának</a> 45 webcíméből ugyanígy 13 kimaradt. A mellette lévő szövegfájlban mind megvan. A többi munka legújabb PDF-jeiben az ellenőrzés szerint egy link sem hiányzik.</dd></div></dl>
+</div></section>
+<section class="case-section" id="about"><h2><span class="section-number">14</span>Erről a listáról</h2><div class="case-content">
 <p>A lista 2026 decemberében készült a nyilvános változatokból. Ez válogatás: az NMAI Research ennél több hibát követett el.</p>
 <p>A régi változatok nyilvánosak maradnak, ezért a hibás szöveg ott továbbra is olvasható.</p>
 <p>E munkák többsége az Anthropic modelljeinek segítségével készült. A „Ki találta meg” sor csak ott van kitöltve, ahol ezt annak idején valaki feljegyezte.</p>
