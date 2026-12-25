@@ -13,7 +13,7 @@ Open [the guide](portfolio-map.html) or [the full diagram](portfolio-research-ar
 - `portfolio-map.html`: the generated guide.
 - `portfolio-research-architecture.html`: standalone Archify diagram, static by default.
 - `PORTFOLIO_MAP_SOURCES.md`: evidence trace and boundaries.
-- `RESEARCH_ROUTE_EXAMPLES.md`: selected recorded archive decisions and their limits.
+- `RESEARCH_ROUTE_EXAMPLES.md`: four ideas that were stopped or changed, and why.
 
 ## Reproduction
 
@@ -35,4 +35,4 @@ The check compares presentation bytes. It does not test source truth, method eff
 
 ## Attribution
 
-OpenAI GPT-6 assisted the map and reproduction helper and checked the proposed wording. Claude Opus proposed wording, reviewed an earlier candidate and later revised the examples and layout. OpenAI and Anthropic are subjects of the wider portfolio. The author supplies research direction and substantive decisions. Project-specific model contributions and limits remain in their own records. Archify is supplied under the accompanying MIT licence. Its structural checks do not verify the research claims.
+Made with AI assistance: GPT-6 (OpenAI) and Claude Opus (Anthropic). Both companies are subjects of the wider portfolio. NMAI Research decides on direction and content. Archify is supplied under the accompanying MIT licence. Its structural checks do not verify the research claims.
