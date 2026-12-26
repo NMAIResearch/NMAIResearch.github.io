@@ -195,9 +195,9 @@
 <span class="tag-badge tag-audit">DATASET DIAGNOSTIC</span>
 </div>
 <h2 aria-level="3"><a href="https://nmairesearch.github.io/fineweb-edu-threshold/" rel="noopener" target="_blank">FineWeb-Edu Threshold Explorer</a></h2>
-<p>The filter behind a widely used training corpus keeps documents scoring 3 or more, and that 3 is a rounded integer. The raw cut is adjustable across the 233 score values observed in this sample, the rounding rule can be switched to move 458,461 documents across the boundary, and the rounding identity is shown in the page. The explorer uses corrected content-only token counts. Its historical fixed-score panel remains unavailable pending recalculation; the historical PDF and dataset are unchanged.</p>
+<p>FineWeb-Edu is a public collection of web pages that language models learn from. Its filter keeps pages that score 3 or more for educational value, but it rounds the score first, so an estimated 57% of the pages it keeps scored below 3. It reads only the first 510 tokens of a page, and how a page is written can carry it over the line. An interactive page lets a reader move the cutoff.</p>
 <footer class="entry-bottom">
-<span class="stack-line">Vanilla JS · 84,005,795 scored documents on a 233-point grid · CSV · build_tool.py</span>
+<span class="stack-line">Vanilla JS · scores from all 110 crawls · CSV · build_explorer.py</span>
 <div class="action-group">
 <a href="https://nmairesearch.github.io/fineweb-edu-threshold/" rel="noopener" target="_blank">Live tool</a>
 <a href="https://doi.org/10.5281/zenodo.21740081" rel="noopener" target="_blank">Paper / record</a>
