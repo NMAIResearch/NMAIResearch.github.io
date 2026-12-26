@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An interactive lab on an idea that no observation confirms: universes that make black holes have child universes, each a little different. With the paper A Self-Sustaining Cosmos.">
-<link rel="canonical" href="https://nmairesearch.com/branching-cosmos-lab/">
 <title>Branching Cosmos Lab (NMAI Research)</title>
 <script defer src="../home-music.js"></script>
 <script defer src="lab-parts.js"></script>
@@ -267,14 +265,14 @@
   <div class="lab-music"><button class="music-toggle-btn" data-src="../music-vault/media/rogue-planet.flac" data-title="Rogue Planet" hidden="" id="musicToggle" type="button"><svg class="icon-note" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 18.5V6.2l11-2.4v12.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 6.2l11-2.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="6.4" cy="18.5" rx="2.9" ry="2.3" fill="currentColor"/><ellipse cx="17.4" cy="16" rx="2.9" ry="2.3" fill="currentColor"/></svg><svg class="icon-pause" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg></button>
   <p class="music-caption" hidden="" id="musicCaption"><a href="https://www.youtube.com/watch?v=tku49Km6Hw4" rel="noopener" target="_blank">Rogue Planet</a>, an AI track made with Suno · <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener" target="_blank">CC BY-NC 4.0</a></p></div>
   <h1>Branching Cosmos Lab</h1>
-  <p class="lead">The idea, which no observation confirms: a universe that makes black holes has child universes, and each child can differ from its parent. Companion to the paper <a href="https://doi.org/10.5281/zenodo.25273024" rel="noopener" target="_blank"><em>A Self-Sustaining Cosmos</em></a>.</p>
+  <p class="lead">The idea, which no observation confirms: a universe that makes black holes has child universes, and each child can differ from its parent. Companion to the paper <a href="https://doi.org/10.5281/zenodo.25273024" rel="noopener" target="_blank"><em>A Self-Sustaining Cosmos: Models and Open Questions</em></a>.</p>
 
   <section id="stage-3d">
   <h2>The family in 3D</h2>
   <p>A picture with rules of its own: each ball is a universe; lines join parents to children. Choose a family for the picture and the numbers below:</p>
   <div class="controls">
     <div class="ctrl-group">
-      <button id="btn-register" class="preset-btn active" title="NMAI's Register in the paper: coupling &rho; = 0, N = 12, deterministic rule">Fresh laws each time</button>
+      <button id="btn-register" class="preset-btn active" title="Coupling &rho; = 0, N = 12, deterministic rule">Fresh laws each time</button>
       <button id="btn-smolin" class="preset-btn" title="Coupling &rho; = 0.88, N = 6, stochastic rule">Mostly inherited</button>
       <button id="btn-partial" class="preset-btn" title="Coupling &rho; = 0.50, N = 4, deterministic rule">Half inherited</button>
       <button id="btn-extinct" class="preset-btn" title="Coupling &rho; = 0, N = 3, deterministic rule">Too few children</button>
@@ -319,7 +317,7 @@
       <label><input id="show-wh" type="checkbox" checked> Family links</label>
       <label><input id="auto" type="checkbox" checked> Auto-restart</label>
     </div>
-    <p>Likeness to the parent (&rho;) and black holes per universe (peak) of the four families: Fresh laws each time (NMAI's Register in the paper) 0 and 12, Mostly inherited 0.88 and 6, Half inherited 0.50 and 4, Too few children 0 and 3.</p>
+    <p>Likeness to the parent (&rho;) and black holes per universe (peak) of the four families: Fresh laws each time 0 and 12, Mostly inherited 0.88 and 6, Half inherited 0.50 and 4, Too few children 0 and 3.</p>
     <p>Each ball follows a variation on the Game of Life. In the deterministic mode a dense pocket can produce a child; in the stochastic mode births follow a schedule. A child can keep or change its parent's rule.</p>
     <p>The chosen universe: <span id="info-rule">-</span>. Universes still active: <span id="s-working">0</span>.</p>
     <p>The view holds up to 1,200 balls, or 250 on a phone. Untick Auto-restart to leave a finished chain stopped. Once the view is selected, scroll to zoom, or use the keys: arrows turn it, + and &minus; zoom, N and P choose a universe.</p>
@@ -328,7 +326,7 @@
 
   <section id="transfer-lab" class="part">
   <h2>Does the family keep going?</h2>
-  <p>The paper's model: a growth rate above 1 means it can. Small numbers of black holes keep the chance of dying out visible here; our universe has at least 10<sup>18</sup>.</p>
+  <p>The paper's model: a growth rate above 1 means it can. Small numbers of black holes keep the chance of dying out visible here; stars have left about 4 &times; 10<sup>19</sup> of them in the observable universe, by an estimate of 2022.</p>
 
   <div class="controls">
     <div class="ctrl-group">
@@ -441,15 +439,15 @@
 
   <section id="high-dim-lab" class="part">
     <details class="more big">
-    <summary><h2>What if more laws can vary?</h2></summary>
+    <summary><h2>Suppose more laws can vary?</h2></summary>
     <p class="lab-note">High-dimensional law-space scaling, for 1 to 30 varying constants (d)</p>
     <p>
       Calibrated identically at <code>d = 2</code> to Adams (2008)'s stellar viability area (<code>f_2 = 19.601%</code>), comparing <strong>independent box</strong> constraints against <strong>coupled hypersphere</strong> constraints across the 19 to 31 dimensionless parameter range of the Standard Model and cosmology (Adams 2026, p. 7; Tegmark et al. 2006, p. 1).
     </p>
     <div class="controls">
       <div class="ctrl-group">
-        <label>Constants d <input id="hd-d" type="range" min="1" max="30" step="1" value="25" style="width:140px"><span class="val" id="hd-d-val">25</span></label>
-        <label>Peak yield log10(N_max) <input id="hd-logn" type="range" min="0" max="20" step="0.5" value="18" style="width:130px"><span class="val" id="hd-logn-val">10^18</span></label>
+        <label>Constants d <input id="hd-d" type="range" min="1" max="30" step="1" value="27" style="width:140px"><span class="val" id="hd-d-val">27</span></label>
+        <label>Peak yield log10(N_max) <input id="hd-logn" type="range" min="0" max="20" step="0.1" value="19.6" style="width:130px"><span class="val" id="hd-logn-val">10^19.6</span></label>
         <label>Geometry:
           <select id="hd-geom">
             <option value="sphere" selected>Coupled hypersphere</option>
@@ -460,7 +458,7 @@
       <div class="ctrl-group">
         <button class="hd-preset" data-d="2">Adams 2D</button>
         <button class="hd-preset" data-d="19">SM 19D</button>
-        <button class="hd-preset active" data-d="25">Cliff 25D</button>
+        <button class="hd-preset active" data-d="27">Ball limit 27D</button>
         <button class="hd-preset" data-d="26">SM + &nu; 26D</button>
       </div>
     </div>
@@ -475,7 +473,7 @@
       <div class="lab-card">
         <h3>A. Full-Scramble Survival Threshold vs Dimension d</h3>
         <canvas id="c-hd-cliff" width="480" height="250"></canvas>
-        <div class="lab-note">Gold: coupled hypersphere <code>N_min</code>. Cyan: independent box <code>N_min</code>. Dashed red: chosen <code>N_max</code> (default Smolin <code>&ge; 10<sup>18</sup></code> BH lower bound; under the &plusmn;10-decade calibration, coupled full scramble crosses at <code>d = 25</code>; across alternative boxes and counts, <code>d = 23</code> to <code>35</code>).</div>
+        <div class="lab-note">Gold: coupled hypersphere <code>N_min</code>. Cyan: independent box <code>N_min</code>. Dashed red: chosen <code>N_max</code>. It starts at <code>4 &times; 10<sup>19</sup></code>, an estimate of 2022 for the black holes that stars have left in the observable universe. On the &plusmn;10-decade map a family with full scramble then dies out from <code>d = 27</code> with the ball (coupled hypersphere) and from <code>d = 56</code> with separate ranges (independent box), beyond this chart. Nobody knows the real shape; a third one in the paper, a diamond, gives <code>d = 19</code>. With <code>10<sup>18</sup></code>, the least by an estimate of 1994, the ball gives <code>d = 25</code>.</div>
       </div>
       <div class="lab-card">
         <h3>B. One-Step Centre Bound &sigma;_c(d) &amp; Flat-Peak Crossover</h3>
@@ -499,7 +497,7 @@
     <h3>Credits</h3>
     <p>NMAI Research (ORCID <a href="https://orcid.org/0009-0003-4213-7769" rel="noopener" target="_blank">0009-0003-4213-7769</a>), the paper (DOI <a href="https://doi.org/10.5281/zenodo.25273024" rel="noopener" target="_blank">10.5281/zenodo.25273024</a>), John Horton Conway's Game of Life (1970) and Martin Gardner in <a href="https://doi.org/10.1038/scientificamerican1070-120" rel="noopener" target="_blank">Scientific American</a>.</p>
     <h3>AI assistance</h3>
-    <p>This work was produced through an AI-assisted workflow. The author directed the work and approved this version for release. Google Gemini 4 Neon and Anthropic Claude Opus 5.5 and 5.6 assisted with research, code and drafting. OpenAI GPT-6.2-Sol and GPT-6.3-Astra and Anthropic Claude Opus 5.5 carried out cross-lab reviews, and Anthropic Claude Fable 5.2, Claude Opus 5.5 and Claude Opus 5.6 served in turn as workflow manager. The paper gives full model versions, conflicts and limitations for its part.</p>
+    <p>The research was directed by the author; this page was made with AI assistance (models of Google, Anthropic and OpenAI). The paper says more.</p>
     <h3>Scope</h3>
     <p>These models do not derive quantum gravity or predict the properties of our universe.</p>
   </div>
@@ -925,7 +923,7 @@ function fmtSciHD(log10v) {
   return `${Math.pow(10, log10v - e).toFixed(2)}e${e >= 0 ? "+" : ""}${e}`;
 }
 
-const hdLab = { d: 25, logN: 18.0, geom: "sphere" };
+const hdLab = { d: 27, logN: 19.6, geom: "sphere" };
 
 function updateHighDimLab() {
   const { d, logN, geom } = hdLab;
@@ -1188,7 +1186,7 @@ function fillSweep(task) {
   timer = setTimeout(begin, 60);   // the main result is painted first, and a dragged slider starts one calculation, not many
 }
 
-// The Adams landscape with another black-hole curve of the paper (sections 7.2 and 8).
+// The Adams landscape with another black-hole curve of the paper (Technical Notes, sections 4 and 6).
 // The smooth curve never comes here: it uses buildLandscape2D unchanged.
 function buildAdamsVariant(proxy, nMax) {
   const n = GRID2D, c = gridCoords1D(n, -10, 10), gmax = ADAMS_15_GMAX;
