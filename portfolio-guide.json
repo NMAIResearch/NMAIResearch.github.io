@@ -88,10 +88,10 @@
         },
         {
           "project": "IPO Ledger",
-          "text": "A prediction specified in advance is graded from recorded prices. The first lock-up checkpoint is reported as failed, and the release states that the earlier version specified the prediction defectively before restating it as dated checkpoints.",
+          "text": "A forecast made in advance is graded by a published rule. 1 of 9 release days confirms it, and the paper says why that means little: the share's deepest fall came before the first release, and the same pattern shows on 12 of 80 ordinary days.",
           "url": "https://doi.org/10.5281/zenodo.20672581",
           "label": "Open the release and its grading script",
-          "limit": "Grading re-runs from the prices in the bundle; it does not re-fetch or independently verify the exchange data."
+          "limit": "The tables are made again from the closing prices in the files. The saved pages of prices are not included."
         },
         {
           "project": "Model Dependency",
@@ -151,10 +151,10 @@
         },
         {
           "project": "IPO Ledger",
-          "text": "After grading the first lock-up checkpoint, the release lists the remaining dated checkpoints through 12 June 2027, with the observation that would confirm the call at a checkpoint and the condition that would falsify it across the full ladder.",
+          "text": "The paper lists the release days still to come, most of them in the first half of 2027, with the number of shares that may be sold at most. The published rule can grade them in the same way. One confirmed day is enough for the forecast, so later days can no longer refute it.",
           "url": "https://doi.org/10.5281/zenodo.20672581",
-          "label": "Open the release and its checkpoint schedule",
-          "limit": "The schedule sets when each checkpoint falls; it does not establish that a later checkpoint has been graded."
+          "label": "Open the release and its dates to come",
+          "limit": "The list says when more shares may be sold. It does not say that a later day has been graded."
         }
       ]
     },
