@@ -1,9 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Britain&#x27;s data centre connection queue measures applications, not investment. An article with its sources, by NMAI Research.">
-<link rel="canonical" href="https://nmairesearch.com/uk-datacentre-queue.html">
-<title>Announced against financed: Britain's data centre grid queue</title>
+<title>Britain's Data Centre Grid Queue: Connection Offers and Claimed Investment Decisions</title>
 <style>
   :root{ --navy:#1a365d; --slate:#4a5568; --body:#2d3748; --alt:#f7fafc; }
   *{ box-sizing:border-box; }
@@ -104,55 +102,191 @@
 </style><link rel="stylesheet" href="site-header.css">
 <script src="portfolio-theme.js"></script>
 <script defer src="survey-field.js"></script>
+<style data-paper="tables">
+@media screen {
+  body[data-design-page="article-print"] .page table { table-layout: auto; }
+  body[data-design-page="article-print"] .page :is(td,th) { overflow-wrap: normal; }
+}
+@media screen and (max-width: 640px) {
+  body[data-design-page="article-print"] .page :is(td,th) { padding: 6pt 4pt; font-size: 8.5pt; }
+}
+</style>
 </head>
 <body data-design-page="article-print" class="portfolio-standalone">
 <header class="site-header" data-survey-field><div><a class="brand" href="index.html">NMAI Research</a>
 <div class="brand-subtitle">Independent AI research</div></div>
 <nav aria-label="Main navigation" class="site-nav"><a aria-current="true" href="research.html">Research<span class="nav-vault"> Vault</span></a><a href="software-vault/">Software<span class="nav-vault"> Vault</span></a><a href="https://nmairesearch.com/game-vault/">Game<span class="nav-vault"> Vault</span></a><a href="music-vault/">Music<span class="nav-vault"> Vault</span></a><a href="video-vault/">Video<span class="nav-vault"> Vault</span></a></nav>
 <button class="theme-toggle-btn" hidden id="themeToggle" type="button">Theme</button></header><main class="page">
-<h1 class="title">Announced against financed: Britain's data centre grid queue</h1>
-<p class="subtitle">Britain's data centre connection queue measures applications, not investment. The distinction is now doing real work in planning and regulation.</p>
-<p class="body">Author: NMAI Research (ORCID: 0009-0003-4213-7769) · Version: 0.1 · Date: 2026-08-01, updated 2026-10-17 · Licence: CC BY 4.0</p>
-<p class="body"><em>Update, 17 October 2026: responses to Ofgem's consultation have closed and its decision is awaited, so two sentences on its timing are revised, in sections 4 and 8. The findings are unchanged.</em></p>
-<p class="body">Method lineage: applies the announced-versus-financed frame from <em>Announced vs. Deliverable AI Power Demand</em> (concept DOI 10.5281/zenodo.20559430) to a UK denominator.</p>
-<h2 class="h1">1. The figure in circulation</h2>
-<p class="body">Great Britain's electricity demand connection queue grew from 41 GW in November 2024 to 125 GW in June 2025. Ofgem publishes the split: 17 GW transmission and 24 GW distribution at the start, 97 GW and 29 GW at the end. For scale, peak electricity demand in GB on 11 February 2026 was 45 GW.</p>
-<p class="body">A queue approaching three times national peak demand is a striking number, and it has carried a good deal of commentary about whether Britain can power the AI build-out. The number itself is not in dispute. What it measures is.</p>
-<h2 class="h1">2. What the queue counts</h2>
-<p class="body">A connection queue records requests for capacity. It does not record capacity that anyone has committed to build. Developers apply at multiple points, hold options, and revise. This is ordinary, and a queue containing speculative entries is not by itself evidence of anything improper.</p>
-<p class="body">Two features of the current queue are less ordinary.</p>
-<p class="body"><strong>The first is composition.</strong> Ofgem's own analysis, published in its July 2026 consultation, puts approximately 73 GW of the demand queue as data centres, across roughly 315 projects ranging from 1 MW to 1,500 MW. The concentration is heavy: 166 extra-large projects (100 to 500 MW) hold 36,632 MW and 40 hyperscale projects (above 500 MW) hold 31,408 MW. Those 206 projects, under two thirds of the count, account for 93.2% of the data centre capacity in the queue.</p>
-<p class="body"><strong>The second is movement between categories.</strong> Ofgem records that between May 2024 and August 2025, at least 9 GW in the transmission queue changed its connection request from battery technology to data centre. A queue position is an asset, and its stated purpose can be revised.</p>
-<h2 class="h1">3. The financed slice, and why it has two denominators</h2>
-<p class="body">The relevant question is how much of the queue carries a Final Investment Decision. Ofgem's February 2026 call for input reports the answer, drawing on NESO's Demand Queue Call for Input. The call for input identified around 140 data centres representing 50 GW. Of those, 71 projects representing around 20 GW reported that they had achieved financial commitment with FID.</p>
-<p class="body">Two features of that sentence bear on how the ratio should be read.</p>
-<p class="body"><strong>The FID figures are self-reported.</strong> Developers told the system operator they had reached a final investment decision. The number is an assertion by the party with the strongest interest in holding its place in the queue, and it was not independently audited. If it is wrong in either direction, the more likely direction is upward bias.</p>
-<p class="body"><strong>Ofgem reads the same figure as a sign of maturity, not of speculation.</strong> The call for input describes 71 of 140 as &quot;indicating a significant volume of mature data centre projects in the demand queue&quot;. Anyone citing the figure as evidence of a soft queue is departing from the regulator's reading of it.</p>
-<p class="body">With that stated, the arithmetic. Against the call for input's own population, 20 GW of 50 GW is 40% financed, and 71 of 140 is 50.7% by project count. Against Ofgem's later and larger figure for the whole data centre queue, the same 20 GW is 27% of 73 GW, and 71 of 315 is 22.5% by count.</p>
-<p class="body">Both are defensible, and they are five months and two populations apart. The 140 and 50 GW come from NESO's call for input, which covered transmission-level demand connections and counted respondents. The 73 GW and 315 projects come from Ofgem's own analysis of the full queue across transmission and distribution. Nobody has published an updated FID count against the larger denominator.</p>
-<p class="body">The financed share is therefore a band rather than a point. Somewhere between roughly a quarter and two fifths of queued data centre capacity carried a claimed final investment decision when it was last counted, and the more recent the denominator, the smaller that share looks. No published source narrows it further.</p>
-<h2 class="h1">4. The regulator is already pricing the gap</h2>
-<p class="body">Ofgem has published its own assessment of what the queue implies, and it is more direct than anything a third party would need to add.</p>
-<p class="body">Its July 2026 consultation converts the pipeline into money. At an assumed £9.5m per MW, the 73 GW of queued data centres implies approximately £693 billion of total capital expenditure, which Ofgem puts at around 23% of UK GDP in 2025. It sets this beside Bloomberg's February 2026 estimate of roughly $650 billion of global AI infrastructure capital expenditure in 2026 by Alphabet, Amazon, Meta and Microsoft combined.</p>
-<p class="body">The comparison is Ofgem's own, and it needs stating precisely: the two figures sit in different currencies, and Ofgem does not convert them. Taken at face value, the implied capital cost of Britain's data centre connection queue exceeds the combined worldwide annual infrastructure spending of the four largest buyers of that infrastructure, and the currency difference widens the gap rather than narrowing it. Ofgem introduces the comparison explicitly as a test of &quot;the feasibility of this pipeline of data centre development materialising and the volume of possible speculative, non-viable projects&quot;.</p>
-<p class="body">Ofgem is acting on that reading. On 29 July 2026 it opened a consultation proposing a data centre commitment fee of between £237,500 and £712,500 per MW, equivalent to around 2.5% to 7.5% of average project costs, alongside data centre specific queue management milestones. Developers would pay on accepting an offer and recover the fee once energised, forfeiting it if they leave early. Responses were due by 16 September 2026. As at 17 October 2026, Ofgem lists the consultation as closed and awaiting a decision, which it intends to take later in 2026.</p>
-<p class="body">Ofgem is also explicit about the limits of its own case. Its consultation accepts there is &quot;no evidence to suggest&quot; that data centres carry a lower rate of non-viable applications than other sectors, and rests the argument on the scale of the sector's demand rather than on data centres being unusually speculative.</p>
-<h2 class="h1">5. Land is being allocated against the announced figure</h2>
-<p class="body">While the financed share remains uncounted against the current denominator, the announced figure is being used to make decisions that are hard to reverse.</p>
-<p class="body">The draft London Plan, published on 16 July 2026 and open for consultation until 15 October 2026, gives data centres a dedicated policy for the first time, GLE3. Data centres are removed from the Plan's definition of industrial land. More consequentially, the Green Belt policy gives them their own sustainable location test: under Box PV7A, data centre proposals qualify where the site uses grey belt land or land at the edge of a residential-led growth location offering low-carbon heat opportunities.</p>
-<p class="body">Press coverage has described this as making data centres the only exception to Green Belt controls. That overstates it, and the accurate version is narrower and still notable. Data centres are not exempted from Green Belt policy; they are given a test written for them, distinct from the tests applied to housing and to industry. The Plan is explicit that this &quot;differs from the approach to industrial uses, such as storage and distribution&quot;, where heavier traffic generation justifies a more targeted approach.</p>
-<p class="body">This may well be justified on its merits, and the Plan attaches substantive conditions on heat recovery, water and renewable supply. What is notable is that the need being met is evidenced substantially by demand figures whose financed component has not been re-measured.</p>
-<h2 class="h1">6. The first legal test has already landed</h2>
-<p class="body">A hyperscale data centre of 90 MW and up to 72,000 square metres was proposed on the former Woodlands Park landfill site at Iver, in the Buckinghamshire Green Belt. Buckinghamshire Council refused it in June 2024. The appeal was recovered, and permission was granted on 9 July 2025 by the Minister of State on behalf of the Secretary of State.</p>
-<p class="body">Foxglove and Global Action Plan brought a statutory review under section 288 of the Town and Country Planning Act 1990. On 19 January 2026 the Government Legal Department wrote accepting a &quot;serious logical error&quot; and that the decision should be quashed: the screening decision had relied on mitigation measures to conclude the scheme was not EIA development, without those measures being secured by condition or obligation. Permission to bring the claim was granted on all grounds on 22 January 2026. In April 2026 the developer accepted that the environmental commitments would be made binding through a contract with the council.</p>
-<p class="body">The government's response was to concede. Whatever the eventual planning outcome at Iver, the mechanism by which announced mitigation becomes enforceable mitigation has now been tested once, and it failed the first time it was examined.</p>
-<h2 class="h1">7. The pattern is not domestic</h2>
-<p class="body">Britain is not unusual in this. On 30 July 2026 the European Commission opened bidding for up to seven AI gigafactories, with a headline of around €10bn in public funding against roughly €30bn in total investment. The figure Brussels can commit under the current budget is reported as approximately €1bn, with the balance dependent on the next Multiannual Financial Framework, which member states are still negotiating. The structural limit is firmer than the headline either way: Council Regulation (EU) 2026/150 provides that the Union contribution &quot;shall cover up to 17 % of the capital expenditure (CAPEX) investments in the overall computing infrastructure of the AI gigafactory&quot;, with participating states required to at least match it. A headline figure that is capped by regulation at a minority share, and committable today at a tenth of its announced value, is the same distinction, drawn in euros by the announcing body rather than in gigawatts by a regulator. The gap between announced and financed is not a British artefact of how the connection queue is built.</p>
-<h2 class="h1">8. What would change this read</h2>
-<p class="body">The queue measures applications, the financed share is smaller and less precisely known than the headline implies, and decisions are being taken against the headline. Three developments would falsify that.</p>
-<ul><li><strong>If the FID share rises sharply once the commitment fee applies,</strong> the queue was carrying better information than this piece credits, and the deflation was wrong.</li><li><strong>If an updated FID count against the 73 GW denominator lands near 40% or above,</strong> the band above is too pessimistic and should be withdrawn.</li><li><strong>If the queue converts,</strong> that is, if connected and energised data centre capacity begins tracking the queue rather than the financed slice, the announced figure will have been the better forecast.</li></ul>
-<p class="body">The first of these can resolve only once the fee applies. Responses to Ofgem's consultation were due by 16 September 2026, and as at 17 October 2026 its decision was still awaited. Ofgem's June 2026 Connect update also set out its plans to consult in the autumn on self-build and ownership of high voltage assets.</p>
-<p class="body"><em>Verification: the 17% ceiling on the Union contribution is quoted from Council Regulation (EU) 2026/150 of 16 January 2026 (OJ L, 19.1.2026), amending Regulation (EU) 2021/1173. The €10bn headline, the €30bn total and the approximately €1bn committable under the current budget are from press coverage of the Commission's 30 July 2026 announcement and an unnamed Commission official's briefing, not from a Commission document, and should be treated as reported rather than primary. Queue and FID figures traced to Ofgem, Demand Connections Reform call for input, published 13 February 2026, paragraphs 2.5, 2.7 and 2.8. Data centre queue composition, capital expenditure arithmetic and the battery-to-data-centre reclassification traced to Ofgem, Proposed data centre connection reforms (Curate), 29 July 2026, paragraphs 2.6, 2.7, 2.8, 2.10 and Table 1. Commitment fee range traced to the same consultation and Ofgem's accompanying press release. Green Belt policy traced to the draft London Plan 2026, policy GLE3, paragraphs 4.36 and 4.37 and Box PV7A. The 27% and 22.5% ratios are derived, not reported, and combine a February 2026 FID count with a July 2026 denominator drawn from a different population; no published source states them. The Iver chronology is from the claimants' and their solicitors' public statements and contemporaneous coverage, not from a court judgment; no final order quashing the permission was located, and the status should be checked before relying on it.</em></p>
-<p class="body"><em>Disclosure [1]: the author holds no position in, and receives no compensation from, any entity named. No third party reviewed, funded or directed this work. This piece was produced with the assistance of an AI model made by Anthropic, a company operating in the sector whose projected electricity demand the piece examines.</em></p>
+<h1 class="title">Britain's Data Centre Grid Queue: Connection Offers and Claimed Investment Decisions</h1>
+<p class="meta"><em>Descriptive study · NMAI Research · ORCID 0009-0003-4213-7769 · Version 0.2 · 26 December 2026 · CC BY 4.0</em></p>
+<p class="body">AI disclosure: this work was produced through an AI-assisted workflow directed and reviewed by the author.</p>
+<h2 class="h1">Summary</h2>
+<p class="body">Data centre projects hold offers for 75.8 gigawatts (GW) of British grid connections. That is far more than claimed decisions to invest or independent counts show. As counted by the energy regulator in September and October 2026, the queue is 1.7 times last winter's peak demand on the national network. Projects claimed a final decision to invest for just 21.6 GW in a voluntary late-2025 survey. The survey left out local networks, and the individual answers are not public.</p>
+<p class="body">Independent counts are lower still. By September 2026, UK projects in planning whose size and date a study could establish totalled about 16 GW of grid connection, by this paper's conversion. In early 2026, about 3 GW was either under construction or counted as committed. An industry estimate cited by the trade body techUK puts viable capacity in the queue at 8 to 15 GW. On the system operator's September 2026 outlook, connected data centre capacity rises from 2.0 GW in 2025 to 8.7 GW in 2036.</p>
+<p class="body">On 18 December 2026, the government asked the operator and network companies to stop issuing second-round connection offers for projects of all kinds while it reforms the process. The government called parts of the pipeline after 2030 &quot;significantly oversubscribed&quot;. These figures do not show which projects will be built. A project without a decision may simply be at an early stage.</p>
+<h2 class="h1">1. A queue of 1.7 times peak demand</h2>
+<p class="body">Ofgem, the energy regulator, counts 75.8 GW of data centres across 373 projects in the grid-connection queue [<a href="#source-1">1</a>]. Last winter's highest demand on the national high-voltage network was 45.0 GW, early in the evening of 5 January 2026 [<a href="#source-2">2</a>]. Each place in the queue is a contracted offer to connect a site later, and a project in three stages counts as three. Artificial intelligence is behind much of this interest [<a href="#source-3">3</a>]. Building the entire queue would cost about £720 billion, nearly a quarter of UK economic output in 2025 [<a href="#source-3">3</a>, <a href="#source-4">4</a>]. That figure applies Ofgem's average of £9.5 million per megawatt (MW, a thousandth of a GW).</p>
+<p class="body">Queue totals measure the maximum each site may draw, far above actual use. The National Energy System Operator (NESO), which runs the electricity system, estimates that working data centres used on average 29% of their built capacity in 2025 [<a href="#source-5">5</a>].</p>
+<p class="body">Most of the queue lies beyond 2030. Only 8.2 GW is due by then, around 65 GW follows between 2031 and 2042, and the rest has no confirmed date [<a href="#source-1">1</a>]. About three quarters of the queue is intended for the national network. In 2025, data centres held 0.02 GW of connections on that network [<a href="#source-5">5</a>].</p>
+<p class="body">Outsiders cannot check the queue project by project because NESO publishes no register and treats project details as confidential [<a href="#source-6">6</a>]. Official counts for data centres on the national network also differ. NESO reported 57.9 GW for 11 September 2026 [<a href="#source-7">7</a>] and 62.7 GW for 30 September [<a href="#source-6">6</a>]. From NESO's data, Ofgem counted 58.3 GW across 171 projects [<a href="#source-1">1</a>].</p>
+<p class="body">Queue size matters because networks are planned with the queue as one input. Ofgem warns that if projects drop out, grid reinforcements planned around them may be &quot;mistimed, oversized or no longer needed&quot; [<a href="#source-1">1</a>].</p>
+<h2 class="h1">2. Half held by landowners and site developers</h2>
+<p class="body">On Ofgem's best estimate, landowners and &quot;powered land developers&quot; hold about half the queue, accounting for 191 of the 373 projects. Its charts mark the classification as uncertain for about a fifth of those 191 projects [<a href="#source-1">1</a>]. Powered land developers secure land, planning permission and a grid connection, then offer the package to others who build. Another third is held by energy and infrastructure companies. Companies that run data centres hold about a sixth, though some of the other sites are meant for them.</p>
+<p class="body">A place in the queue costs little to hold and has &quot;considerable financial value&quot;, says Ofgem. It is &quot;only an option, but not an obligation to develop that project&quot; [<a href="#source-3">3</a>]. Some developers hold several places in case land, permission or a connection falls through, which is not improper in itself. Ofgem points to &quot;a material volume of non-viable and speculative projects&quot;, without putting a figure on it.</p>
+<p class="body">Developers say waiting is part of the business. As Innova Renewables put it to Ofgem in September 2026, &quot;A project without planning consent or a firm connection date is not speculative, it is early&quot; [<a href="#source-8">8</a>]. Another developer, SDCL, described a deadlock of &quot;no customer without power, no power without a customer&quot; [<a href="#source-8">8</a>].</p>
+<h2 class="h1">3. Claimed decisions exceed independent counts</h2>
+<p class="body">Projects on the national network claim decisions to invest for 21.6 GW. UK projects in planning whose size and date a study could establish come to about 15.6 GW.</p>
+<table><thead>
+<tr>
+<th style="text-align:left">Category</th>
+<th style="text-align:right">GW of grid connection</th>
+<th style="text-align:right">Compared with the queue</th>
+<th style="text-align:left">By whom, and when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Offers held</td>
+<td style="text-align:right">75.8</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:left">Ofgem, September and October 2026 [<a href="#source-1">1</a>]</td>
+</tr>
+<tr>
+<td style="text-align:left">Decision to invest claimed, national network</td>
+<td style="text-align:right">21.6</td>
+<td style="text-align:right">28%</td>
+<td style="text-align:left">Projects' own answers, late 2025 [<a href="#source-10">10</a>]</td>
+</tr>
+<tr>
+<td style="text-align:left">In the planning system, size and date established, whole UK</td>
+<td style="text-align:right">about 15.6</td>
+<td style="text-align:right">about 21%</td>
+<td style="text-align:left">Science Works, up to September 2026 [<a href="#source-11">11</a>]</td>
+</tr>
+<tr>
+<td style="text-align:left">Commitment or construction reported, national network</td>
+<td style="text-align:right">at most 10.3</td>
+<td style="text-align:right">at most 14%</td>
+<td style="text-align:left">Projects' answers to a compulsory request, March 2026 [<a href="#source-1">1</a>]</td>
+</tr>
+<tr>
+<td style="text-align:left">Under construction or committed, whole UK</td>
+<td style="text-align:right">about 3.1</td>
+<td style="text-align:right">about 4%</td>
+<td style="text-align:left">Savills, early 2026 [<a href="#source-12">12</a>]</td>
+</tr>
+</tbody>
+</table>
+<p class="meta"><em>These categories overlap. &quot;About&quot; indicates figures this paper has converted from computing power to grid connection.</em></p>
+<p class="body">In NESO's November and December 2025 survey, more data centres reported having no final investment decision than reported having one [<a href="#source-10">10</a>]. A final investment decision, termed financed in this paper, is when a developer commits the money to build. Among the data centres that answered, 71 projects with 21.6 GW said they had evidence of such a decision. Another 77 projects with 29.6 GW said no [<a href="#source-10">10</a>]. NESO's published summary does not specify the criteria for evidence, or whether a decision covers a whole site or only a first phase. Ofgem read those responses as pointing to &quot;a significant volume of mature data centre projects&quot; [<a href="#source-13">13</a>]. NESO says the answers &quot;represent developer intent, not confirmed deliverability&quot; [<a href="#source-10">10</a>], and does not release single-project replies [<a href="#source-14">14</a>].</p>
+<p class="body">Developers describe a final investment decision as a late step. Among replies to Ofgem's consultation published in December 2026, 21 mention the decision, and none places it before planning permission [<a href="#source-8">8</a>]. Innova puts the customer contract close to it, &quot;once planning consent is secured and the connection date is firm and near&quot;. In NESO's survey, though, 48% of the data centre projects claimed a decision and only 32% had a customer [<a href="#source-10">10</a>].</p>
+<p class="body">The planning system shows less capacity than the survey claims. Science Works, a non-profit research studio, tracked UK data centre projects individually up to September 2026 [<a href="#source-11">11</a>]. Projects in planning whose size and date it could establish total 11.7 GW of computing power. Using the study's own ratio, that comes to about 15.6 GW of grid connection. Computer Weekly, which made this comparison before, counted 14.6 GW in September 2026 from project texts and floor areas, up from about 10 GW in March. It does not say whether these figures are computing power or grid connection [<a href="#source-15">15</a>]. Unless both missed a great deal, this paper infers, some projects claimed a decision before they applied for planning permission, or for a whole site when only a first phase was in planning.</p>
+<p class="body">A compulsory request also produced a lower figure. In March 2026, NESO required projects on the national network to report their stage of progress [<a href="#source-16">16</a>]. By this paper's reading of Ofgem's chart, 34 of the 171 data centres reported commitment. Another 7 had begun to build [<a href="#source-1">1</a>]. Together, the committed projects and those under construction hold at most 10.3 GW. An investment decision is one way to show commitment [<a href="#source-9">9</a>]. Another 56 projects, totalling 20.0 GW, have an unknown stage, so further decisions may sit among them.</p>
+<p class="body">The financed share of the whole queue stays open because local networks were not asked and not every project answered.</p>
+<h2 class="h1">4. Operator and industry expect far less</h2>
+<p class="body">NESO's September 2026 outlook expects 8.7 GW of data centres to be connected in 2036 [<a href="#source-5">5</a>]. The 5.9 GW rise from 2026 equals 8% of the queue, part of which falls due only after 2036. NESO assumes that at most half of accepted projects succeed. It reduced that assumed rate in 2026, citing &quot;higher levels of speculative projects in the connection queue data&quot;. Even so, NESO says use by data centres could &quot;grow faster than is currently assumed&quot;.</p>
+<p class="body">The industry estimates only 8 to 15 GW of the queue is viable, its trade body techUK wrote in November 2026 [<a href="#source-17">17</a>].</p>
+<h2 class="h1">5. Second-round offers stopped and a fee proposed</h2>
+<p class="body">On 18 December 2026, the government asked NESO and the network companies to stop issuing second-round offers pending further reform [<a href="#source-18">18</a>]. The second round covers connections beyond 2030 [<a href="#source-20">20</a>], while first-round offers stand regardless of their date [<a href="#source-18">18</a>].</p>
+<p class="body">Much of the data centre capacity on the national network appears to be affected. In December 2025 NESO placed 11.8 GW of new demand of all kinds in the first round and 86.7 GW in the second [<a href="#source-19">19</a>]. By Ofgem's count, 52.6 GW of the 58.3 GW for data centres is due after 2030 [<a href="#source-1">1</a>]. According to a 21 December customer notice, the future of their places in the queue &quot;is currently unknown&quot; [<a href="#source-20">20</a>]. The government has promised a timetable &quot;as early as possible in 2027&quot;. The trade body techUK described the stop for viable projects as &quot;the wrong call&quot; [<a href="#source-21">21</a>]. Regional limits on data centre connections after 2030, announced in October, are still to be worked out [<a href="#source-22">22</a>].</p>
+<p class="body">Holding a place in the queue may become cheaper before it becomes more expensive. In July 2026 Ofgem proposed a fee for data centres of 40 MW or more [<a href="#source-3">3</a>]. The fee would be £237,500 to £712,500 per MW. Projects would put up security for the fee when they accept an offer. They would lose it if they drop out or miss the requirements, and part of it if they cut their capacity. Drax reported 1.2 GW in September 2026 with an indicative date of 2039 [<a href="#source-8">8</a>]. Under the proposed rates, that capacity would carry a fee of £285 million to £855 million. A decision is due in the first quarter of 2027 [<a href="#source-22">22</a>]. In the meantime, a rule that took effect on 21 December is expected to reduce the security required for connection works on the national network from January 2027 [<a href="#source-23">23</a>]. Ofgem's July sample covers 19 data centres [<a href="#source-3">3</a>]. In that sample, average security at the start falls from 11.2% to about 0.2% of project cost.</p>
+<h2 class="h1">Limits</h2>
+<p class="body">Verified investment decisions could change this paper's conclusions. In September 2026, NESO said it was finalising an analysis of the compulsory responses [<a href="#source-14">14</a>]. No such analysis could be found on 24 December. Ofgem's proposed fee is another test. If holders put up the security for most of the queue, most of it is serious. Actual connections keeping pace with the queue would also refute this reading. By 2030, 8.2 GW is due, while NESO's outlook of September 2026 implies only 3 to 4 GW of new connections.</p>
+<ul>
+<li><strong>Conversion.</strong> Science Works and Savills measure computing power, which is smaller than a site's grid connection. To convert those counts, this paper divides by 0.75, the middle value of 14 large UK sites in the Science Works study. The full range of those sites shifts the 15.6 GW figure. Across that range, it runs from 14.1 to 17.7 GW, still less than the claims. The Science Works study excludes projects whose size or date it could not establish. If projects that have only been announced are included, its total rises to about 24.6 GW.</li>
+<li><strong>Survey.</strong> NESO could not link 14 of the 243 answers to its own records. Those replies cover about 16 GW of projects of all kinds. One sentence of NESO's summary says a &quot;significant majority&quot; of projects had reached financial commitment. NESO's tables, followed here, show the opposite [<a href="#source-10">10</a>].</li>
+<li><strong>Interest.</strong> The developers quoted in this paper were writing to oppose a high fee. Savills is a property adviser that does commercial work in data centres.</li>
+<li><strong>Not read.</strong> This paper did not review NESO's written and oral evidence to MPs.</li>
+</ul>
+<h2 class="h1">Reproduction</h2>
+<p class="body"><a href="uk-datacentre-queue-data/figures.py"><code>figures.py</code></a> calculates every computed figure in this paper and checks it against the printed value. Its inputs sit in <a href="uk-datacentre-queue-data/figures.csv"><code>figures.csv</code></a>, each with source, page, date and the source's own words. <a href="uk-datacentre-queue-data/read_stage_chart.py"><code>read_stage_chart.py</code></a> counts the projects in Ofgem's chart. Only Python 3 is needed to run <code>python3 figures.py</code>. All of these files are kept <a href="https://github.com/NMAIResearch/NMAIResearch.github.io/tree/main/uk-datacentre-queue-data">in one folder</a>.</p>
+<h2 class="h1">Verification</h2>
+<ul>
+<li><strong>Inputs.</strong> Every input was checked word for word against a copy of its source saved on 24 December 2026.</li>
+<li><strong>Chart.</strong> The count taken from Ofgem's chart matches every total Ofgem reports for it: 171 projects in all, 58 due in 2037, and 7 in construction.</li>
+<li><strong>Peak.</strong> None of NESO's half-hourly readings running up to 24 December 2026 exceeds the 5 January peak. On NESO's wider measure, that peak reached 47.4 GW, making the queue 1.6 times as large.</li>
+<li><strong>Replies.</strong> All 100 published response files were searched for mentions of the final investment decision, and every passage found was read. Four of those files contain no readable text.</li>
+<li><strong>Later news.</strong> A check on 24 December 2026 found no official update after NESO's 21 December notice.</li>
+</ul>
+<h2 class="h1">Sources</h2>
+<ol>
+<li id="source-1">Ofgem, <a href="https://www.ofgem.gov.uk/sites/default/files/2026-12/Queue-analysis-publication.pdf">Demand Connections: Data Centre Queue Analysis</a>, 7 December 2026: pages 3 to 5, 7 to 9, 11 to 14 and 18.</li>
+<li id="source-2">NESO, <a href="https://www.neso.energy/document/379521/download">Triads 2025/26</a>: the table on page 1. Wider measure: <a href="https://www.neso.energy/data-portal/historic-demand-data">historic demand data</a>.</li>
+<li id="source-3">Ofgem, <a href="https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf">Curate consultation</a>, 29 July 2026: paragraphs 1.3, 2.7, 2.16, 2.17, 4.1, 4.26, 4.33, 5.1 and 5.34. <a href="https://www.ofgem.gov.uk/consultation/proposed-data-centre-connection-reforms">Status</a> on 24 December 2026: awaiting decision.</li>
+<li id="source-4">ONS, <a href="https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ybha/qna">UK GDP at market prices (YBHA)</a>, release of 22 December 2026.</li>
+<li id="source-5">NESO, Ten Year Outlook 2026, September 2026: <a href="https://www.neso.energy/document/386511/download">assumptions</a>, sheet &quot;Demand Modelling&quot;, rows 32 and 34; <a href="https://www.neso.energy/document/386516/download">data</a>, sheet &quot;ED1&quot;, rows 39 and 40; <a href="https://www.neso.energy/document/386521/download">explanation</a>, page 2.</li>
+<li id="source-6">NESO, <a href="https://www.neso.energy/document/388721/download">reply to information request FOI/26/199</a>, 8 October 2026: pages 3, 5 and 6.</li>
+<li id="source-7">NESO, <a href="https://www.neso.energy/document/388941/download">reply to information request FOI/26/210</a>, 9 October 2026: pages 2 and 3.</li>
+<li id="source-8"><a href="https://www.ofgem.gov.uk/sites/default/files/2026-12/Non-confidential-responses.zip">Replies to the Curate consultation</a> (ZIP), published on 7 December 2026: Innova Renewables (file 114, pages 3 and 25); Sustainable Development Capital, SDCL (file 123, page 10); Drax (file 092, page 2).</li>
+<li id="source-9">NESO, <a href="https://www.neso.energy/document/375081/download">Queue Management Guidance</a>, December 2025: Milestone 7.</li>
+<li id="source-10">NESO, <a href="https://www.neso.energy/document/378226/download">Demand Call for Input, High Level Summary</a>, March 2026: slides 2, 3, 5, 7 and 8.</li>
+<li id="source-11">Science Works, <a href="https://scienceworks.org/writing/uk-data-centre-pipeline/">The UK Data Centre Pipeline</a>, 29 October 2026, and its <a href="https://scienceworks.org/assets/pdfs/uk-data-centre-pipeline-methodology.pdf">methodology note</a>, pages 3 and 5.</li>
+<li id="source-12">Savills, <a href="https://pdf.euro.savills.co.uk/uk/spotlight-on/spotlight-uk-data-centres-2026.pdf">UK Data Centre Building Capacity, H1 2026</a>, page 6, with data from DC Byte.</li>
+<li id="source-13">Ofgem, <a href="https://www.ofgem.gov.uk/sites/default/files/2026-02/2026-02-12-Demand-Connections-Call-for-Input.pdf">Demand Connections Reform, call for input</a>, 13 February 2026: paragraphs 2.5, 2.7 and 2.8.</li>
+<li id="source-14">NESO, <a href="https://www.neso.energy/document/387426/download">reply to information request FOI/26/165</a>, 10 September 2026: page 3.</li>
+<li id="source-15">Computer Weekly, <a href="https://www.computerweekly.com/news/366650192/UK-committed-datacentre-pipeline-grows-to-more-than-14GW">count of projects in planning</a>, 8 September 2026, with data from Barbour ABI, and <a href="https://www.computerweekly.com/news/366654761/Data-dive-The-UK-datacentre-numbers-that-dont-add-up">comparison with the queue</a>, 16 November 2026.</li>
+<li id="source-16">NESO, <a href="https://www.neso.energy/industry-information/connections/demand-information-request-notice-irn">Demand Information Request Notice</a>, 11 March 2026.</li>
+<li id="source-17">techUK, <a href="https://www.techuk.org/insights/policy-views/cloud-week-energy-day">Cloud Week Energy Day</a>, 13 November 2026.</li>
+<li id="source-18">Government, <a href="https://www.gov.uk/government/publications/open-letter-on-connections-reform-gate-2-phase-2-reset/open-letter-on-connections-reform-gate-2-phase-2-reset">open letter on the second round of offers (&quot;Gate 2 Phase 2&quot;)</a>, 18 December 2026.</li>
+<li id="source-19">NESO, <a href="https://www.neso.energy/neso-implements-electricity-grid-connection-reforms-unlock-investment-great-britain">results of the connections reform</a>, 8 December 2025: table in the notes.</li>
+<li id="source-20">NESO and the network companies, <a href="https://www.neso.energy/document/391731/download">information for customers</a>, updated 21 December 2026: questions 4 and 14. NESO, <a href="https://www.neso.energy/industry-information/connections-reform/connections-reform-timeline">timeline</a>, 18 December 2026.</li>
+<li id="source-21">techUK, <a href="https://www.techuk.org/insights/policy-views/government-announces-pauses-to-post-2030-grid-connections">statement on the stop</a>, 18 December 2026.</li>
+<li id="source-22">Government, <a href="https://assets.publishing.service.gov.uk/media/6ae1fbb8088f42d99bbe781b/accelerating-network-connections-government-response-web.pdf">response on network connections for strategic demand</a>, 28 October 2026: pages 5, 44 and 45.</li>
+<li id="source-23">Ofgem, <a href="https://www.ofgem.gov.uk/sites/default/files/2026-12/CMP417-CUSC-decision-letter.pdf">decision on CMP417</a>, 7 December 2026: pages 1, 2, 5 and 13.</li>
+</ol>
+<p class="body">Related paper: <a href="https://doi.org/10.5281/zenodo.20559430">Data Centre Power Demand at Two US Grid Operators: Asked For and Expected</a>.</p>
+<h3 class="h2">Related papers</h3>
+<p class="body">Also by NMAI Research: <a href="https://doi.org/10.5281/zenodo.20559430">Data Centre Power Demand at Two US Grid Operators: Asked For and Expected</a>, <a href="https://doi.org/10.5281/zenodo.20512703">Electricity for Web Bots: Two Estimates</a>, <a href="https://doi.org/10.5281/zenodo.20941003">AI Buildout Costs for US Households: A Low and a High Estimate</a> and <a href="https://doi.org/10.5281/zenodo.20680575">Notes on the AI Industry: Spending, Shortages and Seven Claims</a>.</p>
+<h3 class="h2">Citation</h3>
+<blockquote class="callout"><p>NMAI Research (26 December 2026). <em>Britain's Data Centre Grid Queue: Connection Offers and Claimed Investment Decisions (v0.2).</em><br>
+<a href="https://nmairesearch.com/uk-datacentre-queue.html">https://nmairesearch.com/uk-datacentre-queue.html</a></p>
+</blockquote>
+<h3 class="h2">Licence</h3>
+<p class="body"><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a></p>
+<h2 class="h1">Changes in version 0.2</h2>
+<ol>
+<li><strong>Data.</strong> Every figure was gathered afresh on 24 December 2026. The queue figure is now Ofgem's December count of 75.8 GW instead of July's 73 GW. The independent counts and developers' replies are new.</li>
+<li><strong>Main result.</strong> Version 0.1 put the financed share of the queue between a quarter and two fifths. That range combined two different groups of projects, as version 0.1 itself noted, and is not supported by its sources. Version 0.1 also said no published source narrowed the share further, although NESO had published exact figures in March 2026.</li>
+<li><strong>Ofgem.</strong> Version 0.1 quoted Ofgem on &quot;possible speculative, non-viable projects&quot;, without noting that Ofgem expects a significant number of them. It misread an Ofgem sentence as an admission of limits. It also said developers would pay the fee on accepting an offer; they would only put up security for it.</li>
+<li><strong>Removed sections.</strong> Gone are the sections on the London Plan, a planning case at Iver and the EU's AI gigafactories; each held an error. Version 0.1 described the next London Plan as a draft, yet wrote as though it were already allocating land. The Iver case was not the first legal test of promised environmental safeguards. <a href="https://caselaw.nationalarchives.gov.uk/uksc/2015/52">Courts have addressed that question</a> since at least 2002. The EU's reported €1bn was called a tenth of the announced €10bn, a ceiling that <a href="https://digital-strategy.ec.europa.eu/en/news/eu-launches-ai-gigafactories-call-boost-europes-computing-capacity-and-unlock-more-eu30-billion">includes national money</a>.</li>
+<li><strong>Peak demand.</strong> Version 0.1 used Ofgem's figure of 45 GW for a single day, 11 February 2026, as the national peak. NESO's table puts last winter's peak on 5 January.</li>
+<li><strong>Definitions and tests.</strong> A queue place is a contracted offer, whereas version 0.1 described it as a request or an application. Two of the three tests in version 0.1 were replaced.</li>
+<li><strong>Drafting.</strong> Version 0.1 was drafted and checked using an earlier Anthropic model.</li>
+<li><strong>Title.</strong> Version 0.1 was titled &quot;Announced against financed: Britain's data centre grid queue&quot;.</li>
+</ol>
+<h2 class="h1">AI assistance and interests</h2>
+<p class="body">The author directed the work and approved this version for release.</p>
+<table><thead>
+<tr>
+<th>Model, maker</th>
+<th>Harness</th>
+<th>Work done</th>
+<th>Its maker's interest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Opus 5.6, Anthropic</td>
+<td>Claude Code 2.1.354 and 2.1.358</td>
+<td>Collection of the data, calculations, draft, wording check</td>
+<td>Works in the sector whose demand for electricity is examined here; leases data centre capacity in the United States, says source 11</td>
+</tr>
+<tr>
+<td>Gemini 4 Neon, Google</td>
+<td>Antigravity 1.6.4</td>
+<td>Check of the facts against the sources, final wording</td>
+<td>Works in the sector whose demand for electricity is examined here; its parent, Alphabet, builds large data centres for its own use, says source 11</td>
+</tr>
+<tr>
+<td>GPT-6.3 Astra, OpenAI</td>
+<td>Codex 0.180.0</td>
+<td>Check of the finished text against its evidence</td>
+<td>Works in the sector whose demand for electricity is examined here; its own British project, Stargate UK, was paused in April 2026, says source 11</td>
+</tr>
+</tbody>
+</table>
+<p class="body">These models are not neutral, and AI errors may survive review.</p>
+<p class="body">The author holds no direct position in any company named, and receives no compensation from any of them. A workplace defined-contribution pension may hold some names indirectly through pooled funds not directed by the author. No third party funded or directed this work.</p>
+
 <div class="footer" style="display:flex;align-items:center;justify-content:space-between;gap:12pt"><div>NMAI Research &nbsp;&middot;&nbsp; <a href="https://orcid.org/0009-0003-4213-7769">orcid.org/0009-0003-4213-7769</a><br><span style="font-size:8pt">Scan for the full portfolio &rarr; nmairesearch.com</span></div><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOTYiIGhlaWdodD0iMjk2IiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoOCkiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoMzd2MzdoLTM3eiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzFhMzY1ZCIgZD0iTTQgNC41aDdtMyAwaDFtMSAwaDFtMSAwaDJtMiAwaDFtMyAwaDdtLTI5IDFoMW01IDBoMW0xIDBoMW0zIDBoMW0yIDBoMW0yIDBoMm0yIDBoMW01IDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTQgMGgxMG0xIDBoMW0xIDBoM20xIDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTYgMGgxbTEgMGgxbTIgMGgybTIgMGgxbTEgMGgzbTEgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMiAwaDFtMSAwaDFtMiAwaDJtMSAwaDJtMyAwaDFtMSAwaDNtMSAwaDFtLTI5IDFoMW01IDBoMW0xIDBoMW0xIDBoMm00IDBoMW0yIDBoMW0yIDBoMW01IDBoMW0tMjkgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yMSAxaDNtMSAwaDFtMSAwaDFtMiAwaDJtMSAwaDFtLTE3IDFoNG0zIDBoM20xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0zIDBoMW0tMjggMWgxbTIgMGgxbTEgMGgxbTUgMGgxbTYgMGgxbTMgMGgzbTEgMGgzbS0yNyAxaDJtMSAwaDJtMyAwaDNtMSAwaDFtMiAwaDJtMSAwaDJtMSAwaDNtMiAwaDFtLTI4IDFoMW0zIDBoMW0xIDBoM20xIDBoMW0xIDBoMm0xIDBoNG0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0tMjUgMWgzbTMgMGgxbTIgMGgybTEgMGgxbTEgMGgzbTIgMGgxbTQgMGgxbS0yOSAxaDFtMiAwaDNtMyAwaDFtMiAwaDFtMSAwaDNtMSAwaDFtMyAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtLTI5IDFoMW0xIDBoOW0xIDBoMm0xIDBoMW01IDBoMm0xIDBoMW0zIDBoMW0tMjggMWgxbTIgMGgybTMgMGgzbTIgMGgxbTMgMGgzbTIgMGgxbTEgMGgxbTEgMGgxbS0yOCAxaDFtMSAwaDVtMSAwaDFtMiAwaDJtMiAwaDRtMSAwaDJtMSAwaDFtLTI0IDFoMW0xIDBoNG0xIDBoMW0yIDBoMW0xIDBoMm0xIDBoMm0xIDBoMW0zIDBoNW0xIDBoMW0tMjcgMWgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgybTQgMGgzbTYgMGgybTEgMGgxbS0yNyAxaDFtMSAwaDJtMiAwaDFtMiAwaDFtMyAwaDFtMiAwaDNtMiAwaDFtMSAwaDFtMSAwaDJtLTI5IDFoMm0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0yIDBoM20yIDBoMW0xIDBoNm0yIDBoMW0tMjEgMWgxbTEgMGgybTEgMGgxbTEgMGgxbTEgMGg0bTMgMGgxbTEgMGgzbS0yOSAxaDdtMSAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDRtMSAwaDFtMSAwaDFtMyAwaDFtLTI5IDFoMW01IDBoMW0xIDBoM200IDBoM20xIDBoMm0zIDBoMm0yIDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTEgMGg0bTEgMGgxbTEgMGgzbTEgMGg2bTMgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMyAwaDJtMiAwaDNtMSAwaDFtNCAwaDFtMiAwaDJtLTI4IDFoMW0xIDBoM20xIDBoMW0zIDBoMW0yIDBoMm0zIDBoNG0zIDBoMW0xIDBoMm0tMjkgMWgxbTUgMGgxbTQgMGgybTIgMGgxbTEgMGgybTEgMGgybTEgMGgxbTEgMGgxbTEgMGgybS0yOSAxaDdtNSAwaDFtMiAwaDFtMSAwaDRtMyAwaDJtMSAwaDEiLz48L2c+PC9zdmc+Cg==" alt="QR to nmairesearch.com" width="62" height="62" style="flex:none"></div>
 </main></body></html>
