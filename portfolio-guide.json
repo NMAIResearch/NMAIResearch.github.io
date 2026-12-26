@@ -116,7 +116,7 @@
         },
         {
           "project": "CEO Pay scorecard",
-          "text": "The versioned bundle regenerates its issuer scorecard from the included pulled data and checks the security set, using the Python standard library.",
+          "text": "The versioned bundle holds the pay and return figures as the companies filed them, makes its tables from them again and compares every calculated figure of the paper with the data, using the Python standard library.",
           "url": "https://doi.org/10.5281/zenodo.20680108",
           "label": "Open the versioned release",
           "limit": "A matching rebuild confirms the assembly step, not the underlying filings."
