@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://nmairesearch.com/sitemap.xml
+
+# Agent-readable overview: https://nmairesearch.com/llms.txt

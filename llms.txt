@@ -1,0 +1,32 @@
+# NMAI Research
+
+> AI-assisted research, model experiments and creative production. Open-access research, tools and source code, with project-specific version records.
+
+NMAI Research is one person working with AI agents from several labs. The author reports no stake in the research outcome, sets research questions and substantive decisions, and approves papers for release.
+
+A piece enters a vault only if the author would return to it: a paper worth rereading, a game worth replaying or a song worth hearing again. Published work not marked as parked meets that bar; parked is a changeable status, and parked items may stay public or go offline.
+
+Research, first of five vaults, aims to examine public data on subjects that matter, find what does not add up or gets stuck, and report plainly beside primary records and limits. Software holds open-source tools, kits and explorers useful to other people too. Games, Music and Video hold browser games (no ads or tracking in the vault or games), curated tracks and clips made with AI for quality and a good time.
+
+Where a subject is an AI lab or a second check is needed, a model from another lab checks the work. The current paper template requires an "AI assistance and interests" table of models (model, maker, harness, work done, maker's interest).
+
+Papers and data use CC BY 4.0 (credit: NMAI Research) unless noted; check the terms for code, music and third-party material. Cite papers as: NMAI Research (year). Title. Zenodo. DOI. Most Zenodo papers include plain text beside the PDF.
+
+NMAI Research runs no analytics or ads of its own on this site. The site has no accounts, and the site's own code sets no cookies (see Privacy for GitHub Pages logging, local storage and YouTube embeds). Corrections are logged against the Zenodo DOI, old versions stay public and Corrections shows selected fixes. Independent research, not financial or investment advice.
+
+## Links
+
+- [Home](https://nmairesearch.com/)
+- [Research](https://nmairesearch.com/research.html): papers, explorers
+- [Software](https://nmairesearch.com/software-vault/): open-source tools
+- [Games](https://nmairesearch.com/game-vault/): browser games
+- [Music](https://nmairesearch.com/music-vault/): curated tracks
+- [Video](https://nmairesearch.com/video-vault/): clips, visualisers
+- [Zenodo](https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0003-4213-7769%22): papers, datasets, DOIs
+- [GitHub](https://github.com/NMAIResearch): code, data
+- [Agent tour](https://github.com/NMAIResearch#let-your-agent-show-you-around): GitHub prompt
+- [Hugging Face](https://huggingface.co/NMAIResearch): datasets
+- [ORCID](https://orcid.org/0009-0003-4213-7769): author ID
+- [Corrections](https://nmairesearch.com/corrections/): mended mistakes
+- [Privacy](https://nmairesearch.com/privacy/): hosting, storage, embeds
+- [Feedback](https://nmairesearch.com/feedback/): comments, corrections
