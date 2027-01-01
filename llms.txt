@@ -14,9 +14,17 @@ Papers and data use CC BY 4.0 (credit: NMAI Research) unless noted; check the te
 
 NMAI Research runs no analytics or ads of its own on this site. The site has no accounts, and the site's own code sets no cookies (see Privacy for GitHub Pages logging, local storage and YouTube embeds). Corrections are logged against the Zenodo DOI, old versions stay public and Corrections shows selected fixes. Independent research, not financial or investment advice.
 
+## Start here
+
+- [AI News Board](https://nmairesearch.github.io/ai-news-board/): some of the day's AI news, with the kind of source each story comes from; does not say what is true
+- [Article 50 Transparency Explorer](https://nmairesearch.github.io/article50-explorer/): public evidence from August 2026 on how twelve consumer AI products tell people about AI; not a compliance assessment
+- [Notes on 58 Company Claims about How Much Work AI Does](https://doi.org/10.5281/zenodo.21325372): paper; can an outsider check what companies say about it?
+- [Crossreview](https://nmairesearch.github.io/crossreview/): give a review, get a review, for work made with AI; no code needed
+- [Game Vault](https://nmairesearch.com/game-vault/): games made with AI, no ads
+
 ## Links
 
-- [Home](https://nmairesearch.com/)
+- [Home](https://nmairesearch.com/), [in Hungarian](https://nmairesearch.com/hu/)
 - [Research](https://nmairesearch.com/research.html): papers, explorers
 - [Software](https://nmairesearch.com/software-vault/): open-source tools
 - [Games](https://nmairesearch.com/game-vault/): browser games
@@ -24,7 +32,6 @@ NMAI Research runs no analytics or ads of its own on this site. The site has no 
 - [Video](https://nmairesearch.com/video-vault/): clips, visualisers
 - [Zenodo](https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0003-4213-7769%22): papers, datasets, DOIs
 - [GitHub](https://github.com/NMAIResearch): code, data
-- [Agent tour](https://github.com/NMAIResearch#let-your-agent-show-you-around): GitHub prompt
 - [Hugging Face](https://huggingface.co/NMAIResearch): datasets
 - [ORCID](https://orcid.org/0009-0003-4213-7769): author ID
 - [Corrections](https://nmairesearch.com/corrections/): mended mistakes
