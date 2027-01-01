@@ -3,17 +3,16 @@
 // The words for both answers stand in the page, in its own language.
 document.addEventListener('DOMContentLoaded', () => {
   const [button, box, status, done, failed] = ['agentCopy', 'agentText', 'agentCopied', 'agentDone', 'agentFailed'].map(id => document.getElementById(id));
-  if (!button || !box || !status || !done || !failed || !navigator.clipboard?.writeText) return;
-  button.hidden = false;
-  let wait;
+  if (!button || !box || !status || !done || !failed || typeof navigator.clipboard?.writeText !== 'function') return;
+  button.parentElement.hidden = false;
+  let last = 0;
   button.addEventListener('click', async () => {
-    const text = [...box.querySelectorAll('p')].map(p => p.textContent.trim()).join('\n\n');
+    const press = ++last, text = [...box.querySelectorAll('p')].map(p => p.textContent.trim()).join('\n\n');
     // Emptied first: the same words put there again would not be read out a second time.
-    clearTimeout(wait);
     status.textContent = '';
     let answer = done;
     try { await navigator.clipboard.writeText(text); } catch { answer = failed; }
-    clearTimeout(wait);
-    wait = setTimeout(() => { status.textContent = answer.textContent; }, 100);
+    // Only the last press is answered: an earlier one may come back later.
+    setTimeout(() => { if (press === last) status.textContent = answer.textContent; }, 100);
   });
 });
