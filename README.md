@@ -1,14 +1,12 @@
 # NMAIResearch.github.io
 
-The landing page for NMAI Research: AI-assisted research, model experiments and creative production. Open-access research, tools and source code, with project-specific version records.
+## Summary
 
-**Live:** https://nmairesearch.com/
+This repository holds the static files behind [nmairesearch.com](https://nmairesearch.com/), the landing site for NMAI Research: AI-assisted research, model experiments, small software tools and creative work, with project-specific version records and ORCID [0009-0003-4213-7769](https://orcid.org/0009-0003-4213-7769). It serves as one front door to the Research, Software, Game, Music and Video Vaults, linking interactive browser explorers over frozen or versioned datasets and open-access studies on Zenodo, with file-level licence notices.
 
-One front door to the Research, Software, Game, Music and Video Vaults, linking the interactive tools and the open-access studies on Zenodo, with file-level licence notices and ORCID [0009-0003-4213-7769](https://orcid.org/0009-0003-4213-7769).
+Visitors need only a browser at [nmairesearch.com](https://nmairesearch.com/). Maintainers rebuilding generated pages need Python 3; everything else is static HTML with no build step.
 
-- **Interactive tools:** self-contained front-ends over frozen or versioned research datasets.
-- **Studies:** reproducible working papers and analytical notes built from public data.
-- **Games, music and video:** made with AI, in the Game, Music and Video Vaults.
+---
 
 ## Not a coder? Me neither
 
@@ -30,9 +28,33 @@ Never read, show or ask for passwords or keys. If you cannot open pages, tell me
 to open, one at a time. At the end, tell me in one sentence which pages you really opened.
 ```
 
-## How the site is made
+## How it works
 
-Static pages with no build step, with two exceptions: `reproduce_portfolio.py` generates `portfolio-map.html`, and `ai-in-numbers/build.py` generates `ai-in-numbers/` and its Hungarian page. Change those two pages through their texts and data, not by hand. The site speaks in the third person; `check_third_person.py` finds the places where it does not, in both languages. `index.html` is the homepage and `hu/` holds the Hungarian pages; add a new tool or paper to `research.html`.
+The site consists of static pages with no build step, except three generated parts: `reproduce_portfolio.py` generates `portfolio-map.html`, `ai-in-numbers/build.py` generates `ai-in-numbers/` and its Hungarian page, and `reproduce_diagram.py` (with `diagram_shell.py`) rebuilds `sovereign-watch-workflow-v4.html` from `sovereign-watch-workflow-v4.json` (see `DIAGRAM_README.md`). Edit generated pages through their source texts and data, not by hand.
+
+Pages speak in the third person; `check_third_person.py` checks both English and Hungarian pages. `index.html` is the homepage, `hu/` holds the Hungarian pages, and new tools or papers are listed in `research.html`.
+
+## Limits
+
+- Independent research, not financial or investment advice; licences stand in each repository or deposit, code or third-party inputs may carry different terms, and project-specific records state model contributions and conflicts (`index.html`).
+- The portfolio map illustrates the author-stated research approach through linked project examples rather than reporting a new research result or showing that every project used the same software; `reproduce_portfolio.py` compares presentation bytes and does not test source truth, method effectiveness, historical compliance or underlying research (`PORTFOLIO_MAP_README.md`).
+- `reproduce_diagram.py` rebuilds the Sovereign Watch diagram from editable JSON; it does not run Sovereign Watch, audit alerts, reproduce the original research or certify the depicted implementation (`DIAGRAM_README.md`).
+- The corrections page lists only what has been found and mended; absence from it does not mean a claim is error-free (`corrections/index.html`).
+
+## AI assistance and interests
+
+The author directed the work and approved this version for release.
+
+| Model, maker | Harness | Work done | Its maker's interest |
+|---|---|---|---|
+| Claude Opus 5.6, Anthropic | Claude Code, version not recorded | Page drafts, Hungarian translation, site updates | Anthropic is a subject of research papers and tools linked from this site. |
+| Claude Opus 5.5, Anthropic | Claude Code, version not recorded | Homepage layout, summaries, page drafts, site updates | As above |
+| Models in earlier 2026 commits, Anthropic and OpenAI | Codex, version not recorded; in part not recorded | Portfolio map draft, summaries, earlier page drafts, site updates | Anthropic and OpenAI are subjects of research papers and tools linked from this site. |
+| Gemini 4 Neon, Gemini 4 Argon and earlier models, Google | Antigravity, version not recorded; in part not recorded | Vault page draft, data update, Hungarian review, earlier site updates | Google is a subject of research papers and tools linked from this site. |
+| Gemini 4 Neon, Google | Antigravity 1.6.5 | Draft of this page | As above |
+| Claude Fable 5.2, Anthropic | Claude Code 2.1.358 | Planning, check of the draft | Anthropic is a subject of research papers and tools linked from this site. |
+
+These models are not neutral, and AI errors may survive review.
 
 ## Licence
 
