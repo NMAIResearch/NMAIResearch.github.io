@@ -41,18 +41,18 @@ Pages speak in the third person; `check_third_person.py` checks both English and
 - `reproduce_diagram.py` rebuilds the Sovereign Watch diagram from editable JSON; it does not run Sovereign Watch, audit alerts, reproduce the original research or certify the depicted implementation (`DIAGRAM_README.md`).
 - The corrections page lists only what has been found and mended; absence from it does not mean a claim is error-free (`corrections/index.html`).
 
-## AI assistance and interests
+## AI assistance
 
 The author directed the work and approved this version for release.
 
-| Model, maker | Harness | Work done | Its maker's interest |
-|---|---|---|---|
-| Claude Opus 5.6, Anthropic | Claude Code, version not recorded | Page drafts, Hungarian translation, site updates | Anthropic is a subject of research papers and tools linked from this site. |
-| Claude Opus 5.5, Anthropic | Claude Code, version not recorded | Homepage layout, summaries, page drafts, site updates | As above |
-| Models in earlier 2026 commits, Anthropic and OpenAI | Codex, version not recorded; in part not recorded | Portfolio map draft, summaries, earlier page drafts, site updates | Anthropic and OpenAI are subjects of research papers and tools linked from this site. |
-| Gemini 4 Neon, Gemini 4 Argon and earlier models, Google | Antigravity, version not recorded; in part not recorded | Vault page draft, data update, Hungarian review, earlier site updates | Google is a subject of research papers and tools linked from this site. |
-| Gemini 4 Neon, Google | Antigravity 1.6.5 | Draft of this page | As above |
-| Claude Fable 5.2, Anthropic | Claude Code 2.1.358 | Planning, check of the draft | Anthropic is a subject of research papers and tools linked from this site. |
+| Model, maker | Harness | Work done |
+|---|---|---|
+| Claude Opus 5.6, Anthropic | Claude Code, version not recorded | Page drafts, Hungarian translation, site updates |
+| Claude Opus 5.5, Anthropic | Claude Code, version not recorded | Homepage layout, summaries, page drafts, site updates |
+| Models in earlier 2026 commits, Anthropic and OpenAI | Codex, version not recorded; in part not recorded | Portfolio map draft, summaries, earlier page drafts, site updates |
+| Gemini 4 Neon, Gemini 4 Argon and earlier models, Google | Antigravity, version not recorded; in part not recorded | Vault page draft, data update, Hungarian review, earlier site updates |
+| Gemini 4 Neon, Google | Antigravity 1.6.5 | Draft of this page |
+| Claude Fable 5.2, Anthropic | Claude Code 2.1.358 | Planning, check of the draft |
 
 These models are not neutral, and AI errors may survive review.
 
